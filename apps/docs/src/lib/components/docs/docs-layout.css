@@ -59,3 +59,7 @@
 .docs-article [data-docs-page] > #hero [data-preview-toolbar] {
     @apply h-12 px-2.5;
 }
+
+.docs-article [data-docs-page] [data-ui='typography-text']:not([data-component-preview] *) {
+    @apply text-[15px];
+}
