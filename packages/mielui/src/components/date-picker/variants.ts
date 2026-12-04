@@ -1,11 +1,10 @@
-export const dateCalendarClasses =
-    'w-fit max-w-full space-y-3 p-3 text-foreground [--calendar-cell-size:calc(var(--spacing)*10)]';
-
-export const dateFieldClasses =
-    'inline-flex w-auto min-w-max flex-1 items-center gap-0.5 py-1 has-[:focus]:border-primary has-[:focus]:shadow-[var(--focus-ring)] data-disabled:cursor-not-allowed data-disabled:border-[var(--color-input)] data-disabled:opacity-[var(--opacity-disabled)] data-invalid:border-error data-invalid:has-[:focus]:shadow-[0_0_0_calc(var(--border-size)*3)_color-mix(in_srgb,var(--color-error)_30%,transparent)]';
+export const dateFieldClasses = 'w-auto min-w-[14ch] flex-1 py-1 tabular-nums';
 
 export const dateLabelClasses =
     'w-fit [font-size:var(--font-size-label)] [font-weight:var(--font-weight-label)] [letter-spacing:var(--tracking-label)] leading-label text-foreground data-disabled:opacity-[var(--opacity-disabled)]';
 
 export const dateTriggerClasses =
-    'shrink-0 text-foreground-muted hover:text-foreground data-[state=open]:text-foreground';
+    'shrink-0 text-foreground-muted hover:text-foreground data-open:text-foreground';
+
+export const dateContentClasses =
+    'mielui-popup mielui-motion-panel mielui-float-frame overflow-auto text-foreground shadow-[var(--elevation-float)] outline-none max-w-[min(var(--available-width,100vw),calc(100vw-calc(var(--spacing)*4)))] max-h-[min(var(--available-height,100vh),calc(100vh-calc(var(--spacing)*4)))]';

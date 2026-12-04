@@ -1,9 +1,9 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 /**
- * Dialog -- centered dialog overlay. Composes `_internal/overlay` for the
- * shared focus-trap / click-outside / Escape / body-scroll-lock concerns;
- * owns its own portal, Svelte enter/exit transitions, and centered positioning.
+ * Dialog -- centered dialog overlay built on ui-sdk's Dialog and Alert Dialog.
+ * ui-sdk owns the top layer, focus, dismissal, inert page, scroll lock, and
+ * nested stacking; Mielui owns the frame, positioning, and motion classes.
  *
  * Wrapped by `alert-dialog`.
  *
@@ -17,13 +17,19 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *   1.3.1 -- Title reuses the shared typography title classes instead of a
  *           hardcoded size, so dialog headings match Card titles.
  *   1.4.0 -- Root takes `labels` to rename the corner close button.
+ *   1.4.1 -- Footer renders in place. The theme no longer moves it.
+ *   2.0.0 -- Built on ui-sdk. The panel and backdrop open in the top layer
+ *           without a portal. The panel behind a nested dialog carries
+ *           `data-nested-open` instead of `data-stacked="behind"`, and the
+ *           nested backdrop carries ui-sdk's `data-nested`. Motion reads
+ *           `data-starting-style` and `data-ending-style`.
  */
 export const manifest: Manifest = {
     name: 'dialog',
-    version: '1.4.0',
+    version: '2.0.0',
     visibility: 'public',
     description:
-        'Centered dialog overlay with portal, inert background, focus trap, click-outside, nested stacking, and Svelte transitions. Composes _internal/overlay for shared mechanics.',
+        'Centered top-layer dialog built on ui-sdk, with inert background, focus trap, click-outside, nested stacking, and CSS enter and exit motion.',
     role: 'dialog',
     files: [
         'components/dialog/dialog.svelte',
@@ -40,24 +46,20 @@ export const manifest: Manifest = {
         'components/dialog/index.ts',
         'components/dialog/manifest.ts'
     ],
-    components: ['_internal/utils', 'button', '_internal/overlay', 'typography'],
+    components: ['_internal/utils', 'button', 'typography'],
     shared: [
         'components/_internal/button-attributes',
-        'components/_internal/inset-layout',
         'components/_internal/overlay-close',
         'components/_internal/surface',
         'hugeicons-icon',
         'utils.cn',
-        'utils.createContext',
-        'utils.inertOutside',
-        'utils.lockBodyScroll',
-        'utils.visualViewportBounds',
-        'transition'
+        'utils.createContext'
     ],
     peerDependencies: {
-        'bits-ui': '^2.19.2',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
-        svelte: '^5.56.0'
+        svelte: '^5.56.0',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24'
     }
 };

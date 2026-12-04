@@ -17,7 +17,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['components/_internal/theme-changes', 'transition', 'utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         '@scritto/core': '^0.1.0',
         '@scritto/svelte': '^0.1.0',
         cnfast: '^0.0.8',

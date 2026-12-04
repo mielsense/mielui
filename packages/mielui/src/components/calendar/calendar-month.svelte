@@ -1,29 +1,19 @@
 <script lang="ts">
-    import { DateFormatter } from '@internationalized/date';
     import { cn } from '@mielui/svelte/utils';
     import type { CalendarMonthProps } from '.';
-    import Cell from './calendar-cell.svelte';
-    import Day from './calendar-day.svelte';
     import Grid from './calendar-grid.svelte';
-    import GridBody from './calendar-grid-body.svelte';
-    import GridHead from './calendar-grid-head.svelte';
-    import GridRow from './calendar-grid-row.svelte';
-    import HeadCell from './calendar-head-cell.svelte';
+    import Weekdays from './calendar-weekdays.svelte';
+    import Weeks from './calendar-weeks.svelte';
+    import { getCalendarContext } from './context';
 
     let {
-        month,
-        weekdays,
-        locale = 'en-US',
+        offset = 0,
         showHeading = false,
         day,
         class: className,
         ...rest
     }: CalendarMonthProps = $props();
-    const title = $derived(
-        new DateFormatter(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-            month.value.toDate('UTC')
-        )
-    );
+    const context = getCalendarContext();
 </script>
 
 <div
@@ -31,31 +21,27 @@
     data-ui="calendar-month"
     class={cn(className, 'w-[calc(var(--calendar-cell-size)*7)] max-w-full shrink-0 space-y-2')}
 >
-    {#if showHeading}
-        <div class="text-center text-sm font-medium">{title}</div>
-    {/if}
-    <Grid aria-label={title}>
-        <GridHead>
-            <GridRow>
-                {#each weekdays as weekday, index (index)}
-                    <HeadCell>{weekday}</HeadCell>
-                {/each}
-            </GridRow>
-        </GridHead>
-        <GridBody>
-            {#each month.weeks as dates, index (index)}
-                <GridRow>
-                    {#each dates as date (date.toString())}
-                        <Cell {date} month={month.value}>
-                            {#if day}
-                                <Day>{@render day(date)}</Day>
-                            {:else}
-                                <Day />
-                            {/if}
-                        </Cell>
-                    {/each}
-                </GridRow>
-            {/each}
-        </GridBody>
+    <Grid {offset}>
+        {#snippet children(grid)}
+            {#if showHeading}
+                <caption class="pb-2 text-center text-sm font-medium">
+                    {grid.label}
+                </caption>
+            {/if}
+            <Weekdays />
+            <Weeks>
+                {#snippet children(cell)}
+                    {#if day}
+                        <context.Day value={cell.date}>
+                            {#snippet children(state)}
+                                {@render day(state.date)}
+                            {/snippet}
+                        </context.Day>
+                    {:else}
+                        <context.Day value={cell.date} />
+                    {/if}
+                {/snippet}
+            </Weeks>
+        {/snippet}
     </Grid>
 </div>

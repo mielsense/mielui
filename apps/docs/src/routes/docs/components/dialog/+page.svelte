@@ -117,11 +117,6 @@
                 text={"Include a Title, or give Content an `aria-label`. Description is optional. Focus, Escape, and outside presses are coordinated with nested overlays, so the topmost layer closes first."}
             />
         </Typography.Text>
-        <Typography.Text variant="supporting">
-            <InlineText
-                text={"The theme's `chrome.borders` setting chooses single framing, the default, or double framing around the panel."}
-            />
-        </Typography.Text>
 
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>

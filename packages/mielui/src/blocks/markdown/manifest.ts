@@ -18,7 +18,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils', 'code-block', 'typography'],
     shared: ['utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         marked: '^18.0.7',
         svelte: '^5.56.0',

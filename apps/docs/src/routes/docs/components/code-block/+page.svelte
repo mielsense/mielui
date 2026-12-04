@@ -132,11 +132,6 @@
             />
         </Typography.Text>
         <CodeBlock code={customThemeUsage} lang="svelte" copy="overlay" />
-        <Typography.Text variant="supporting">
-            <InlineText
-                text={"The theme's `chrome.borders` setting chooses `single` or `double` framing. `single` is the default."}
-            />
-        </Typography.Text>
     </section>
 
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">

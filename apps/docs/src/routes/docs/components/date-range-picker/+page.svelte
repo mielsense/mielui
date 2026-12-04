@@ -1,5 +1,4 @@
 <script lang="ts">
-    import type { DateValue } from '@internationalized/date';
     import { CodeBlock } from '@mielui/svelte/components/code-block';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
     import * as Typography from '@mielui/svelte/components/typography';
@@ -8,16 +7,12 @@
     import PageIntro from '#lib/components/docs/page-intro.svelte';
     import {
         endDate,
-        endTime,
-        hasTime,
-        isBooked,
         MAX_DAYS,
         MIN_DAYS,
         maxDate,
         minDate,
         startDate,
-        startTime,
-        weekendMatcher
+        unavailableDates
     } from '#lib/components/docs/playground/calendar.js';
     import DisabledExample from './examples/disabled.svelte';
     import DisabledExampleSrc from './examples/disabled.svelte?raw';
@@ -35,32 +30,12 @@
     import TwoMonthsExampleSrc from './examples/two-months.svelte?raw';
     import { code as playgroundCode, controls as playgroundControls } from './playground';
 
-    let range = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: startDate,
-        end: endDate
-    });
-    let timeRange = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: startTime,
-        end: endTime
-    });
+    let range = $state<[string, string] | null>([startDate, endDate]);
 
     const usageCode = `<script lang="ts">
-    import type { DateValue } from '@internationalized/date';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 
-    let value = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: undefined,
-        end: undefined
-    });
+    let value = $state<[string, string] | null>(null);
 </${'script'}>
 
 <DateRangePicker.Root bind:value>
@@ -68,7 +43,7 @@
     <DateRangePicker.Input type="start" name="arrival" aria-label="Arrival" />
     <DateRangePicker.Input type="end" name="departure" aria-label="Departure" />
     <DateRangePicker.Trigger />
-    <DateRangePicker.Content align="end">
+    <DateRangePicker.Content>
         <DateRangePicker.Calendar />
     </DateRangePicker.Content>
 </DateRangePicker.Root>`;
@@ -89,7 +64,7 @@
     <DateRangePicker.Input type="start" name="arrival" aria-label="Arrivée" />
     <DateRangePicker.Input type="end" name="departure" aria-label="Départ" />
     <DateRangePicker.Trigger />
-    <DateRangePicker.Content align="end">
+    <DateRangePicker.Content>
         <DateRangePicker.Calendar />
     </DateRangePicker.Content>
 </DateRangePicker.Root>`;
@@ -107,59 +82,41 @@
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
         <Playground controls={playgroundControls} code={playgroundCode}>
             {#snippet children(values)}
-                {const withTime = $derived(hasTime(values))}
                 <div class="w-full max-w-lg">
-                    {#key withTime}
-                        <DateRangePicker.Root
-                            bind:value={
-                                () => (withTime ? timeRange : range),
-                                (next) => {
-                                    if (withTime) {
-                                        timeRange = next;
-                                    } else {
-                                        range = next;
-                                    }
-                                }
-                            }
-                            calendarLabel="Travel dates"
-                            locale={values.locale}
-                            granularity={values.granularity}
-                            disabled={values.disabled}
-                            minValue={values.bounds ? minDate : undefined}
-                            maxValue={values.bounds ? maxDate : undefined}
-                            isDateDisabled={values.weekends
-                                ? weekendMatcher(values.locale)
-                                : undefined}
-                            isDateUnavailable={values.unavailable ? isBooked : undefined}
-                            minDays={values.limit ? MIN_DAYS : undefined}
-                            maxDays={values.limit ? MAX_DAYS : undefined}
-                        >
-                            <div class="grid gap-2">
-                                {#if values.label}
-                                    <DateRangePicker.Label>Travel dates</DateRangePicker.Label>
-                                {/if}
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <DateRangePicker.Input
-                                        type="start"
-                                        name="startDate"
-                                        aria-label="Start date"
-                                    />
-                                    <DateRangePicker.Input
-                                        type="end"
-                                        name="endDate"
-                                        aria-label="End date"
-                                    />
-                                    <DateRangePicker.Trigger />
-                                </div>
+                    <DateRangePicker.Root
+                        bind:value={range}
+                        locale={values.locale}
+                        disabled={values.disabled}
+                        min={values.bounds ? minDate : undefined}
+                        max={values.bounds ? maxDate : undefined}
+                        unavailable={unavailableDates(values)}
+                        minDays={values.limit ? MIN_DAYS : undefined}
+                        maxDays={values.limit ? MAX_DAYS : undefined}
+                    >
+                        <div class="grid gap-2">
+                            {#if values.label}
+                                <DateRangePicker.Label>Travel dates</DateRangePicker.Label>
+                            {/if}
+                            <div class="flex flex-wrap items-center gap-2">
+                                <DateRangePicker.Input
+                                    type="start"
+                                    name="startDate"
+                                    aria-label="Start date"
+                                />
+                                <DateRangePicker.Input
+                                    type="end"
+                                    name="endDate"
+                                    aria-label="End date"
+                                />
+                                <DateRangePicker.Trigger />
                             </div>
-                            <DateRangePicker.Content
-                                align="end"
-                                surface={values.surface === 'theme' ? undefined : values.surface}
-                            >
-                                <DateRangePicker.Calendar />
-                            </DateRangePicker.Content>
-                        </DateRangePicker.Root>
-                    {/key}
+                        </div>
+                        <DateRangePicker.Content
+                            surface={values.surface === 'theme' ? undefined : values.surface}
+                        >
+                            <DateRangePicker.Calendar />
+                        </DateRangePicker.Content>
+                    </DateRangePicker.Root>
                 </div>
             {/snippet}
         </Playground>
@@ -172,16 +129,14 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             Compose two Inputs with type="start" and type="end". Each Input accepts its own form
-            name. Bind an object with start and end DateValue properties; either endpoint can be
-            undefined while editing.
+            name. Bind a [start, end] pair of ISO date strings, or null. The value changes once both
+            ends are set, so a half-picked range never reaches it.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
-            Use CalendarDate from @internationalized/date for date-only values, or parseDate for ISO
-            date strings. Bind placeholder to control the visible month. An explicit locale and
-            placeholder keep server and client formatting predictable. Avoid converting a date-only
-            selection through a UTC JavaScript Date to store it. Save each end with
-            value.start?.toString() and value.end?.toString().
+            Values are date-only ISO strings such as 2026-09-17, with no time or time zone, so no
+            date library is needed. Bind month, such as 2026-09, to control the visible month. An
+            explicit locale keeps server and client formatting predictable. Save each end as it is.
         </Typography.Text>
     </section>
     <section id="examples" class="scroll-mt-20 flex flex-col gap-8">
@@ -196,9 +151,9 @@
         <div id="two-months" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">Two months</Typography.H3>
             <Typography.Text variant="supporting">
-                numberOfMonths shows several months side by side, and pagedNavigation moves the
-                arrows by that many. A range can start in one month and end in the next. Months wrap
-                in narrow containers.
+                months shows several months side by side, and pageBy="page" moves the arrows by that
+                many. A range can start in one month and end in the next. Months wrap in narrow
+                containers.
             </Typography.Text>
             <ComponentPreview code={TwoMonthsExampleSrc}>
                 <TwoMonthsExample />
@@ -218,7 +173,7 @@
         <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
             <Typography.Text variant="supporting">
-                disabled turns off both fields and the trigger. readonly keeps the calendar
+                disabled turns off both fields and the trigger. readOnly keeps the calendar
                 navigable but blocks changes to the value.
             </Typography.Text>
             <ComponentPreview code={DisabledExampleSrc}>
@@ -229,34 +184,36 @@
     <section id="form" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Forms and reset</Typography.H2>
         <Typography.Text>
-            A named Input submits its ISO date value. Required and invalid fields block submission;
-            focus moves to the visible date segments. Disabled fields are omitted. Reset restores
-            the initial selection. Input also accepts form to associate it with an external form.
+            Each named Input submits its ISO date through a hidden input. Required fields and text
+            that is not a date block submission, and focus moves to the field. Disabled fields are
+            omitted. Reset restores defaultValue. Input also accepts form to associate it with an
+            external form.
         </Typography.Text>
         <ComponentPreview code={FormExampleSrc}><FormExample /></ComponentPreview>
     </section>
     <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Composition and accessibility</Typography.H2>
         <Typography.Text>
-            Calendar exposes a children snippet with months and weekdays. Keep the default Month, or
-            compose Grid, GridHead, GridBody, GridRow, HeadCell, Cell and Day to restyle individual
-            regions. Month also accepts a day(date) snippet. Header, Heading, PrevButton,
-            NextButton, MonthSelect and YearSelect can be omitted, reordered or replaced with
-            another documented composition.
+            Pass children to Calendar to replace the default header and months. Keep the default
+            Month, or compose Grid, Weekdays, Weekday, Weeks and Day to restyle individual regions.
+            Grid and Month take offset, the index of the month they show. Month also accepts a
+            day(date) snippet. Header, Heading, PrevButton, NextButton, MonthSelect and YearSelect
+            can be omitted, reordered or replaced with another documented composition.
         </Typography.Text>
         <Typography.Text>
             Styled parts forward native attributes and expose bind:element for their underlying
-            element. Arrow keys move between days, Page Up and Page Down change the visible month,
-            and Enter or Space selects. Focus and selection are distinct. Disabled dates cannot be
-            selected; readonly calendars remain navigable. The today indicator and unavailable
-            strike-through provide cues beyond color.
+            element. On Root, bind:element refers to the element that wraps its parts. Alt+Down
+            Arrow in either field opens the calendar. Arrow keys move between days, Home and End go
+            to the start and end of the week, Page Up and Page Down change the visible month, and
+            Enter or Space picks the start and then the end. Escape closes the panel and returns
+            focus to the trigger. The today indicator and unavailable strike-through provide cues
+            beyond color.
         </Typography.Text>
         <Typography.Text>
-            Input exposes a children snippet with segments for custom field composition. Render each
-            Segment with its part to preserve keyboard editing. Put name on Input for ISO-value form
-            submission, and required or validation callbacks on Root. Use errorMessageId to connect
-            your error message. Popup focus returns to the trigger when dismissed; motion respects
-            reduced-motion preferences.
+            Each Input marks text that is not a date with aria-invalid and data-invalid, and keeps
+            the previous value. Put name on each Input for ISO-value form submission, and required
+            on Root. The panel opens in the browser's top layer, in place, so no portal is needed;
+            motion respects reduced-motion preferences.
         </Typography.Text>
     </section>
     <section id="labels" class="scroll-mt-20 flex flex-col gap-4">
@@ -272,12 +229,12 @@
         <Typography.H2 class="docs-section-heading">Range events</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`onValueChange` runs when the range changes. `onStartValueChange` and `onEndValueChange` report each end as it is picked, before the range is complete. `preventDeselect` stops a click on a selected end from clearing the range, and `onPlaceholderChange` runs when the visible month changes."}
+                text={"`onValueChange` runs once both ends are set, with the `[start, end]` pair and change details. Call `details.cancel()` to reject a range your own rule forbids. `onMonthChange` runs when the visible month changes."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"The panel closes once both ends are picked. Set `closeOnRangeSelect={false}` to keep it open. Bind `open` to control it yourself, with `onOpenChange` for each change and `onOpenChangeComplete` for the moment the animation ends."}
+                text={"The panel closes once both ends are picked. Set `closeOnSelect={false}` to keep it open. Bind `open` to control it yourself, with `onOpenChange` for each change and its reason, and `onOpenChangeComplete` for the moment the animation ends."}
             />
         </Typography.Text>
         <ComponentPreview code={EventsExampleSrc}>
@@ -285,15 +242,15 @@
         </ComponentPreview>
     </section>
     <section id="unavailable-dates" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Unavailable and disabled dates</Typography.H2>
+        <Typography.H2 class="docs-section-heading">Unavailable dates</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`isDateDisabled` removes a date from play: it cannot be focused or picked. `isDateUnavailable` is softer. An unavailable date is struck through and can still be focused, so keyboard users can read why it is off limits, and picking it marks the value invalid."}
+                text={"`min` and `max` bound the dates that can be typed or picked; dates outside them cannot be focused. `unavailable` takes ISO dates, `{ from, to }` spans, `{ weekday: [0, 6] }` for weekends, `{ before }`, `{ after }`, a function, or a list of these. An unavailable date is struck through and can still be focused, so keyboard users can read why it is off limits, but it cannot be picked, and typing it marks the field invalid."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"A range can be drawn across disabled dates. Set `excludeDisabled` to clear the range whenever it would contain one. `validate` receives the range and returns an error message when your own rule rejects it, and `onInvalid` runs with the reason and that message."}
+                text={"A range cannot span an unavailable date by default, so here a range stays within one week. Set `allowUnavailable` when a range may hold them, like a stay over a booked night."}
             />
         </Typography.Text>
         <ComponentPreview code={ExcludeDisabledExampleSrc}>
@@ -306,17 +263,12 @@
         >
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`weekStartsOn` sets the first column, from 0 for Sunday to 6 for Saturday, and falls back to the locale. `weekdayFormat` picks `narrow`, `short` or `long` weekday names. `fixedWeeks` is on by default and always draws six rows so the height never jumps between months. Turn it off to draw only the weeks a month needs. Days from the neighbouring months fill the grid and cannot be selected. Set `disableDaysOutsideMonth={false}` to make them selectable."}
+                text={"`weekStartsOn` sets the first column, from 0 for Sunday to 6 for Saturday, and falls back to the locale. `weekdayFormat` picks `narrow`, `short`, `long` or `two-letter` weekday names. `fixedWeeks` is on by default and always draws six rows so the height never jumps between months. Days from the neighbouring months fill the grid; pressing one picks it and shows its month. Set `showOutsideDays={false}` to leave those cells blank. `monthFormat` names the months in the heading and MonthSelect."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`monthFormat` and `yearFormat` on Root control how the heading and the selects name months and years. Each takes an `Intl` style such as `short` or `2-digit`, or a function that receives the number and returns the text. MonthSelect and YearSelect take the same two props to override the format for their own options, and YearSelect takes `years`, the exact list of years to offer."}
-            />
-        </Typography.Text>
-        <Typography.Text variant="supporting">
-            <InlineText
-                text={"The typed field has its own options on Root. `granularity` decides which segments it shows, from `day` down to `second`, `hourCycle` picks a 12 or 24 hour clock, and `hideTimeZone` drops the zone name. `readonlySegments` locks the segments you list while the rest stay editable."}
+                text={"Each typed field accepts the locale's date order, ISO dates, digits without separators, two-digit years, and month names in the locale or English. Text that is not a date stays visible, sets `aria-invalid` and `data-invalid`, and blocks the form until it is fixed or cleared. Dates are date-only: there is no time of day."}
             />
         </Typography.Text>
     </section>
@@ -324,23 +276,21 @@
         <Typography.H2 class="docs-section-heading">Panel position and dismissal</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Content positions the calendar panel. `side` picks the edge of the field it opens from and flips when there is no room, `sideOffset` is the gap in pixels, and `alignOffset` nudges it along that edge. `avoidCollisions`, `collisionBoundary` and `collisionPadding` control how it stays inside the viewport or another container. `sticky` keeps it in view while the field scrolls, `hideWhenDetached` hides it once the field scrolls away, and `customAnchor` positions it against a different element. `strategy` switches between absolute and fixed positioning, `updatePositionStrategy` set to `always` re-measures every frame for a field that moves, and `arrowPadding` and `dir` cover arrows and right-to-left text."}
+                text={"Content positions the calendar panel in the browser's top layer, against the start Input. `side` picks the edge of that field it opens from and flips when there is no room, `align` lines it up along that edge, `sideOffset` is the gap in pixels, `alignOffset` nudges it along the edge, and `collisionPadding` keeps it away from the viewport edges."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"The same part owns dismissal and focus. `interactOutsideBehavior` and `escapeKeydownBehavior` take `close`, `ignore`, or one of the two defer values that ask a parent layer first. `onInteractOutside`, `onFocusOutside` and `onEscapeKeydown` run for each event and can call `preventDefault()` to keep the panel open. `trapFocus`, `preventScroll` and `preventOverflowTextSelection` decide whether Tab, page scrolling and text selection can leave the panel, and `onOpenAutoFocus` and `onCloseAutoFocus` let you redirect focus when it opens and closes. `surface` picks solid or glass, and `portal={false}` renders the panel in place."}
+                text={"Escape, a press outside and focus leaving close the panel; `onOpenChange` reports each with its reason, and `details.cancel()` keeps it open. `surface` picks solid or glass."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"When you compose the calendar yourself, every part except Root and Month accepts `child`, a snippet that receives the part's props so you can render your own element with them, and `style` for inline styles. Month takes `showHeading` to print the month name above its grid, which Root turns on by itself when it shows more than one month."}
+                text={"When you compose the calendar yourself, Weekdays takes a `children(index)` snippet and Weeks a `children(cell)` snippet, so you can render your own Weekday and Day. Day and Weekday take a `children(state)` snippet for custom content. Month takes `showHeading` to print the month name above its grid, which Calendar turns on by itself when Root shows more than one month."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
-            <InlineText
-                text={"Root, Input, Trigger, Calendar and Content also accept `style`. Trigger takes `openOnHover` with `openDelay` and `closeDelay` to open the panel when the pointer rests on it."}
-            />
+            <InlineText text={"Root, Input, Trigger, Calendar and Content also accept `style`."} />
         </Typography.Text>
     </section>
 </div>

@@ -8,7 +8,10 @@ it('disables result filtering motion when reduced motion is requested', async ()
     render(ComboboxFixture, {});
     await page.getByTestId('combobox-trigger').click();
 
-    const apple = page.getByText('Apple').element().closest<HTMLElement>('[data-combobox-result]');
+    const apple = page
+        .getByText('Apple')
+        .element()
+        .closest<HTMLElement>('[data-ui="combobox-result"]');
     if (!apple) {
         throw new Error('Missing result motion wrapper');
     }

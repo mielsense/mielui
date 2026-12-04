@@ -14,25 +14,28 @@
 <Popover.Root placement="bottom-end" inert={false}>
     <Tooltip.Root>
         <Tooltip.Trigger>
-            <Popover.Trigger
-                variant="ghost"
-                size="icon"
-                class="relative"
-                aria-label={model.unreadNotificationCount > 0
+            {#snippet render({ props })}
+                <Popover.Trigger
+                    {...props}
+                    variant="ghost"
+                    size="icon"
+                    class="relative"
+                    aria-label={model.unreadNotificationCount > 0
                     ? `Notifications, ${model.unreadNotificationCount} unread`
                     : 'Notifications'}
-            >
-                <HugeiconsIcon icon={Bell} size={16} />
-                {#if model.unreadNotificationCount > 0}
-                    <Badge
-                        variant="primary"
-                        aria-hidden="true"
-                        class="pointer-events-none absolute top-0 right-0 h-4 min-h-4 min-w-4 px-1 py-0 text-[length:var(--font-size-meta)] leading-none tabular-nums"
-                    >
-                        {model.unreadNotificationCount}
-                    </Badge>
-                {/if}
-            </Popover.Trigger>
+                >
+                    <HugeiconsIcon icon={Bell} size={16} />
+                    {#if model.unreadNotificationCount > 0}
+                        <Badge
+                            variant="primary"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute top-0 right-0 h-4 min-h-4 min-w-4 px-1 py-0 text-[length:var(--font-size-meta)] leading-none tabular-nums"
+                        >
+                            {model.unreadNotificationCount}
+                        </Badge>
+                    {/if}
+                </Popover.Trigger>
+            {/snippet}
         </Tooltip.Trigger>
         <Tooltip.Content>Notifications</Tooltip.Content>
     </Tooltip.Root>

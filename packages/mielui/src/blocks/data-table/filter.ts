@@ -1,5 +1,5 @@
-import { parseDate } from '@internationalized/date';
 import type { Row, RowData, TableFeatures } from '@tanstack/svelte-table';
+import { isISODate } from '@ui-sdk/core/date';
 import type { DataTableFilterClause, DataTableFilterDefinition, DataTableLabels } from '.';
 
 type FilterType = DataTableFilterDefinition['type'];
@@ -8,17 +8,6 @@ type FilterOperatorOption = {
     value: string;
     label: string;
 };
-
-function validDate(value: unknown) {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-        return false;
-    }
-    try {
-        return parseDate(value).toString() === value;
-    } catch {
-        return false;
-    }
-}
 
 export function readFilter(value: unknown): DataTableFilterClause | undefined {
     if (
@@ -50,7 +39,7 @@ export function readFilter(value: unknown): DataTableFilterClause | undefined {
         const valid = (item: unknown) => {
             return value.type === 'number'
                 ? typeof item === 'number' && Number.isFinite(item)
-                : validDate(item);
+                : isISODate(item);
         };
         if (
             value.operator === 'between' &&
@@ -99,7 +88,7 @@ export function dataTableFilter<TFeatures extends TableFeatures, TData extends R
                 ? source
                 : Number.NaN
             : String(source ?? '').slice(0, 10);
-    if (clause.type === 'date' && !validDate(candidate)) {
+    if (clause.type === 'date' && !isISODate(candidate)) {
         return false;
     }
     if (typeof candidate === 'number' && !Number.isFinite(candidate)) {
@@ -251,13 +240,7 @@ export function withBound(value: unknown, index: 0 | 1, next: string | number | 
     return bounds;
 }
 
+/** The operand as a date picker value: its ISO date, or `null` when it is not one. */
 export function filterDate(source: unknown) {
-    if (typeof source !== 'string' || !source) {
-        return undefined;
-    }
-    try {
-        return parseDate(source);
-    } catch {
-        return undefined;
-    }
+    return isISODate(source) ? source : null;
 }

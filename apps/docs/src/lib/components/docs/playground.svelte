@@ -67,7 +67,6 @@
                     class="w-72"
                     surfaceClass="flex max-h-[min(30rem,60vh)] flex-col gap-3 overflow-y-auto p-3 [--size-control-md:var(--size-control-sm)]"
                     lockScroll={false}
-                    dismissLayer={false}
                     aria-label="Props"
                 >
                     {#each groups as group (group.name)}

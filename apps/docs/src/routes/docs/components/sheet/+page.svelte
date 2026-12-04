@@ -135,7 +135,7 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Footer renders on the outer frame below the inner surface, like `Dialog.Footer`, wherever you place it inside Content. Its actions sit in one row; a Close in the footer moves to the start so the other actions line up at the end. The theme setting `chrome.borders` chooses single or double framing, single by default."}
+                text={"Footer renders on the outer frame below the inner surface, like `Dialog.Footer`, wherever you place it inside Content. Its actions sit in one row; a Close in the footer moves to the start so the other actions line up at the end."}
             />
         </Typography.Text>
     </section>

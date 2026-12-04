@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'folder-card',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Folder-shaped card with a tone wash or image cover, a raised tab for the title and description, and a footer for an index and an animated count. Renders a link with href, or a whole-card button with onclick.',
@@ -24,7 +24,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

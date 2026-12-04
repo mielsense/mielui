@@ -45,9 +45,10 @@
 </script>
 
 <script lang="ts">
-    import { Dialog as DialogPrimitive } from 'bits-ui';
+    import { AlertDialog } from '@ui-sdk/svelte/alert-dialog';
+    import { type DialogOpenChangeDetails, Dialog as DialogPrimitive } from '@ui-sdk/svelte/dialog';
     import type { DialogProps, DialogState } from '.';
-    import { type DialogFooterSlot, setDialogContext } from './context';
+    import { type DialogContext, findDialogRole, setDialogContext, setDialogRole } from './context';
 
     let {
         open = $bindable(false),
@@ -56,7 +57,10 @@
         labels,
         children
     }: DialogProps = $props();
-    const id = $props.id();
+
+    const role = findDialogRole() ?? 'dialog';
+    const Primitive = role === 'alertdialog' ? AlertDialog : DialogPrimitive;
+    setDialogRole('dialog');
 
     const modalState: DialogState = {
         get open() {
@@ -73,36 +77,34 @@
             return error;
         }
     };
-    const modalContext = $state({
-        id,
-        role: 'dialog' as 'dialog' | 'alertdialog',
+    const modalContext = $state<DialogContext>({
+        role,
         get labels() {
             return labels;
         },
-        motion: undefined as 'none' | undefined,
-        titleId: undefined as string | undefined,
-        descriptionId: undefined as string | undefined,
-        contentId: `dialog-${id}`,
-        returnFocusEl: undefined as HTMLElement | undefined,
+        motion: undefined,
         state: modalState,
-        footerSlot: undefined as DialogFooterSlot | undefined,
-        headerSlot: undefined as DialogFooterSlot | undefined
+        dismissal: {
+            allowClickOutside: true,
+            allowEscape: true
+        },
+        headerSlot: undefined,
+        footerSlot: undefined
     });
-    let wasOpen = false;
     setDialogContext(modalContext);
 
-    $effect.pre(() => {
-        if (
-            modalState.open &&
-            !wasOpen &&
-            typeof document !== 'undefined' &&
-            document.activeElement instanceof HTMLElement &&
-            document.activeElement !== document.body
-        ) {
-            modalContext.returnFocusEl = document.activeElement;
+    function refuseDismissal(next: boolean, details: DialogOpenChangeDetails) {
+        if (next) {
+            return;
         }
-        wasOpen = modalState.open;
-    });
+        const escapeRefused =
+            details.reason === 'escape-key' && !modalContext.dismissal.allowEscape;
+        const outsideRefused =
+            details.reason === 'outside-press' && !modalContext.dismissal.allowClickOutside;
+        if (escapeRefused || outsideRefused) {
+            details.cancel();
+        }
+    }
 
     $effect(() => {
         if (!error || !modalState.open || typeof document === 'undefined') {
@@ -113,4 +115,6 @@
     });
 </script>
 
-<DialogPrimitive.Root bind:open={modalState.open}> {@render children?.()} </DialogPrimitive.Root>
+<Primitive bind:open={modalState.open} onOpenChange={refuseDismissal}>
+    {@render children?.()}
+</Primitive>

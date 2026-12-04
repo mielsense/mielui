@@ -1,8 +1,7 @@
 <script lang="ts">
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { MenuRadioItem } from '@ui-sdk/svelte/menu';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { DropdownMenuRadioItemProps } from '.';
 
@@ -10,36 +9,43 @@
         children,
         class: className,
         disabled = false,
-        onclick: userOnclick,
         element = $bindable(),
+        onclick,
+        onkeydown,
         value,
         ...rest
     }: DropdownMenuRadioItemProps = $props();
+
+    const handlers = $derived(
+        buttonAttributes({
+            onclick,
+            onkeydown
+        })
+    );
 </script>
 
-<MenuPrimitive.RadioItem
-    id={rest.id ?? undefined}
+<MenuRadioItem
+    onclick={handlers.onclick}
+    onkeydown={handlers.onkeydown}
     {value}
     disabled={disabled ?? undefined}
-    onclick={(event) => {
-        buttonAttributes({ onclick: userOnclick }).onclick?.(event);
-    }}
+    closeOnSelect
 >
-    {#snippet child({ props, checked })}
+    {#snippet render({ props, state })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
             bind:element
-            disabled={disabled ?? undefined}
+            {...buttonAttributes(rest)}
+            {...props}
             data-collection-item
             class={cn(className, 'mielui-menu-item flex-row text-sm')}
             unstyled
         >
             <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
-                {#if checked}
+                {#if state.checked}
                     <span class="size-1.5 rounded-full bg-current"></span>
                 {/if}
             </span>
             {@render children?.()}
         </Button>
     {/snippet}
-</MenuPrimitive.RadioItem>
+</MenuRadioItem>

@@ -41,8 +41,8 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
  *
  * jsdom does not implement layout either. `offsetParent` returns null
  * for every element. We stub it to return the parent element when the
- * node is in the document, which is good enough for the
- * "is this element visible?" heuristic in `getFocusableElements`.
+ * node is in the document, which is good enough for code that treats a
+ * null `offsetParent` as hidden.
  */
 beforeAll(() => {
     // Force all transitions to 0 duration in jsdom so {#if} blocks unmount
@@ -68,6 +68,20 @@ beforeAll(() => {
 			}
 		`;
         document.head.appendChild(style);
+    }
+
+    if (typeof document !== 'undefined') {
+        const noop = () => undefined;
+        HTMLElement.prototype.showPopover = noop;
+        HTMLElement.prototype.hidePopover = noop;
+        Element.prototype.getAnimations = () => [];
+        Element.prototype.scrollIntoView = noop;
+        Element.prototype.checkVisibility = () => true;
+        document.elementFromPoint = () => null;
+        document.elementsFromPoint = () => [];
+        const popoverStyle = document.createElement('style');
+        popoverStyle.textContent = '[popover] { display: block !important }';
+        document.head.appendChild(popoverStyle);
     }
 
     if (typeof globalThis.ResizeObserver === 'undefined') {

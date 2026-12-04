@@ -1,4 +1,3 @@
-import type { VirtualElement } from '@floating-ui/dom';
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { MenuRowButtonProps } from '../_internal/button-attributes';
@@ -55,7 +54,6 @@ export type ContextMenuTriggerProps = DefaultProps;
 
 export type ContextMenuState = {
     open: boolean;
-    virtualElement?: VirtualElement;
     checkboxItems: Map<string, boolean>;
 };
 

@@ -12,8 +12,6 @@ import type { ThemeEditorState } from './state.svelte';
 const colorModes = ['light', 'dark'] as const;
 
 const appearanceKeys = [
-    'borders',
-    'insetPosition',
     'edgeHighlight',
     'surfaceShadows',
     'controlShadows',

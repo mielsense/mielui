@@ -35,7 +35,7 @@
         className,
         'group w-full justify-start gap-2 ps-2 pe-[calc(var(--spacing)*3.5)]',
         variant === 'outline' &&
-            '[font-weight:var(--font-weight-body)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] focus-visible:border-primary data-[state=open]:border-[var(--color-border-strong)] data-[state=open]:bg-[var(--color-field)]'
+            '[font-weight:var(--font-weight-body)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] focus-visible:border-primary data-open:border-[var(--color-border-strong)] data-open:bg-[var(--color-field)]'
     )}
 >
     <span

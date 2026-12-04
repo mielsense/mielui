@@ -10,10 +10,8 @@
     <Button>Medium</Button>
     <Button size="lg">Large</Button>
     <Tooltip.Root>
-        <Tooltip.Trigger>
-            <Button size="icon" aria-label="Favorite">
-                <HugeiconsIcon icon={Heart} size={14} />
-            </Button>
+        <Tooltip.Trigger size="icon" aria-label="Favorite">
+            <HugeiconsIcon icon={Heart} size={14} />
         </Tooltip.Trigger>
         <Tooltip.Content>Favorite</Tooltip.Content>
     </Tooltip.Root>

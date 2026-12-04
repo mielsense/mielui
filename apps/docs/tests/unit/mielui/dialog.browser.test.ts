@@ -1,10 +1,9 @@
-import { dialogIn, dialogOut } from '@mielui/svelte/transition';
 import { tick } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import DialogFixture from '../../fixtures/DialogFixture.svelte';
-import { queryRequired, required } from '../../test-utils';
+import { pageScrollLocked, queryRequired, required } from '../../test-utils';
 
 /*
  * Browser-mode tests for dialog. These exercise mount/unmount, focus
@@ -86,11 +85,11 @@ describe('Dialog -- close paths actually unmount (P3-F6 disambiguation)', () => 
         for (let cycle = 0; cycle < 5; cycle += 1) {
             await page.getByTestId('trigger').click();
             await flush();
-            expect(document.body.style.overflow).toBe('hidden');
+            await expect.poll(pageScrollLocked).toBe(true);
 
             await page.getByText('Close').click();
             await flush();
-            expect(document.body.style.overflow).toBe('');
+            await expect.poll(pageScrollLocked).toBe(false);
         }
     }, 30_000);
 
@@ -129,8 +128,6 @@ describe('Dialog -- close paths actually unmount (P3-F6 disambiguation)', () => 
     it('unmounts content on click outside (when allowClickOutside is true)', async () => {
         render(DialogFixture, { open: true, allowClickOutside: true });
         await flush();
-        // clickOutside installs its document listener via setTimeout(0); wait
-        // past that before dispatching the click.
         await new Promise((r) => setTimeout(r, 20));
         await expect.element(page.getByText('Dialog Title')).toBeInTheDocument();
 
@@ -185,19 +182,14 @@ describe('Dialog -- ARIA contract in browser', () => {
         expect(className).toContain('origin-center');
     });
 
-    it('pops in from 0.96 scale and 8px, and leaves in 150ms back to that start', async () => {
+    it('animates the panel and backdrop with the shared modal motion classes', async () => {
         render(DialogFixture, { open: true });
         await flush();
         const dialog = queryRequired(document, '[role="dialog"]');
-        const enter = dialogIn(dialog);
-        const exit = dialogOut(dialog);
+        const backdrop = queryRequired(document, '[data-ui="dialog-overlay"]');
 
-        expect(enter.duration).toBe(400);
-        expect(enter.css?.(0, 1)).toContain('translateY(8px) scale(0.96)');
-        expect(enter.css?.(1, 0)).toContain('translateY(0px) scale(1)');
-        expect(exit.duration).toBe(150);
-        expect(exit.css?.(0, 1)).toContain('translateY(8px) scale(0.96)');
-        expect(exit.easing?.(1)).toBe(1);
+        expect(dialog.classList).toContain('mielui-motion-modal');
+        expect(backdrop.classList).toContain('mielui-motion-scrim');
     });
 
     it('sets role="dialog" by default', async () => {
@@ -240,7 +232,7 @@ describe('Dialog -- body scroll lock in browser', () => {
 
         const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
         const surface = dialog.firstElementChild as HTMLElement;
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
         expect(surface.className).toContain('overflow-y-auto');
         expect(surface.className).toContain('overscroll-contain');
     });
@@ -248,36 +240,27 @@ describe('Dialog -- body scroll lock in browser', () => {
     it('locks body scroll when open', async () => {
         render(DialogFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
     });
 
     it('restores body scroll when closed via Close button', async () => {
         render(DialogFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await page.getByText('Close').click();
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 
     it('inerts the page outside the dialog', async () => {
         render(DialogFixture, { open: true });
         await flush();
 
-        const trigger = document.querySelector('[data-testid="trigger"]') as HTMLElement;
-        const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
-        let triggerBranch: HTMLElement | null = trigger;
-        let triggerIsInert = false;
-        while (triggerBranch) {
-            if (triggerBranch.inert) {
-                triggerIsInert = true;
-                break;
-            }
-            triggerBranch = triggerBranch.parentElement;
-        }
-        expect(triggerIsInert).toBe(true);
-        expect(dialog.inert).not.toBe(true);
+        const trigger = queryRequired(document, '[data-testid="trigger"]');
+        const dialog = queryRequired(document, '[role="dialog"]');
+        await expect.poll(() => trigger.closest('[inert]') !== null).toBe(true);
+        expect(dialog.closest('[inert]')).toBeNull();
     });
 });
 
@@ -296,8 +279,6 @@ describe('Dialog -- focus management in browser', () => {
         await flush();
         await new Promise((r) => setTimeout(r, 50));
 
-        // Find the LAST focusable inside the dialog and Tab from it.
-        // trapFocus's keydown listener on `document` should cycle.
         const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
         const focusables = Array.from(
             dialog.querySelectorAll<HTMLElement>(

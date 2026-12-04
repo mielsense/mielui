@@ -1,19 +1,24 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { OTPInputSeparator } from '@ui-sdk/svelte/otp-input';
     import type { OTPFieldSeparatorProps } from '.';
 
-    let { children, class: className, ...rest }: OTPFieldSeparatorProps = $props();
+    let { children: content, class: className, ...rest }: OTPFieldSeparatorProps = $props();
 </script>
 
-<span
-    {...rest}
-    data-ui="otp-field-separator"
-    aria-hidden="true"
-    class={cn(className, 'text-foreground-muted')}
->
-    {#if children}
-        {@render children()}
-    {:else}
-        −
-    {/if}
-</span>
+<OTPInputSeparator>
+    {#snippet render({ props })}
+        <span
+            {...props}
+            {...rest}
+            data-ui="otp-field-separator"
+            class={cn(className, 'text-foreground-muted')}
+        >
+            {#if content}
+                {@render content()}
+            {:else}
+                −
+            {/if}
+        </span>
+    {/snippet}
+</OTPInputSeparator>

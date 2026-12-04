@@ -34,7 +34,6 @@
     const uid = $props.id();
     let host = $state<HTMLElement | null>(null);
     let body = $state<HTMLDivElement>();
-    let surface = $state<HTMLDivElement>();
     const swipe = createNotchSwipe({
         get open() {
             return context.open;
@@ -62,9 +61,6 @@
         },
         get body() {
             return body;
-        },
-        get surface() {
-            return surface;
         },
         cancelSwipe: swipe.cancel
     });
@@ -184,9 +180,6 @@
         <clipPath id={uid} clipPathUnits="userSpaceOnUse">
             <path d={frame.outline.path} transform={frame.outline.transform} />
         </clipPath>
-        <clipPath id={`${uid}-inner`} clipPathUnits="userSpaceOnUse">
-            <path d={frame.interior.path} transform={frame.interior.transform} />
-        </clipPath>
     </defs>
 </svg>
 <motion.div
@@ -216,7 +209,7 @@
     onlostpointercapture={handleLostPointerCapture}
     class={cn(
         overlaySurface(context.surface),
-        'fixed m-0 overflow-hidden border-0 [--mielui-modal-inset:calc(var(--spacing)*var(--mielui-border-inset-scale,1))] bg-card p-0 text-foreground [inset:auto] [clip-path:var(--notch-clip)]',
+        'fixed m-0 overflow-hidden border-0 bg-card p-0 text-foreground [inset:auto] [clip-path:var(--notch-clip)]',
         context.side === 'top' && 'top-0 left-1/2 -translate-x-1/2',
         context.side === 'bottom' && 'bottom-0 left-1/2 -translate-x-1/2',
         context.side === 'left' && 'left-0 top-1/2 -translate-y-1/2',
@@ -227,15 +220,13 @@
     <div
         aria-hidden="true"
         data-ui="notch-surface"
-        bind:this={surface}
         class={cn(
             context.side === 'top' && 'top-0',
             context.side === 'right' && 'right-0',
             context.side === 'bottom' && 'bottom-0',
             context.side === 'left' && 'left-0',
-            'mielui-inset-surface pointer-events-none absolute inset-[var(--mielui-modal-inset)] rounded-none [clip-path:var(--notch-inner-clip)] [@container_style(--mielui-border-inset-scale:0)]:inset-0! [@container_style(--mielui-border-inset-scale:0)]:[clip-path:none]'
+            'mielui-inset-surface pointer-events-none absolute inset-0 rounded-none'
         )}
-        style={`--notch-inner-clip:url(#${uid}-inner)`}
     ></div>
     {#if context.mode === 'peek'}
         <button
@@ -305,18 +296,5 @@
             stroke-width="var(--border-size)"
             vector-effect="non-scaling-stroke"
         />
-        <g
-            transform={`translate(${frame.insets.left} ${frame.insets.top})`}
-            class="opacity-[var(--mielui-border-inset-scale,1)]"
-        >
-            <path
-                d={frame.interior.path}
-                transform={frame.interior.transform}
-                fill="none"
-                stroke="var(--color-border)"
-                stroke-width="var(--border-size)"
-                vector-effect="non-scaling-stroke"
-            />
-        </g>
     </svg>
 </motion.div>

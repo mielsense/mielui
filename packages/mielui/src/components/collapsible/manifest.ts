@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'collapsible',
-    version: '1.0.1',
+    version: '2.0.0',
     visibility: 'public',
     description: 'Single-item disclosure panel with bindable open state.',
     files: [
@@ -15,8 +15,8 @@ export const manifest: Manifest = {
     components: ['_internal/utils', '_internal/disclosure'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
-        'bits-ui': '^2.19.2',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
         'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',

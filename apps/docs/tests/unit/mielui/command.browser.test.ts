@@ -4,7 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import CommandFixture from '../../fixtures/CommandFixture.svelte';
 import DialogFixture from '../../fixtures/DialogFixture.svelte';
-import { required } from '../../test-utils';
+import { pageScrollLocked, required } from '../../test-utils';
 
 async function flush() {
     await tick();
@@ -118,11 +118,11 @@ describe('Command -- open and close', () => {
         trigger.focus();
         trigger.click();
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await userEvent.keyboard('{Escape}');
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
         expect(document.activeElement).toBe(trigger);
     });
 
@@ -145,11 +145,11 @@ describe('Command -- open and close', () => {
         before.focus();
         const view = render(CommandFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         view.unmount();
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
         expect(document.activeElement).toBe(before);
         before.remove();
     });
@@ -221,7 +221,7 @@ describe('Command -- search input', () => {
             document.getElementById(required(search.getAttribute('aria-activedescendant')))
         ).toContainElement(page.getByTestId('cmd-logout').element());
 
-        await userEvent.keyboard('{Home}{Enter}');
+        await userEvent.keyboard('{ArrowUp}{ArrowUp}{Enter}');
         await flush();
         expect(onProfile).toHaveBeenCalledTimes(1);
         expect(onLogout).not.toHaveBeenCalled();
@@ -253,6 +253,25 @@ describe('Command -- search input', () => {
         await tick();
 
         await expect.element(page.getByTestId('cmd-profile')).not.toBeInTheDocument();
+        await expect.element(page.getByTestId('command-open-state')).toHaveTextContent('false');
+    });
+
+    it('closes from an outside press while a filtered result is highlighted', async () => {
+        render(CommandFixture, { open: true });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('logout');
+        await flush();
+        await expect.element(page.getByTestId('cmd-logout')).toBeVisible();
+        await userEvent.click(document.documentElement, {
+            position: {
+                x: 5,
+                y: 5
+            }
+        });
+        await flush();
+
+        await expect.element(page.getByTestId('cmd-logout')).not.toBeInTheDocument();
         await expect.element(page.getByTestId('command-open-state')).toHaveTextContent('false');
     });
 

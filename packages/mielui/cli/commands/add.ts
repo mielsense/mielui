@@ -104,7 +104,10 @@ export async function add(names: string[], options: AddOptions) {
     const missing = Object.keys(plan.peerDependencies).filter((dep) => !declared.has(dep));
     if (missing.length > 0) {
         const pm = detectPackageManager(cwd);
-        const command = installCommand(pm, missing);
+        const specifiers = missing.map((dep) => {
+            return `${dep}@${plan.peerDependencies[dep]}`;
+        });
+        const command = installCommand(pm, specifiers);
         warn(`missing peer dependencies: ${missing.map((d) => pc.yellow(d)).join(', ')}`);
 
         let install = yes;

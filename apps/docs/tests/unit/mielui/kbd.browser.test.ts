@@ -80,6 +80,51 @@ describe('Kbd -- activation', () => {
         expect(disabledEvent.defaultPrevented).toBe(false);
     });
 
+    it('fires a Kbd inside an open Dialog and not one on the page behind it', async () => {
+        const onactivate = vi.fn();
+        const ondialogactivate = vi.fn();
+        render(KbdFixture, {
+            mode: 'dialog',
+            shortcut: 'cmd+k',
+            onactivate,
+            ondialogactivate
+        });
+        const owner = queryRequired(document, '[data-testid="owner"]');
+        await expect.poll(() => owner.closest('[inert]') !== null).toBe(true);
+
+        const behind = await press('k', { metaKey: true });
+        const inside = await press('j', { metaKey: true });
+
+        expect(onactivate).not.toHaveBeenCalled();
+        expect(behind.defaultPrevented).toBe(false);
+        expect(ondialogactivate).toHaveBeenCalledOnce();
+        expect(inside.defaultPrevented).toBe(true);
+    });
+
+    it('keeps page shortcuts working while focus is in a persistent layer like the Toaster', async () => {
+        const onactivate = vi.fn();
+        render(KbdFixture, { shortcut: 'cmd+k', onactivate });
+        const layer = document.createElement('div');
+        layer.setAttribute('popover', 'manual');
+        const action = document.createElement('button');
+        layer.append(action);
+        document.body.append(layer);
+
+        try {
+            layer.showPopover();
+            action.focus();
+            expect(document.activeElement).toBe(action);
+            await press('k', { metaKey: true });
+            expect(onactivate).not.toHaveBeenCalled();
+
+            layer.setAttribute('data-persistent-layer', '');
+            await press('k', { metaKey: true });
+            expect(onactivate).toHaveBeenCalledOnce();
+        } finally {
+            layer.remove();
+        }
+    });
+
     it('removes its listener when unmounted', async () => {
         const onactivate = vi.fn();
         const view = render(KbdFixture, { mode: 'standalone', shortcut: 'k', onactivate });

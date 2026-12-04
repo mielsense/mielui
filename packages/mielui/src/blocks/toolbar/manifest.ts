@@ -1,11 +1,10 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 export const manifest: Manifest = {
     name: 'toolbar',
-    version: '1.0.1',
+    version: '2.0.0',
     visibility: 'public',
     description: 'Composable keyboard toolbar with buttons, links, and selectable groups.',
     files: [
-        'components/toolbar/navigation.ts',
         'components/toolbar/toolbar-root.svelte',
         'components/toolbar/toolbar-group.svelte',
         'components/toolbar/context.ts',
@@ -20,5 +19,10 @@ export const manifest: Manifest = {
     ],
     components: ['_internal/utils', 'button', 'separator'],
     shared: ['utils.cn', 'utils.pressable', 'utils.travelingHighlight', 'utils.createContext'],
-    peerDependencies: { 'bits-ui': '^2.19.2', cnfast: '^0.0.8', svelte: '^5.56.0' }
+    peerDependencies: {
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
+        cnfast: '^0.0.8',
+        svelte: '^5.56.0'
+    }
 };

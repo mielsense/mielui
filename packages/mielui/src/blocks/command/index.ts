@@ -14,8 +14,6 @@ import Trigger from './command-trigger.svelte';
 export type CommandItem = {
     id: string;
     name: string;
-    callback: (() => void) | undefined;
-    ref: HTMLButtonElement | HTMLAnchorElement | undefined;
     disabled: boolean;
 };
 

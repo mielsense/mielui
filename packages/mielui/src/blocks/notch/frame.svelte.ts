@@ -1,4 +1,5 @@
 import { getCssDuration } from '@mielui/svelte/transition';
+import { persistentLayer } from '../../components/_internal/overlay/persistent-layer';
 import { observeThemeChanges } from '../../components/_internal/theme-changes';
 import { closePopover, type NotchContext, openPopover } from './context';
 import { notchShape } from './shape';
@@ -9,7 +10,6 @@ type FrameOptions = {
     readonly offset: number;
     readonly host: HTMLElement | null;
     readonly body: HTMLElement | undefined;
-    readonly surface: HTMLElement | undefined;
     cancelSwipe: () => void;
 };
 
@@ -23,7 +23,6 @@ export function createNotchFrame(options: FrameOptions) {
     let drawnWidth = $state(320);
     let drawnHeight = $state(120);
     let duration = $state(0);
-    let inset = $state(0);
 
     const vertical = $derived(context.side === 'top' || context.side === 'bottom');
     const instant = $derived(options.reduced || duration === 0);
@@ -42,20 +41,7 @@ export function createNotchFrame(options: FrameOptions) {
         return vertical ? 16 : 192;
     });
     const expanded = $derived(context.open && presented);
-    const insets = $derived({
-        top: context.side === 'top' ? 0 : inset,
-        right: context.side === 'right' ? 0 : inset,
-        bottom: context.side === 'bottom' ? 0 : inset,
-        left: context.side === 'left' ? 0 : inset
-    });
     const outline = $derived(notchShape(drawnWidth, drawnHeight, context.side));
-    const interior = $derived(
-        notchShape(
-            Math.max(1, drawnWidth - insets.left - insets.right),
-            Math.max(1, drawnHeight - insets.top - insets.bottom),
-            context.side
-        )
-    );
     const spring = $derived(
         instant
             ? { duration: 0 }
@@ -95,16 +81,7 @@ export function createNotchFrame(options: FrameOptions) {
         delay: instant || !context.open ? 0 : 0.02
     });
 
-    function readInset() {
-        if (!options.surface) {
-            return;
-        }
-        const edge = context.side === 'left' ? 'right' : 'left';
-        inset = Number.parseFloat(getComputedStyle(options.surface)[edge]) || 0;
-    }
-
     function measure() {
-        readInset();
         if (!options.body) {
             return;
         }
@@ -127,11 +104,11 @@ export function createNotchFrame(options: FrameOptions) {
     /** Tracks the frame's size and the theme's motion speed. Call once the host has mounted. */
     function observe(host: HTMLElement, body: HTMLElement) {
         const unregister = context.register(host);
+        const layer = persistentLayer(host);
         let frame = 0;
 
         function updateMotion() {
             duration = getCssDuration(host, '--motion-duration-panel', 260);
-            readInset();
         }
 
         const resize = new ResizeObserver(() => {
@@ -153,6 +130,7 @@ export function createNotchFrame(options: FrameOptions) {
         return () => {
             cancelAnimationFrame(frame);
             unregister();
+            layer.destroy();
             resize.disconnect();
             stopThemeChanges();
         };
@@ -193,14 +171,8 @@ export function createNotchFrame(options: FrameOptions) {
         get drawnHeight() {
             return drawnHeight;
         },
-        get insets() {
-            return insets;
-        },
         get outline() {
             return outline;
-        },
-        get interior() {
-            return interior;
         },
         get frameTarget() {
             return frameTarget;

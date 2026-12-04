@@ -25,8 +25,7 @@ export function code(values: PlaygroundValues<typeof controls>): string {
     const props = attributes({
         'aria-label': 'Verification code',
         length: changed(values.length, 6),
-        pattern: alphanumeric && '^[a-zA-Z0-9]*$',
-        inputmode: alphanumeric && 'text',
+        pattern: alphanumeric && 'alphanumeric',
         disabled: values.disabled,
         'aria-invalid': values.invalid && 'true'
     });

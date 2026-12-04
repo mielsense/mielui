@@ -1,7 +1,6 @@
 <script lang="ts">
-    import { panelMotion } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
-    import { LinkPreview } from 'bits-ui';
+    import { HoverCardContent } from '@ui-sdk/svelte/hover-card';
     import { overlaySurface } from '../_internal/surface';
     import type { HoverCardContentProps } from '.';
     import { getHoverCardContext } from './context';
@@ -13,41 +12,34 @@
         surface,
         ...rest
     }: HoverCardContentProps = $props();
+    const sides = ['top', 'bottom', 'left', 'right'] as const;
+    const aligns = ['start', 'end'] as const;
     const context = getHoverCardContext();
-    const side = $derived(context.placement.split('-')[0] as 'top' | 'bottom' | 'left' | 'right');
+    const side = $derived(sides.find((item) => context.placement.startsWith(item)) ?? 'bottom');
     const align = $derived(
-        (context.placement.split('-')[1] ?? 'center') as 'start' | 'center' | 'end'
+        aligns.find((item) => context.placement.endsWith(`-${item}`)) ?? 'center'
     );
 </script>
 
-<LinkPreview.Portal>
-    <LinkPreview.Content forceMount {side} {align} {sideOffset} collisionPadding={8} {...rest}>
-        {#snippet child({ props, wrapperProps, open })}
-            {#if open}
-                <div {...wrapperProps} class="z-[130]">
-                    <div
-                        {...props}
-                        role="dialog"
-                        aria-modal="false"
-                        data-ui="hover-card-content"
-                        data-surface={surface}
-                        aria-labelledby={context.state.title ? `${context.id}-title` : undefined}
-                        aria-describedby={context.state.description
-                            ? `${context.id}-description`
-                            : undefined}
-                        transition:panelMotion={open}
-                        class={cn(
-                            className,
-                            overlaySurface(surface),
-                            'mielui-float-frame z-[130] w-64 max-w-[calc(100vw-var(--spacing)*4)] origin-[var(--bits-link-preview-content-transform-origin)] overflow-hidden text-[length:var(--font-size-body)] text-foreground shadow-[var(--elevation-float)]'
-                        )}
-                    >
-                        <div class="mielui-inset-surface p-4">
-                            {@render children?.()}
-                        </div>
-                    </div>
-                </div>
-            {/if}
-        {/snippet}
-    </LinkPreview.Content>
-</LinkPreview.Portal>
+<HoverCardContent
+    {...rest}
+    {side}
+    {align}
+    {sideOffset}
+    collisionPadding={8}
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby={context.state.title ? `${context.id}-title` : undefined}
+    aria-describedby={context.state.description ? `${context.id}-description` : undefined}
+    data-ui="hover-card-content"
+    data-surface={surface}
+    class={cn(
+        className,
+        overlaySurface(surface),
+        'mielui-popup mielui-motion-panel mielui-float-frame w-64 max-w-[calc(100vw-var(--spacing)*4)] overflow-hidden text-[length:var(--font-size-body)] text-foreground shadow-[var(--elevation-float)]'
+    )}
+>
+    <div class="mielui-inset-surface p-4">
+        {@render children?.()}
+    </div>
+</HoverCardContent>

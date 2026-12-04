@@ -1,25 +1,22 @@
-import { CalendarDate, CalendarDateTime, type DateValue, isWeekend } from '@internationalized/date';
 import { type AttributeValues, changed, compact, expression, quote, tag } from './code';
 import { number, type PlaygroundValues, select, toggle } from './controls';
 
-const BOOKED_MONTH = 9;
-const BOOKED_DAYS = [8, 9, 22];
+const BOOKED = ['2026-09-08', '2026-09-09', '2026-09-22'];
+const WEEKENDS = { weekday: [0, 6] };
 const LOCALES = ['en-US', 'en-GB', 'fr-FR', 'de-DE', 'ja-JP'] as const;
 
 export const DEFAULT_LOCALE = 'en-US';
 export const MIN_DAYS = 2;
 export const MAX_DAYS = 7;
 
-export const minDate = new CalendarDate(2026, 9, 7);
-export const maxDate = new CalendarDate(2026, 10, 16);
-export const startDate = new CalendarDate(2026, 9, 17);
-export const endDate = new CalendarDate(2026, 9, 23);
-export const startTime = new CalendarDateTime(2026, 9, 17, 9, 30);
-export const endTime = new CalendarDateTime(2026, 9, 23, 18, 0);
+export const minDate = '2026-09-07';
+export const maxDate = '2026-10-16';
+export const startDate = '2026-09-17';
+export const endDate = '2026-09-23';
 
 const constraintControls = {
     bounds: toggle('Min and max dates', 'Behavior'),
-    weekends: toggle('Disable weekends', 'Behavior'),
+    weekends: toggle('Unavailable weekends', 'Behavior'),
     unavailable: toggle('Unavailable dates', 'Behavior')
 };
 
@@ -28,7 +25,7 @@ export const calendarControls = {
     header: select('Header', ['arrows', 'selects'], 'arrows'),
     locale: select('Locale', LOCALES, DEFAULT_LOCALE, 'Appearance'),
     weekdayFormat: select('Weekday format', ['narrow', 'short', 'long'], 'short', 'Appearance'),
-    numberOfMonths: number('Months', 1, {
+    months: number('Months', 1, {
         min: 1,
         max: 2,
         step: 1,
@@ -38,10 +35,9 @@ export const calendarControls = {
     ...constraintControls
 };
 
-/** The controls of a date picker. The granularity select sits in the toolbar. */
+/** The controls of a date picker. The surface select sits in the toolbar. */
 export const pickerControls = {
-    granularity: select('Granularity', ['day', 'hour', 'minute', 'second'], 'day'),
-    surface: select('Surface', ['theme', 'solid', 'glass'], 'theme', 'Appearance'),
+    surface: select('Surface', ['theme', 'solid', 'glass'], 'theme'),
     locale: select('Locale', LOCALES, DEFAULT_LOCALE, 'Appearance'),
     label: toggle('Label', 'Content', true),
     disabled: toggle('Disabled', 'State'),
@@ -57,45 +53,27 @@ type ConstraintValues = PlaygroundValues<typeof constraintControls>;
 type RangeValues = PlaygroundValues<typeof rangeControls>;
 type PickerValues = PlaygroundValues<typeof pickerControls>;
 
-export function isBooked(date: DateValue) {
-    return date.month === BOOKED_MONTH && BOOKED_DAYS.includes(date.day);
-}
+/** The dates the constraint controls mark unavailable, in ui-sdk's matcher shape. */
+export function unavailableDates(values: ConstraintValues) {
+    const matchers = compact([values.weekends && WEEKENDS, ...(values.unavailable ? BOOKED : [])]);
 
-export function weekendMatcher(locale: string) {
-    return (date: DateValue) => {
-        return isWeekend(date, locale);
-    };
-}
-
-export function hasTime(values: Pick<PickerValues, 'granularity'>) {
-    return values.granularity !== 'day';
-}
-
-function dateSource(date: CalendarDate | CalendarDateTime): string {
-    if (date instanceof CalendarDateTime) {
-        const parts = [date.year, date.month, date.day, date.hour, date.minute];
-
-        return `new CalendarDateTime(${parts.join(', ')})`;
-    }
-
-    return `new CalendarDate(${date.year}, ${date.month}, ${date.day})`;
+    return matchers.length > 0 ? matchers : undefined;
 }
 
 export function calendarAttributes(values: CalendarValues): AttributeValues {
     return {
         locale: changed(values.locale, DEFAULT_LOCALE),
         weekdayFormat: changed(values.weekdayFormat, 'short'),
-        numberOfMonths: changed(values.numberOfMonths, 1),
+        months: changed(values.months, 1),
         disabled: values.disabled
     };
 }
 
 export function constraintAttributes(values: ConstraintValues): AttributeValues {
     return {
-        minValue: values.bounds && expression(dateSource(minDate)),
-        maxValue: values.bounds && expression(dateSource(maxDate)),
-        isDateDisabled: values.weekends && expression('isWeekendDay'),
-        isDateUnavailable: values.unavailable && expression('isBooked')
+        min: values.bounds && minDate,
+        max: values.bounds && maxDate,
+        unavailable: (values.weekends || values.unavailable) && expression('unavailable')
     };
 }
 
@@ -106,117 +84,70 @@ export function rangeAttributes(values: RangeValues): AttributeValues {
     };
 }
 
-/** A date-time value already defaults to minute granularity, so only other units print. */
 export function pickerAttributes(values: PickerValues): AttributeValues {
     return {
         locale: changed(values.locale, DEFAULT_LOCALE),
-        granularity: hasTime(values) && changed(values.granularity, 'minute'),
         disabled: values.disabled
     };
 }
 
-/** The panel lines up with the trigger at the end of the field. */
 export function contentAttributes(values: Pick<PickerValues, 'surface'>): AttributeValues {
     return {
-        align: 'end',
         surface: changed(values.surface, 'theme')
     };
 }
 
-/** Prints the `@internationalized/date` import, stacked when it passes 100 columns. */
-export function dateImport(values: ConstraintValues, withTime = false): string {
-    const names = compact([
-        (!withTime || values.bounds) && 'CalendarDate',
-        withTime && 'CalendarDateTime',
-        'type DateValue',
-        values.weekends && 'isWeekend'
-    ]);
-    const inline = `    import { ${names.join(', ')} } from '@internationalized/date';`;
-
-    if (inline.length <= 100) {
-        return inline;
-    }
-
-    return `    import {
-        ${names.join(',\n        ')}
-    } from '@internationalized/date';`;
+export function valueDeclaration(): string {
+    return `    let value = $state<string | null>(${quote(startDate)});`;
 }
 
-export function valueDeclaration(withTime = false): string {
-    const start = withTime ? startTime : startDate;
-
-    return `    let value = $state<DateValue | undefined>(${dateSource(start)});`;
-}
-
-export function rangeDeclaration(withTime = false): string {
-    const start = withTime ? startTime : startDate;
-    const end = withTime ? endTime : endDate;
-
-    return `    let value = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: ${dateSource(start)},
-        end: ${dateSource(end)}
-    });`;
+export function rangeDeclaration(): string {
+    return `    let value = $state<[string, string] | null>([${quote(startDate)}, ${quote(endDate)}]);`;
 }
 
 /**
- * Prints the body of the example script: the booked days, then `declarations`, then the date
- * matchers the constraint controls switched on.
+ * Prints the body of the example script: `declarations`, then the unavailable dates the
+ * constraint controls switched on.
  */
 export function script(
-    values: ConstraintValues & {
-        locale: string;
-    },
+    values: ConstraintValues,
     declarations: readonly (string | false)[]
 ): string {
+    const matchers = compact([
+        values.weekends && '{ weekday: [0, 6] }',
+        ...(values.unavailable ? BOOKED.map(quote) : [])
+    ]);
     const lines = compact([
-        values.unavailable && `    const booked = [${BOOKED_DAYS.join(', ')}];`,
         ...declarations,
-        values.weekends &&
+        matchers.length > 0 &&
             `
-    function isWeekendDay(date: DateValue) {
-        return isWeekend(date, ${quote(values.locale)});
-    }`,
-        values.unavailable &&
-            `
-    function isBooked(date: DateValue) {
-        return date.month === ${BOOKED_MONTH} && booked.includes(date.day);
-    }`
+    const unavailable = [${matchers.join(', ')}];`
     ]);
 
     return lines.join('\n');
 }
 
-/** Prints the children snippet with month and year selects, through the closing Root tag. */
-export function headerSnippet(
-    name: string,
-    values: Pick<CalendarValues, 'locale' | 'numberOfMonths'>
-): string {
-    const indent = '                    ';
-    const month = tag(
-        `${name}.Month`,
-        {
-            locale: changed(values.locale, DEFAULT_LOCALE),
-            showHeading: values.numberOfMonths > 1
-        },
-        ' />',
-        indent,
-        ['{month}', '{weekdays}']
-    );
+/** Prints the month and year selects and the months, through the closing Root tag. */
+export function headerSnippet(name: string, values: Pick<CalendarValues, 'months'>): string {
+    const months = Array.from({ length: values.months }, (_, offset) => {
+        return `            ${tag(
+            `${name}.Month`,
+            {
+                offset: offset > 0 && offset,
+                showHeading: values.months > 1
+            },
+            ' />',
+            '            '
+        )}`;
+    });
 
     return `
-        {#snippet children({ months, weekdays })}
-            <${name}.Header>
-                <${name}.MonthSelect />
-                <${name}.YearSelect />
-            </${name}.Header>
-            <div class="flex max-w-full flex-wrap justify-center gap-3">
-                {#each months as month (month.value.toString())}
-${indent}${month}
-                {/each}
-            </div>
-        {/snippet}
+        <${name}.Header>
+            <${name}.MonthSelect />
+            <${name}.YearSelect />
+        </${name}.Header>
+        <div class="flex max-w-full flex-wrap justify-center gap-3">
+${months.join('\n')}
+        </div>
     </${name}.Root>`;
 }

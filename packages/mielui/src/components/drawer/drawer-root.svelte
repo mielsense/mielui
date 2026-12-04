@@ -1,64 +1,19 @@
 <script lang="ts">
-    import { type Snippet, untrack } from 'svelte';
-    import { Drawer as Primitive } from 'vaul-svelte';
+    import { Drawer as Primitive } from '@ui-sdk/svelte/drawer';
     import type { DrawerRootProps } from '.';
-    import { setDrawerContext } from './context';
+    import { type DrawerContext, setDrawerContext } from './context';
 
     let {
         open = $bindable(false),
-        nested = false,
+        side = 'bottom',
         dismissible = true,
         onOpenChange,
-        children,
-        ...rest
+        children
     }: DrawerRootProps = $props();
-    let overlay: HTMLDivElement | null = null;
-    let footer = $state<Snippet>();
-    let reportedOpen = untrack(() => open);
-
-    $effect(() => {
-        reportedOpen = open;
+    const context = $state<DrawerContext>({
+        footer: undefined
     });
-
-    function handleOpenChange(next: boolean) {
-        if (reportedOpen === next) {
-            return;
-        }
-        reportedOpen = next;
-        onOpenChange?.(next);
-    }
-
-    setDrawerContext({
-        get overlay() {
-            return overlay;
-        },
-        set overlay(next) {
-            overlay = next;
-        },
-        get footer() {
-            return footer;
-        },
-        set footer(next) {
-            footer = next;
-        },
-        close() {
-            if (!open || dismissible) {
-                return;
-            }
-            open = false;
-            handleOpenChange(false);
-        }
-    });
+    setDrawerContext(context);
 </script>
 
-<Primitive.Root
-    {...rest}
-    {nested}
-    {dismissible}
-    onOpenChange={handleOpenChange}
-    bind:open
-    autoFocus
-    shouldScaleBackground={false}
->
-    {@render children?.()}
-</Primitive.Root>
+<Primitive bind:open {side} {dismissible} {onOpenChange}> {@render children?.()} </Primitive>

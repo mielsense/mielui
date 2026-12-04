@@ -101,7 +101,7 @@
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text>
             <InlineText
-                text={"Set `name` to include the value in form submissions. Range mode submits two ordered values, which you can read with `FormData.getAll`. Disabled sliders are left out. Use `form` to target an external form. Resetting the form restores the initial value."}
+                text={"Set `name` to include the value in form submissions. Range mode submits one value, the two ends joined as `start/end`. Disabled sliders are left out. Use `form` to target an external form. Resetting the form restores the initial value."}
             />
         </Typography.Text>
         <Typography.Text>
@@ -161,7 +161,7 @@
             <Typography.H3 class="docs-subsection-heading">Range</Typography.H3>
             <Typography.Text variant="supporting">
                 <InlineText
-                    text={"Set `range` and bind a `[minimum, maximum]` pair. Handles stop at each other. `thumbLabels` names each handle for assistive technology. `onValueChange` receives a pair in range mode and a number in single-value mode."}
+                    text={"Set `range` and bind a `[minimum, maximum]` pair. Handles stop at each other. `thumbLabels` names each handle for assistive technology. `onValueChange` receives a pair in range mode and a number in single-value mode. With `name`, a range submits one `minimum/maximum` value, such as `20/80`."}
                 />
             </Typography.Text>
             <ComponentPreview code={RangeSrc}>

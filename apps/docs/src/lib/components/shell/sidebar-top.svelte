@@ -27,17 +27,20 @@
         </div>
         <Tooltip.Root>
             <Tooltip.Trigger>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Mielui on GitHub"
-                    class="size-8 text-foreground-muted hover:text-foreground"
-                >
-                    <HugeiconsIcon icon={Github} size={16} />
-                </Button>
+                {#snippet render({ props })}
+                    <Button
+                        {...props}
+                        variant="ghost"
+                        size="icon"
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Mielui on GitHub"
+                        class="size-8 text-foreground-muted hover:text-foreground"
+                    >
+                        <HugeiconsIcon icon={Github} size={16} />
+                    </Button>
+                {/snippet}
             </Tooltip.Trigger>
             <Tooltip.Content>
                 <span class="tabular-nums">GitHub · {formatStarCount(starCount)}</span>

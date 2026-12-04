@@ -1,6 +1,6 @@
 import { tick } from 'svelte';
 import { describe, expect, it } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import HoverCardFixture from '../../fixtures/HoverCardFixture.svelte';
 
@@ -47,8 +47,7 @@ describe('HoverCard -- hover opens after delay', () => {
     it('uses default delay of 200ms when not overridden (does NOT open at <100ms)', async () => {
         render(HoverCardFixture, {});
         await flush();
-        const trigger = document.querySelector('[data-testid="hovercard-trigger"]')?.parentElement;
-        trigger?.dispatchEvent(new MouseEvent('mouseenter'));
+        await page.getByTestId('hovercard-trigger').hover();
         await new Promise((r) => setTimeout(r, 40));
         await flush();
 
@@ -66,9 +65,7 @@ describe('HoverCard -- leave closes after closeDelay', () => {
         await flush();
         await expect.element(page.getByTestId('hovercard-title')).toBeInTheDocument();
 
-        const trigger = document.querySelector('[data-testid="hovercard-trigger"]')?.parentElement;
-        trigger?.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
-        trigger?.dispatchEvent(new FocusEvent('blur', { bubbles: true }));
+        await page.getByTestId('hovercard-trigger').unhover();
         await new Promise((r) => setTimeout(r, 100));
         await flush();
 
@@ -95,5 +92,35 @@ describe('HoverCard -- trigger element shape', () => {
         const wrapper = document.querySelector('[data-testid="hovercard-trigger"]')?.parentElement;
         expect(wrapper?.tagName.toLowerCase()).toBe('a');
         expect((wrapper as HTMLAnchorElement | null)?.getAttribute('href')).toBe('/user/123');
+    });
+});
+
+describe('HoverCard -- keyboard and press', () => {
+    it('a click on a button trigger opens and closes the card without waiting', async () => {
+        render(HoverCardFixture, { delay: 5000, closeDelay: 10 });
+        await flush();
+
+        const trigger = page.getByTestId('hovercard-trigger').element().parentElement;
+        trigger?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await expect.element(page.getByTestId('hovercard-title')).toBeInTheDocument();
+
+        trigger?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await expect.element(page.getByTestId('hovercard-title')).not.toBeInTheDocument();
+    });
+
+    it('keyboard focus opens the card after the delay and Escape closes it', async () => {
+        render(HoverCardFixture, { delay: 10, closeDelay: 10 });
+        await flush();
+
+        await userEvent.tab();
+        await userEvent.tab();
+        await expect.element(page.getByTestId('hovercard-title')).toBeInTheDocument();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByTestId('hovercard-title')).not.toBeInTheDocument();
+        expect(document.activeElement).toBe(
+            page.getByTestId('hovercard-trigger').element().parentElement
+        );
     });
 });

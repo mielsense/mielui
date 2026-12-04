@@ -1,4 +1,3 @@
-import type { VirtualElement } from '@floating-ui/dom';
 import type { ButtonVariant } from '@mielui/svelte/components/button';
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
@@ -24,26 +23,10 @@ export type PopoverContentProps = {
      */
     allowClickOutside?: boolean;
     /**
-     * Render the full-viewport dismiss layer under the panel while open.
-     * Defaults to `true`. Set to `false` for triggers that must stay
-     * clickable while open (e.g. an input-style combobox trigger);
-     * outside pointer dismissal still applies via `allowClickOutside`.
+     * Positions the panel against this element, or anything with `getBoundingClientRect()`,
+     * instead of the trigger. The panel then opens to the right of it, as a submenu does.
      */
-    dismissLayer?: boolean;
-    /**
-     * Moves the panel to the end of the document so ancestors cannot clip it. Set false to render
-     * it in place.
-     */
-    portal?: boolean;
-    /**
-     * Positions the panel against this element or virtual element instead of the trigger. The
-     * panel then opens to the right of it, as a submenu does.
-     */
-    refElement?: VirtualElement;
-    /** ARIA role of the panel. */
-    role?: 'dialog' | 'alertdialog' | 'menu' | 'listbox' | 'none';
-    /** Tab index of the panel. */
-    tabindex?: number;
+    refElement?: Element | { getBoundingClientRect(): DOMRect };
     /** Trap Tab focus inside the panel while open. Defaults to `true`. */
     focusTrap?: boolean;
     /** Lock document scrolling while the panel is open. Defaults to `true`. */
@@ -96,22 +79,12 @@ export type PopoverTriggerProps = {
     style?: string;
 } & Pick<
     HTMLButtonAttributes,
-    | 'disabled'
-    | 'type'
-    | 'name'
-    | 'value'
-    | 'id'
-    | 'role'
-    | 'tabindex'
-    | 'aria-label'
-    | 'aria-controls'
-    | 'aria-expanded'
-    | 'aria-haspopup'
+    'disabled' | 'type' | 'name' | 'value' | 'id' | 'tabindex' | 'aria-label'
 > &
     Partial<Record<`data-${string}`, string | boolean | null>>;
 export type PopoverTitleProps = DefaultProps;
 
-/** Mirrors floating-ui's placements: a side, optionally aligned to a corner. */
+/** A side of the trigger, optionally aligned to its start or end. */
 export type Placement =
     | 'top'
     | 'top-start'
@@ -125,18 +98,5 @@ export type Placement =
     | 'right'
     | 'right-start'
     | 'right-end';
-
-export type PopoverState = {
-    open: boolean;
-    buttonRef: HTMLElement | null;
-    popoverRef: HTMLElement | undefined;
-    placement: Placement;
-    closeTimeout: ReturnType<typeof setTimeout> | undefined;
-    hoverTimeout?: ReturnType<typeof setTimeout> | undefined;
-    hoverable: boolean;
-    delay: number | undefined;
-    closeDelay: number | undefined;
-    inert: boolean;
-};
 
 export { Content, Root, Title, Trigger };

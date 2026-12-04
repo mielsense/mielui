@@ -149,7 +149,7 @@ describe('Tabs -- variants', () => {
         render(TabsFixture, { props: { value: 'one', variant: 'default' } });
         await waitFor(() => {
             const list = queryRequired(document, '[data-ui="tabs-list"]');
-            const indicator = list.querySelector('div[aria-hidden="true"]');
+            const indicator = list.querySelector('[data-ui="tabs-indicator"]');
             expect(indicator?.className).toContain('h-[var(--size-hairline)]');
         });
     });
@@ -158,7 +158,7 @@ describe('Tabs -- variants', () => {
         render(TabsFixture, { props: { value: 'one', variant: 'segmented' } });
         await waitFor(() => {
             const list = queryRequired(document, '[data-ui="tabs-list"]');
-            const indicator = list.querySelector('div[aria-hidden="true"]');
+            const indicator = list.querySelector('[data-ui="tabs-indicator"]');
             expect(indicator).toHaveClass('mielui-glow', 'mielui-glow-neutral');
             expect(indicator?.className).toContain('shadow-[var(--mielui-glow-shadow)]');
         });
@@ -166,13 +166,11 @@ describe('Tabs -- variants', () => {
 
     it('ghost rests its fill on the selected tab', async () => {
         render(TabsFixture, { props: { value: 'one', variant: 'ghost' } });
-        // the selected tab carries the ghost fill (a sliding highlight element)
         await waitFor(() => {
             const list = queryRequired(document, '[data-ui="tabs-list"]');
-            const fill = list.querySelector('div[aria-hidden="true"]');
+            const fill = list.querySelector('[data-ui="tabs-indicator"]');
             expect(fill?.className).toContain('bg-[var(--color-wash)]');
         });
-        // and the active tab is still conveyed on the trigger itself
         const activeTrigger = required(screen.getByTestId('trig-one').closest('button'));
         expect(activeTrigger.getAttribute('aria-selected')).toBe('true');
         expect(activeTrigger.className).toContain('text-foreground');

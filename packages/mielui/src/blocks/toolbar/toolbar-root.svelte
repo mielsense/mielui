@@ -1,8 +1,8 @@
 <script lang="ts">
     import { cn, travelingHighlight } from '@mielui/svelte/utils';
-    import { Toolbar as Primitive } from 'bits-ui';
+    import { Toolbar as Primitive } from '@ui-sdk/svelte/toolbar';
     import type { ToolbarRootProps } from '.';
-    import { setToolbarOrientation, setToolbarVariant } from './context';
+    import { setToolbarContext } from './context';
 
     let {
         element = $bindable(null),
@@ -12,8 +12,15 @@
         class: className,
         ...rest
     }: ToolbarRootProps = $props();
-    setToolbarOrientation(() => orientation);
-    setToolbarVariant(() => variant);
+
+    setToolbarContext({
+        get orientation() {
+            return orientation;
+        },
+        get variant() {
+            return variant;
+        }
+    });
 
     const shell =
         'flex items-center gap-1 rounded-[min(calc(var(--radius-control)+var(--spacing)),calc(var(--size-control-sm)/2+var(--spacing)))] p-1 text-foreground';
@@ -37,18 +44,22 @@
         };
     });
 </script>
-<Primitive.Root
-    {...rest}
-    bind:ref={element}
-    {orientation}
-    data-ui="toolbar"
-    data-variant={variant}
-    class={cn(
-        className,
-        variant === 'depth' ? depth : flat,
-        orientation === 'vertical' && 'flex-col items-stretch',
-        shell
-    )}
->
-    {@render children?.()}
-</Primitive.Root>
+
+<Primitive {...rest} {orientation}>
+    {#snippet render({ props })}
+        <div
+            {...props}
+            bind:this={element}
+            data-ui="toolbar"
+            data-variant={variant}
+            class={cn(
+                className,
+                variant === 'depth' ? depth : flat,
+                orientation === 'vertical' && 'flex-col items-stretch',
+                shell
+            )}
+        >
+            {@render children?.()}
+        </div>
+    {/snippet}
+</Primitive>

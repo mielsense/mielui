@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Search01Icon as Search } from '@hugeicons/core-free-icons';
-    import { Combobox as ComboboxPrimitive } from 'bits-ui';
+    import { ComboboxInput } from '@ui-sdk/svelte/combobox';
     import { untrack } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { findComboboxLabels, getComboboxContext } from './context';
@@ -35,19 +35,16 @@
         class="shrink-0 text-foreground-muted"
         aria-hidden="true"
     />
-    <ComboboxPrimitive.Input
-        bind:ref={input}
-        type="text"
+    <ComboboxInput
         placeholder={labels?.()?.searchPlaceholder ?? 'Search…'}
-        autocomplete="off"
         aria-label={labels?.()?.search ?? 'Search options'}
-        aria-controls={`combobox-${context.id}-listbox`}
-        oninput={context.handleInput}
-        onkeydown={context.handleKeydown}
-        class="min-w-0 flex-1 bg-transparent text-[length:var(--font-size-body)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-foreground outline-none placeholder:text-foreground-muted"
     >
-        {#snippet child({ props })}
-            <input {...props} value={context.inputValue} />
+        {#snippet render({ props })}
+            <input
+                {...props}
+                bind:this={input}
+                class="min-w-0 flex-1 bg-transparent text-[length:var(--font-size-body)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-foreground outline-none placeholder:text-foreground-muted"
+            />
         {/snippet}
-    </ComboboxPrimitive.Input>
+    </ComboboxInput>
 </div>

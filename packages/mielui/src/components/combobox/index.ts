@@ -40,7 +40,7 @@ export type ComboboxLabels = {
     empty?: string;
 };
 
-export type ComboboxRootProps = PopoverProps & {
+export type ComboboxRootProps = Omit<PopoverProps, 'hoverable' | 'delay' | 'closeDelay'> & {
     /**
      * Overrides the built-in text and accessible names. Every key is optional and English is the
      * fallback.

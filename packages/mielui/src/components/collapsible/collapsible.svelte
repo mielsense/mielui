@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { Collapsible as BitsCollapsible } from 'bits-ui';
+    import { Collapsible as CollapsiblePrimitive } from '@ui-sdk/svelte/collapsible';
     import type { CollapsibleProps } from '.';
 
     let { open = $bindable(false), children, disabled = false }: CollapsibleProps = $props();
 </script>
 
-<BitsCollapsible.Root bind:open {disabled}>
-    {#snippet child()}
+<CollapsiblePrimitive bind:open {disabled}>
+    {#snippet render()}
         {@render children?.()}
     {/snippet}
-</BitsCollapsible.Root>
+</CollapsiblePrimitive>

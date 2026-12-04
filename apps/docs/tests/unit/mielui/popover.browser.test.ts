@@ -1,21 +1,9 @@
 import { tick } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import PopoverFixture from '../../fixtures/PopoverFixture.svelte';
-
-/*
- * Browser-runner justified per strategy Sec.7.1: floating-ui positioning,
- * focus management across portal-like content, click-outside through
- * document-level listener, real keyboard event propagation.
- *
- * We do not verify the *exact* position from floating-ui (that's
- * floating-ui's own contract). We verify that positioning is APPLIED
- * (style.left/top set) and that the open/close lifecycle works.
- *
- * Initial and controlled open props are covered alongside trigger-driven
- * state so SSR and client behavior stay aligned.
- */
+import { pageScrollLocked, queryRequired } from '../../test-utils';
 
 async function flush() {
     await tick();
@@ -68,22 +56,20 @@ describe('Popover -- close paths', () => {
         render(PopoverFixture, { open: false });
         await flush();
         await openViaTrigger();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await userEvent.keyboard('{Escape}');
-        await flush();
-        expect(document.body.style.overflow).not.toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 
     it('restores the page lock when closed from its trigger', async () => {
         render(PopoverFixture, { open: false });
         await flush();
         await openViaTrigger();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await page.getByTestId('popover-trigger-label').click();
-        await flush();
-        expect(document.body.style.overflow).not.toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 
     it('closes on Escape', async () => {
@@ -103,9 +89,12 @@ describe('Popover -- close paths', () => {
         await openViaTrigger();
         await expect.element(page.getByText('Popover Title')).toBeInTheDocument();
 
-        const dismiss = document.querySelector('[data-ui="popover-dismiss"]') as HTMLElement;
-        expect(dismiss).toBeTruthy();
-        await userEvent.click(dismiss, { position: { x: 10, y: window.innerHeight - 20 } });
+        await userEvent.click(document.documentElement, {
+            position: {
+                x: 10,
+                y: window.innerHeight - 20
+            }
+        });
         await flush();
         await expect.element(page.getByText('Popover Title')).not.toBeInTheDocument();
     });
@@ -159,48 +148,39 @@ describe('Popover -- inert, focus, and nested scroll', () => {
         await flush();
         expect(panel.contains(document.activeElement)).toBe(true);
     });
-
-    it('locks nested overflow containers while open', async () => {
-        const scroller = document.createElement('div');
-        scroller.style.overflow = 'auto';
-        scroller.style.height = '40px';
-        const inner = document.createElement('div');
-        inner.style.height = '200px';
-        scroller.append(inner);
-        document.body.append(scroller);
-
-        render(PopoverFixture, { open: false });
-        await flush();
-        await openViaTrigger();
-        expect(scroller.style.overflow).toBe('hidden');
-
-        await userEvent.keyboard('{Escape}');
-        await flush();
-        expect(scroller.style.overflow).toBe('auto');
-        scroller.remove();
-    });
 });
 
 describe('Popover -- positioning is applied', () => {
-    it('applies inline positioning styles when open', async () => {
-        render(PopoverFixture, { open: false });
-        await flush();
-        await openViaTrigger();
-
-        const content = document.querySelector('[data-floating-content]') as HTMLElement;
-        expect(content).toBeInTheDocument();
-        expect(content.style.left).not.toBe('');
-        expect(content.style.top).not.toBe('');
-    });
-
     it.each(['top', 'bottom', 'left', 'right'] as const)(
-        'accepts placement="%s" without errors',
+        'places the panel on the %s side of its trigger',
         async (placement) => {
+            const room = {
+                top: 'padding-top',
+                bottom: 'padding-bottom',
+                left: 'padding-left',
+                right: 'padding-right'
+            }[placement];
+            document.body.style.setProperty(room, '320px');
+            onTestFinished(() => {
+                document.body.style.removeProperty(room);
+            });
             render(PopoverFixture, { open: false, placement });
             await flush();
             await openViaTrigger();
-            const content = document.querySelector('[data-floating-content]') as HTMLElement;
-            expect(content).toBeInTheDocument();
+
+            const content = queryRequired(document, '[data-ui="popover-content"]');
+            const trigger = queryRequired(document, '[data-testid="popover-trigger-label"]');
+            const panel = content.getBoundingClientRect();
+            const anchor = trigger.getBoundingClientRect();
+            const sides = {
+                top: panel.bottom <= anchor.top,
+                bottom: panel.top >= anchor.bottom,
+                left: panel.right <= anchor.left,
+                right: panel.left >= anchor.right
+            };
+
+            await expect.poll(() => content.getAttribute('data-side')).toBe(placement);
+            expect(sides[placement]).toBe(true);
         }
     );
 });
@@ -235,26 +215,24 @@ function wait(ms: number) {
 }
 
 describe('Popover -- reopening while it closes', () => {
-    it('turns the same panel around from its current opacity', async () => {
+    it('reuses the closing panel and finishes open', async () => {
         const root = document.documentElement.style;
         const screen = render(PopoverFixture, { open: true });
         await wait(400);
-        root.setProperty('--motion-duration-panel-in', '6000ms');
-        root.setProperty('--motion-duration-panel-out', '6000ms');
+        root.setProperty('--motion-duration-panel-in', '600ms');
+        root.setProperty('--motion-duration-panel-out', '600ms');
         try {
             await screen.rerender({ open: false });
-            await wait(500);
-            const closing = document.querySelector<HTMLElement>('[data-ui="popover-content"]');
-            const closingOpacity = Number(getComputedStyle(closing as HTMLElement).opacity);
-            expect(closingOpacity).toBeGreaterThan(0.1);
-            expect(closingOpacity).toBeLessThan(0.9);
+            const closing = queryRequired(document, '[data-ui="popover-content"]');
+            await expect.poll(() => closing.hasAttribute('data-ending-style')).toBe(true);
 
             await screen.rerender({ open: true });
-            await wait(50);
 
             expect(document.querySelector('[data-ui="popover-content"]')).toBe(closing);
-            const reopenedOpacity = Number(getComputedStyle(closing as HTMLElement).opacity);
-            expect(reopenedOpacity).toBeGreaterThanOrEqual(closingOpacity - 0.05);
+            await expect
+                .poll(() => Number(getComputedStyle(closing).opacity), { timeout: 3000 })
+                .toBe(1);
+            expect(closing.hasAttribute('data-open')).toBe(true);
         } finally {
             root.removeProperty('--motion-duration-panel-in');
             root.removeProperty('--motion-duration-panel-out');

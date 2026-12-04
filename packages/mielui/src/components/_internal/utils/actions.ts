@@ -141,7 +141,7 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
     const itemSelector = options.itemSelector ?? '[data-collection-item]';
     const restingSelector =
         options.restingSelector ??
-        `${itemSelector}[data-collection-active="true"], ${itemSelector}[aria-selected="true"], ${itemSelector}[data-state="open"]`;
+        `${itemSelector}[data-collection-active="true"], ${itemSelector}[data-highlighted], ${itemSelector}[aria-selected="true"], ${itemSelector}[data-open]`;
     const highlight = document.createElement('span');
     highlight.className = 'mielui-item-highlight';
     highlight.setAttribute('aria-hidden', 'true');
@@ -303,7 +303,8 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
             'aria-selected',
             'aria-disabled',
             'data-collection-active',
-            'data-state',
+            'data-highlighted',
+            'data-open',
             'disabled',
             'hidden'
         ]

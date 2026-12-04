@@ -14,7 +14,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['components/_internal/field-metadata', 'hugeicons-icon', 'utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         'tailwind-merge': '^3.0.0',

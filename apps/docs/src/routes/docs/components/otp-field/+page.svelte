@@ -44,8 +44,7 @@
                 {const root = $derived({
                     'aria-label': 'Verification code',
                     length: values.length,
-                    pattern: alphanumeric ? '^[a-zA-Z0-9]*$' : undefined,
-                    inputmode: alphanumeric ? 'text' : undefined,
+                    pattern: alphanumeric ? 'alphanumeric' : undefined,
                     disabled: values.disabled,
                     'aria-invalid': values.invalid ? 'true' : undefined
                 } as const)}
@@ -82,12 +81,12 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Bind `value` to the entered code. One native input handles focus, selection, paste, autofill, and form submission; the visible cells are hidden from assistive technology. Name the field with a Label whose `for` matches Root's `id`, with `aria-label`, or with Field.Control. `bind:element` gives you that input."}
+                text={"Bind `value` to the entered code. One native input handles focus, selection, paste, autofill, and form submission; the visible cells are hidden from assistive technology. Name the field with a Label whose `for` matches Root's `id`, with `aria-label`, or with Field.Control. Root passes `id` and `aria-*` attributes to that input, and `bind:element` gives you the root element around the cells."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Digits are accepted by default and `autocomplete` defaults to `one-time-code`. Set `pattern` and `inputmode` together for another alphabet, and use `pasteTransformer` to clean up pasted text. Set `minlength` to the same number as `length`, together with `required`, when the browser must reject incomplete codes. Always verify the code on the server."}
+                text={"Digits are accepted by default and `autocomplete` defaults to `one-time-code`. Set `pattern` to `letters`, `alphanumeric`, or a regular expression each character must match; the touch keyboard follows it unless you set `inputmode`. Pasted codes drop spaces and dashes on their own, and `pasteTransformer` rewrites pasted text further. The browser rejects an incomplete code, and `required` also rejects an empty one. Always verify the code on the server."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
@@ -135,7 +134,7 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`textalign` aligns the hidden input's text to the `left`, `center`, or `right`, which matters only when you render your own cells. `pushPasswordManagerStrategy` decides what happens when a password manager adds its badge: `increase-width` widens the input so the badge sits beside the cells, and `none` leaves it alone."}
+                text={"`textalign` aligns the hidden input's text to the `left`, `center`, or `right`, which matters only when you render your own cells. When a password manager adds its badge, the input widens so the badge sits beside the cells."}
             />
         </Typography.Text>
         <CodeBlock

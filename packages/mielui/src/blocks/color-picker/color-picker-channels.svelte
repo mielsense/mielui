@@ -57,10 +57,7 @@
 >
     {#each channels as channel (channel.key)}
         <div class="flex items-center gap-2">
-            <span
-                aria-hidden="true"
-                class="w-3 shrink-0 font-mono text-xs uppercase text-foreground-muted"
-            >
+            <span aria-hidden="true" class="w-3 shrink-0 font-mono text-xs text-foreground-muted">
                 {channel.key}
             </span>
             <Slider

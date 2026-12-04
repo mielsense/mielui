@@ -96,7 +96,7 @@ describe('publishable package contract', () => {
 
     test('ships only the styling runtimes required by public components', async () => {
         const tooltip = await readFile(
-            new URL('./src/components/tooltip/shared-tooltip.ts', import.meta.url),
+            new URL('./src/components/tooltip/text.ts', import.meta.url),
             'utf8'
         );
 

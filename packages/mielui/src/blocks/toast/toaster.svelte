@@ -1,5 +1,6 @@
 <script lang="ts">
     import { cn, visualViewportBounds } from '@mielui/svelte/utils';
+    import { persistentLayer } from '../../components/_internal/overlay/persistent-layer';
     import type { ToastLabels } from '.';
     import { setToastLabels } from './context';
     import { getToastPrimaryHostId, setToastUIState } from './lib.svelte';
@@ -32,21 +33,18 @@
             return toastState.data.toasts;
         }
     });
-    let portalEl = $state<HTMLDivElement>();
+    let viewport = $state<HTMLDivElement>();
 
     $effect(() => {
-        if (!portalEl || typeof document === 'undefined') {
+        if (!viewport) {
             return;
         }
-        document.body.appendChild(portalEl);
-        return () => {
-            portalEl?.remove();
-        };
+        viewport.showPopover();
     });
 
     const viewportClass =
         // token-lint-disable-next-line no-literal-length: safe-area fallbacks
-        'pointer-events-none fixed inset-x-0 top-[var(--mielui-viewport-top)] z-200 flex h-[var(--mielui-viewport-height)] items-end justify-center px-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:justify-end sm:p-6';
+        'mielui-popup pointer-events-none fixed inset-x-0 top-[var(--mielui-viewport-top)] flex h-[var(--mielui-viewport-height)] w-auto items-end overflow-visible justify-center px-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:justify-end sm:p-6';
     const stackClass =
         // token-lint-disable-next-line no-literal-length: toast stack max width
         'pointer-events-auto relative w-full max-w-[min(100%,26rem)] transition-[height] [transition-duration:var(--motion-duration-toast-in)] ease-[var(--ease-out)] motion-reduce:transition-none sm:max-w-90';
@@ -55,7 +53,13 @@
 {#if isPrimary && variant === 'notch'}
     <NotchHost toasts={toastState.data.toasts} {side} {labels} />
 {:else if isPrimary}
-    <div bind:this={portalEl} use:visualViewportBounds data-overlay-root class={viewportClass}>
+    <div
+        bind:this={viewport}
+        popover="manual"
+        use:visualViewportBounds
+        use:persistentLayer
+        class={viewportClass}
+    >
         <div
             role="region"
             aria-label={labels?.region ?? 'Notifications'}

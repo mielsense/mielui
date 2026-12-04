@@ -44,8 +44,6 @@ export type StudioExtensions = {
     brandColors: BrandColors;
     foundationColors: FoundationColors;
     advancedTokens: AdvancedTokens;
-    borders: 'double' | 'single';
-    insetPosition: 'top' | 'bottom';
     edgeHighlight: number;
     surfaceShadows: boolean;
     controlShadows: boolean;
@@ -75,23 +73,23 @@ export const STUDIO_EXTENSIONS_KEY = 'mielui-studio-extensions-v1';
 export const DEFAULT_FOUNDATION_COLORS: FoundationColors = {
     light: {
         base: '#ffffff',
-        border: '#e5e5e5',
-        background: '#f6f6f6',
-        secondary: '#e9e9e9',
-        foreground: '#292929',
-        foregroundMuted: '#6d6d6d',
+        border: '#e3e3e3',
+        background: '#f3f2ec',
+        secondary: '#e6e5dd',
+        foreground: '#161814',
+        foregroundMuted: '#646b60',
         onPrimary: '#21151e',
-        buttonForeground: '#292929'
+        buttonForeground: '#161814'
     },
     dark: {
-        base: '#131313',
-        border: '#2d2d2d',
-        background: '#1a1a1a',
-        secondary: '#262626',
-        foreground: '#ededed',
-        foregroundMuted: '#969696',
+        base: '#0b0d0a',
+        border: '#2b2c29',
+        background: '#10120f',
+        secondary: '#1c1f1a',
+        foreground: '#ececea',
+        foregroundMuted: '#858d80',
         onPrimary: '#21151e',
-        buttonForeground: '#ededed'
+        buttonForeground: '#ececea'
     }
 };
 
@@ -188,6 +186,28 @@ export const LEGACY_FOUNDATION_COLORS: FoundationColors[] = [
             onPrimary: '#21151e',
             buttonForeground: '#ededed'
         }
+    },
+    {
+        light: {
+            base: '#ffffff',
+            border: '#e5e5e5',
+            background: '#f6f6f6',
+            secondary: '#e9e9e9',
+            foreground: '#292929',
+            foregroundMuted: '#6d6d6d',
+            onPrimary: '#21151e',
+            buttonForeground: '#292929'
+        },
+        dark: {
+            base: '#131313',
+            border: '#2d2d2d',
+            background: '#1a1a1a',
+            secondary: '#262626',
+            foreground: '#ededed',
+            foregroundMuted: '#969696',
+            onPrimary: '#21151e',
+            buttonForeground: '#ededed'
+        }
     }
 ];
 
@@ -215,36 +235,36 @@ export const baseSwatches = [
     { label: 'White', value: '#ffffff' },
     { label: 'Porcelain', value: '#fafaf9' },
     { label: 'Graphite', value: '#202020' },
-    { label: 'Ink', value: '#131313' }
+    { label: 'Moss', value: '#0b0d0a' }
 ];
 
 export const borderSwatches = [
-    { label: 'Mist', value: '#e5e5e5' },
+    { label: 'Mist', value: '#e3e3e3' },
     { label: 'Silver', value: '#d4d4d2' },
     { label: 'Graphite', value: '#454545' },
-    { label: 'Charcoal', value: '#2d2d2d' }
+    { label: 'Charcoal', value: '#2b2c29' }
 ];
 
 export const backgroundSwatches = [
-    { label: 'Stage', value: '#f6f6f6' },
+    { label: 'Stage', value: '#f3f2ec' },
     { label: 'Paper', value: '#fdfdfd' },
     { label: 'Slate', value: '#111318' },
-    { label: 'Night', value: '#1a1a1a' }
+    { label: 'Night', value: '#10120f' }
 ];
 
 export const secondarySwatches = [
-    { label: 'Soft', value: '#e9e9e9' },
+    { label: 'Soft', value: '#e6e5dd' },
     { label: 'Stone', value: '#e7e5e4' },
     { label: 'Smoke', value: '#303030' },
-    { label: 'Carbon', value: '#262626' }
+    { label: 'Carbon', value: '#1c1f1a' }
 ];
 
 export const foregroundSwatches = [
-    { label: 'Ink', value: '#292929' },
+    { label: 'Ink', value: '#161814' },
     { label: 'Charcoal', value: '#3a3a3a' },
     { label: 'Pewter', value: '#6d6d6d' },
     { label: 'Mist', value: '#969696' },
-    { label: 'Snow', value: '#ededed' }
+    { label: 'Snow', value: '#ececea' }
 ];
 
 export const onPrimarySwatches = [

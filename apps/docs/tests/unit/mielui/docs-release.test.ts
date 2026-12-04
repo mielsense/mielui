@@ -48,7 +48,7 @@ describe('docs release contracts', () => {
         const homepage = readFileSync(resolve(root, 'apps/docs/src/routes/+page.svelte'), 'utf8');
         const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
         expect(homepage).toContain(`\${components.length} Svelte`);
-        expect(homepage).toMatch(/\{components\.length\}\s+components for Svelte 5/);
+        expect(homepage).toMatch(/\{components\.length\}\s+components, free and MIT licensed/);
         expect(readme).toContain(`badge/Components-${components.length}-`);
     });
 
@@ -256,9 +256,8 @@ describe('docs release contracts', () => {
         expect(viteConfig).toContain("process.env.DOCS_ADAPTER === 'node'");
         expect(viteConfig).toMatch(/noExternal:\s*\[/);
         for (const dependency of [
-            'bits-ui',
+            '@ui-sdk/svelte',
             '@tanstack/svelte-table',
-            '@floating-ui/dom',
             'clsx',
             'tailwind-variants'
         ]) {

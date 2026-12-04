@@ -2,10 +2,8 @@
     import { ArrowRight01Icon as ChevronRight } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { ContextMenu as MenuPrimitive, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { MenuSubTrigger } from '@ui-sdk/svelte/menu';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
-    import { buttonAttributes } from '../_internal/button-attributes';
     import type { ContextMenuSubTriggerProps } from '.';
 
     let {
@@ -16,12 +14,10 @@
     }: ContextMenuSubTriggerProps = $props();
 </script>
 
-<MenuPrimitive.SubTrigger>
-    {#snippet child({ props })}
+<MenuSubTrigger {...rest}>
+    {#snippet render({ props })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
-            role="menuitem"
-            aria-haspopup="menu"
+            {...props}
             data-collection-item
             class={cn(className, 'mielui-menu-item', inset && 'ps-8')}
             unstyled
@@ -34,4 +30,4 @@
             />
         </Button>
     {/snippet}
-</MenuPrimitive.SubTrigger>
+</MenuSubTrigger>

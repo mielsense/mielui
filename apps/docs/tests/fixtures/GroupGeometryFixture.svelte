@@ -5,6 +5,7 @@
     import * as Group from '@mielui/svelte/components/group';
     import { Input } from '@mielui/svelte/components/input';
     import * as Select from '@mielui/svelte/components/select';
+    import * as Tooltip from '@mielui/svelte/components/tooltip';
 
     const sizes = ['sm', 'md', 'lg'] as const;
 </script>
@@ -35,6 +36,38 @@
         <Button {size} variant="outline">Edit</Button>
     </Group.Root>
 {/each}
+<Group.Root data-trailing="select">
+    <Button variant="outline">Edit</Button>
+    <Group.Separator />
+    <Select.Root>
+        <Select.Trigger>Role</Select.Trigger>
+        <Select.Content>
+            <Select.Item value="admin">Admin</Select.Item>
+            <Select.Item value="member">Member</Select.Item>
+        </Select.Content>
+    </Select.Root>
+</Group.Root>
+<Group.Root data-trailing="combobox">
+    <Button variant="outline">Edit</Button>
+    <Group.Separator />
+    <Combobox.Root>
+        <Combobox.Trigger placeholder="Find a role" />
+        <Combobox.Content>
+            <Combobox.Results>
+                <Combobox.Item value="admin" label="Admin" />
+                <Combobox.Item value="member" label="Member" />
+            </Combobox.Results>
+        </Combobox.Content>
+    </Combobox.Root>
+</Group.Root>
+<Group.Root data-trailing="tooltip">
+    <Button variant="outline">Edit</Button>
+    <Group.Separator />
+    <Tooltip.Root>
+        <Tooltip.Trigger variant="outline">Share</Tooltip.Trigger>
+        <Tooltip.Content>Share this role</Tooltip.Content>
+    </Tooltip.Root>
+</Group.Root>
 <table class="w-full">
     <tbody>
         <tr>

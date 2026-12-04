@@ -37,7 +37,7 @@
 
     const insetClasses = [
         'mielui-inset-frame shadow-[var(--elevation-1)]',
-        '[--data-table-radius:calc(var(--mielui-plate-radius)-var(--border-size)-var(--mielui-modal-inset))]',
+        '[--data-table-radius:calc(var(--mielui-plate-radius)-var(--border-size))]',
         '[&_[data-ui=table]]:rounded-none [&_[data-ui=table]]:border-0 [&_[data-ui=table]]:bg-transparent [&_[data-ui=table]]:p-0 [&_[data-ui=table]]:shadow-none',
         '[&>[data-ui=table-scroll-area]]:rounded-[var(--data-table-radius)]! [&>[data-ui=table-scroll-area]]:[corner-shape:squircle]',
         '[&>[data-ui=table-scroll-area]~*]:[--size-icon-md:var(--size-control-sm)] [&>[data-ui=table-scroll-area]~*]:px-3 [&>[data-ui=table-scroll-area]~*]:py-1'

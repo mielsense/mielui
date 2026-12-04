@@ -1,25 +1,16 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { SelectValue } from '@ui-sdk/svelte/select';
     import type { SelectValueProps } from '.';
-    import { getSelectContext } from './context';
 
     let { placeholder = 'Select', class: className }: SelectValueProps = $props();
-
-    const { state } = getSelectContext();
-
-    const hasValue = $derived(state.value.length > 0);
-    const label = $derived(hasValue ? state.selectedLabel : '');
-    const text = $derived(hasValue ? label : placeholder);
 </script>
 
-<span
+<SelectValue
+    {placeholder}
     data-ui="select-value"
-    data-placeholder={hasValue ? undefined : ''}
     class={cn(
         className,
-        'min-w-0 truncate',
-        hasValue ? 'text-foreground' : 'text-foreground-muted'
+        'min-w-0 truncate text-foreground data-placeholder:text-foreground-muted'
     )}
->
-    {text}
-</span>
+/>

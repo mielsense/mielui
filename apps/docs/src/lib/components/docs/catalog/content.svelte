@@ -33,6 +33,7 @@
     import * as Tabs from '@mielui/svelte/components/tabs';
     import { type TaskStep, TaskSteps } from '@mielui/svelte/components/task-steps';
     import * as Tool from '@mielui/svelte/components/tool';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
     import * as Typography from '@mielui/svelte/components/typography';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
 
@@ -257,10 +258,14 @@
                 <Composer.Actions>
                     <Attachment.Trigger variant="outline" />
                     <Select.Root value="Plan">
-                        <Select.Trigger variant="outline" class="w-auto">
-                            <HugeiconsIcon icon={Workflow} size={14} aria-hidden="true" />
-                            Plan
-                        </Select.Trigger>
+                        <Toolbar.Button>
+                            {#snippet render({ props })}
+                                <Select.Trigger {...props} variant="outline" class="w-auto">
+                                    <HugeiconsIcon icon={Workflow} size={14} aria-hidden="true" />
+                                    Plan
+                                </Select.Trigger>
+                            {/snippet}
+                        </Toolbar.Button>
                     </Select.Root>
                 </Composer.Actions>
                 <Composer.Submit class="ml-auto" />

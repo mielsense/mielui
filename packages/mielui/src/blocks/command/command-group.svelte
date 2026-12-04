@@ -1,5 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { CommandGroup, CommandGroupLabel } from '@ui-sdk/svelte/command';
     import type { Snippet } from 'svelte';
     import { getCommandContext } from './context';
 
@@ -14,17 +15,14 @@
     let { children, class: className, heading, ...rest }: Props = $props();
 </script>
 
-<div {...rest} role="group" aria-label={heading} class="flex flex-col gap-0.5 pt-0.5">
+<CommandGroup {...rest} aria-label={heading} class="flex flex-col gap-0.5 pt-0.5">
     {#if command.searchContent === ''}
-        <p
-            class={cn(
-                className,
-                'mielui-menu-label'
-            )}
-        >
-            {heading}
-        </p>
+        <CommandGroupLabel class={cn(className, 'mielui-menu-label')}>
+            {#snippet render({ props })}
+                <p {...props}>{heading}</p>
+            {/snippet}
+        </CommandGroupLabel>
     {/if}
 
     {@render children?.()}
-</div>
+</CommandGroup>

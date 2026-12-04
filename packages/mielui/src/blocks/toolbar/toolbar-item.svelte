@@ -1,28 +1,31 @@
 <script lang="ts">
     import { pressable } from '@mielui/svelte/utils';
-    import { Toolbar as Primitive } from 'bits-ui';
+    import { Toggle } from '@ui-sdk/svelte/toggle';
     import type { ToolbarItemProps } from '.';
-    import { getToolbarVariant } from './context';
+    import { readToolbarContext } from './context';
     import { toolbarActionClass } from './styles';
 
     let {
         element = $bindable(null),
+        disabled,
         children,
         class: className,
         ...rest
     }: ToolbarItemProps = $props();
-    const variant = getToolbarVariant();
+    const toolbar = readToolbarContext();
 </script>
-<Primitive.GroupItem {...rest} bind:ref={element}>
-    {#snippet child({ props, pressed })}
+
+<Toggle {...rest} disabled={disabled ?? undefined}>
+    {#snippet render({ props, state })}
         <button
-            type="button"
             {...props}
+            bind:this={element}
+            type="button"
             use:pressable
             data-ui="toolbar-item"
-            class={toolbarActionClass(className, variant(), pressed)}
+            class={toolbarActionClass(className, toolbar.variant, state.pressed)}
         >
-            {@render children?.({ pressed })}
+            {@render children?.({ pressed: state.pressed })}
         </button>
     {/snippet}
-</Primitive.GroupItem>
+</Toggle>

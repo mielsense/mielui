@@ -5,8 +5,8 @@ import TabsGeometryFixture from '../../fixtures/TabsGeometryFixture.svelte';
 
 function geometry() {
     const list = document.querySelector<HTMLElement>('[data-ui="tabs-list"]');
-    const active = list?.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
-    const indicator = list?.querySelector<HTMLElement>(':scope > [aria-hidden="true"]');
+    const active = list?.querySelector<HTMLElement>('[role="tab"][data-selected]');
+    const indicator = list?.querySelector<HTMLElement>('[data-ui="tabs-indicator"]');
     if (!list || !active || !indicator) {
         throw new Error('Missing tabs geometry');
     }
@@ -18,7 +18,9 @@ for (const orientation of ['horizontal', 'vertical'] as const) {
         `keeps fractional ${orientation} rail padding balanced through keyboard selection and press scale (fixed fractional width: %s)`,
         async (fractionalWidth) => {
             render(TabsGeometryFixture, { orientation, fractionalWidth });
-            await expect.poll(() => geometry().indicator.style.height).not.toBe('');
+            await expect
+                .poll(() => geometry().indicator.style.getPropertyValue('--active-tab-height'))
+                .not.toBe('');
             const first = geometry();
             const listBounds = first.list.getBoundingClientRect();
             const indicatorBounds = first.indicator.getBoundingClientRect();
@@ -34,8 +36,8 @@ for (const orientation of ['horizontal', 'vertical'] as const) {
             // includes two position errors and one size error before ancestor scaling.
             const layoutRoundingTolerance = 3 / 64;
             expect(Math.abs(leading - trailing)).toBeLessThan(layoutRoundingTolerance);
-            expect(first.indicator.style.height).not.toBe(
-                `${Math.round(parseFloat(first.indicator.style.height))}px`
+            expect(first.indicator.style.getPropertyValue('--active-tab-height')).not.toBe(
+                `${Math.round(parseFloat(first.indicator.style.getPropertyValue('--active-tab-height')))}px`
             );
             await page.getByRole('tab', { name: 'First tab' }).element().focus();
             await userEvent.keyboard(orientation === 'horizontal' ? '{ArrowRight}' : '{ArrowDown}');
@@ -48,10 +50,9 @@ for (const orientation of ['horizontal', 'vertical'] as const) {
             second.active.style.scale = '0.94';
             window.dispatchEvent(new Event('resize'));
             await new Promise((resolve) => setTimeout(resolve, 500));
-            expect(parseFloat(second.indicator.style.width)).toBeCloseTo(
-                parseFloat(getComputedStyle(second.active).width),
-                2
-            );
+            expect(
+                parseFloat(second.indicator.style.getPropertyValue('--active-tab-width'))
+            ).toBeCloseTo(parseFloat(getComputedStyle(second.active).width), 2);
             const activeBounds = second.active.getBoundingClientRect();
             const pressedIndicator = second.indicator.getBoundingClientRect();
             expect(pressedIndicator.x + pressedIndicator.width / 2).toBeCloseTo(

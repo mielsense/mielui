@@ -4,69 +4,65 @@
 
 <Drawer.Root>
     <Drawer.Trigger>Review changes</Drawer.Trigger>
-    <Drawer.Portal>
-        <Drawer.Overlay />
-        <Drawer.Content>
-            <Drawer.Handle />
-            <Drawer.Header>
-                <Drawer.Title>Review changes</Drawer.Title>
-                <Drawer.Description>
-                    Three updates are ready to apply to your reading list.
-                </Drawer.Description>
-            </Drawer.Header>
-            <Drawer.Body>
-                <dl class="mb-5 flex flex-col gap-3 text-sm">
-                    <div class="flex justify-between gap-4">
-                        <dt class="text-foreground-muted">Collection</dt>
-                        <dd>Weekend reading</dd>
-                    </div>
-                    <div class="flex justify-between gap-4">
-                        <dt class="text-foreground-muted">Articles added</dt>
-                        <dd class="tabular-nums">2</dd>
-                    </div>
-                    <div class="flex justify-between gap-4">
-                        <dt class="text-foreground-muted">Articles archived</dt>
-                        <dd class="tabular-nums">1</dd>
-                    </div>
-                </dl>
-                <Drawer.Root nested>
-                    <Drawer.Trigger>Review details</Drawer.Trigger>
-                    <Drawer.Portal>
-                        <Drawer.Overlay />
-                        <Drawer.Content>
-                            <Drawer.Handle />
-                            <Drawer.Header>
-                                <Drawer.Title>Change details</Drawer.Title>
-                                <Drawer.Description>
-                                    Review the articles included in this update.
-                                </Drawer.Description>
-                            </Drawer.Header>
-                            <Drawer.Body>
-                                <ul class="flex flex-col gap-3 text-sm">
-                                    <li class="flex justify-between gap-4">
-                                        <span>The art of paying attention</span>
-                                        <span class="text-foreground-muted">Added</span>
-                                    </li>
-                                    <li class="flex justify-between gap-4">
-                                        <span>A slower kind of weekend</span>
-                                        <span class="text-foreground-muted">Added</span>
-                                    </li>
-                                    <li class="flex justify-between gap-4">
-                                        <span>Notes from the city</span>
-                                        <span class="text-foreground-muted">Archived</span>
-                                    </li>
-                                </ul>
-                            </Drawer.Body>
-                            <Drawer.Footer>
-                                <Drawer.Close>Back to review</Drawer.Close>
-                            </Drawer.Footer>
-                        </Drawer.Content>
-                    </Drawer.Portal>
-                </Drawer.Root>
-            </Drawer.Body>
-            <Drawer.Footer>
-                <Drawer.Close>Finish review</Drawer.Close>
-            </Drawer.Footer>
-        </Drawer.Content>
-    </Drawer.Portal>
+    <Drawer.Overlay />
+    <Drawer.Content>
+        <Drawer.Handle />
+        <Drawer.Header>
+            <Drawer.Title>Review changes</Drawer.Title>
+            <Drawer.Description>
+                Three updates are ready to apply to your reading list.
+            </Drawer.Description>
+        </Drawer.Header>
+        <Drawer.Body>
+            <dl class="mb-5 flex flex-col gap-3 text-sm">
+                <div class="flex justify-between gap-4">
+                    <dt class="text-foreground-muted">Collection</dt>
+                    <dd>Weekend reading</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <dt class="text-foreground-muted">Articles added</dt>
+                    <dd class="tabular-nums">2</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <dt class="text-foreground-muted">Articles archived</dt>
+                    <dd class="tabular-nums">1</dd>
+                </div>
+            </dl>
+            <Drawer.Root>
+                <Drawer.Trigger>Review details</Drawer.Trigger>
+                <Drawer.Overlay />
+                <Drawer.Content>
+                    <Drawer.Handle />
+                    <Drawer.Header>
+                        <Drawer.Title>Change details</Drawer.Title>
+                        <Drawer.Description>
+                            Review the articles included in this update.
+                        </Drawer.Description>
+                    </Drawer.Header>
+                    <Drawer.Body>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li class="flex justify-between gap-4">
+                                <span>The art of paying attention</span>
+                                <span class="text-foreground-muted">Added</span>
+                            </li>
+                            <li class="flex justify-between gap-4">
+                                <span>A slower kind of weekend</span>
+                                <span class="text-foreground-muted">Added</span>
+                            </li>
+                            <li class="flex justify-between gap-4">
+                                <span>Notes from the city</span>
+                                <span class="text-foreground-muted">Archived</span>
+                            </li>
+                        </ul>
+                    </Drawer.Body>
+                    <Drawer.Footer>
+                        <Drawer.Close>Back to review</Drawer.Close>
+                    </Drawer.Footer>
+                </Drawer.Content>
+            </Drawer.Root>
+        </Drawer.Body>
+        <Drawer.Footer>
+            <Drawer.Close>Finish review</Drawer.Close>
+        </Drawer.Footer>
+    </Drawer.Content>
 </Drawer.Root>

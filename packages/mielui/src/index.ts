@@ -412,7 +412,6 @@ export type {
     DrawerDescriptionProps,
     DrawerHandleProps,
     DrawerOverlayProps,
-    DrawerPortalProps,
     DrawerRegionProps,
     DrawerRootProps,
     DrawerTitleProps,

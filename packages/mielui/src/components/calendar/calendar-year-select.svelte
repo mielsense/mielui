@@ -1,26 +1,33 @@
 <script lang="ts">
     import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
     import { cn, type WithElement } from '@mielui/svelte/utils';
-    import { Calendar as CalendarPrimitive } from 'bits-ui';
+    import { CalendarYearSelect } from '@ui-sdk/svelte/calendar';
+    import type { HTMLSelectAttributes } from 'svelte/elements';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
 
     let {
         class: className,
         element = $bindable(null),
         ...rest
-    }: WithElement<CalendarPrimitive.YearSelectProps> = $props();
+    }: WithElement<Omit<HTMLSelectAttributes, 'children'>, HTMLSelectElement> = $props();
 </script>
 
 <span class="relative inline-flex min-w-0">
-    <CalendarPrimitive.YearSelect
-        {...rest}
-        bind:ref={element}
-        data-ui="calendar-year-select"
-        class={cn(
-            className,
-            'field-sizing-content h-[var(--size-control-sm)] min-w-0 cursor-[var(--ui-cursor-interactive)] appearance-none rounded-[var(--radius-control)] border-0 bg-transparent ps-2.5 pe-7 text-sm [font-weight:var(--font-weight-label)] text-foreground [color-scheme:light] dark:[color-scheme:dark] tabular-nums outline-none enabled:hover:bg-[var(--color-wash)] focus-visible:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)]'
-        )}
-    />
+    <CalendarYearSelect {...rest}>
+        {#snippet render({ props, children, state })}
+            <select
+                {...props}
+                bind:this={element}
+                data-ui="calendar-year-select"
+                class={cn(
+                    className,
+                    'field-sizing-content h-[var(--size-control-sm)] min-w-0 cursor-[var(--ui-cursor-interactive)] appearance-none rounded-[var(--radius-control)] border-0 bg-transparent ps-2.5 pe-7 text-sm [font-weight:var(--font-weight-label)] text-foreground [color-scheme:light] dark:[color-scheme:dark] tabular-nums outline-none enabled:hover:bg-[var(--color-wash)] focus-visible:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)]'
+                )}
+            >
+                {@render children?.(state)}
+            </select>
+        {/snippet}
+    </CalendarYearSelect>
     <HugeiconsIcon
         icon={ArrowDown01Icon}
         size={14}

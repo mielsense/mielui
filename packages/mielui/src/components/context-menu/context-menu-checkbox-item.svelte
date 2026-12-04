@@ -2,9 +2,8 @@
     import { Tick02Icon as Check } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { ContextMenu as MenuPrimitive, mergeProps } from 'bits-ui';
+    import { MenuCheckboxItem } from '@ui-sdk/svelte/menu';
     import { untrack } from 'svelte';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { ContextMenuCheckboxItemProps } from '.';
@@ -14,8 +13,9 @@
         children,
         class: className,
         disabled = false,
-        onclick: userOnclick,
         element = $bindable(),
+        onclick,
+        onkeydown,
         inset = false,
         callback,
         checked = $bindable(false),
@@ -40,26 +40,32 @@
         syncedChecked = next;
         menuState.checkboxItems.set(value, next);
     }
+
+    const handlers = $derived(
+        buttonAttributes({
+            onclick,
+            onkeydown
+        })
+    );
 </script>
 
-<MenuPrimitive.CheckboxItem
-    id={rest.id ?? undefined}
+<MenuCheckboxItem
+    onclick={handlers.onclick}
+    onkeydown={handlers.onkeydown}
     checked={internalChecked}
-    onCheckedChange={updateChecked}
-    {value}
-    disabled={disabled ?? undefined}
-    onclick={(event) => {
-        buttonAttributes({ onclick: userOnclick }).onclick?.(event);
-    }}
-    onSelect={() => {
+    closeOnSelect
+    onCheckedChange={(next) => {
+        updateChecked(next);
         callback?.();
     }}
+    {value}
+    disabled={disabled ?? undefined}
 >
-    {#snippet child({ props })}
+    {#snippet render({ props })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
             bind:element
-            disabled={disabled ?? undefined}
+            {...buttonAttributes(rest)}
+            {...props}
             data-collection-item
             class={cn(className, 'mielui-menu-item flex-row text-sm', inset && 'ps-8')}
             unstyled
@@ -72,4 +78,4 @@
             {@render children?.()}
         </Button>
     {/snippet}
-</MenuPrimitive.CheckboxItem>
+</MenuCheckboxItem>

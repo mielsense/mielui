@@ -1,8 +1,7 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Accordion as BitsAccordion } from 'bits-ui';
-    import { onDestroy, untrack } from 'svelte';
+    import { AccordionHeader, AccordionTrigger } from '@ui-sdk/svelte/accordion';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import {
         DISCLOSURE_ICON_SIZE,
@@ -10,51 +9,37 @@
         disclosureTrigger
     } from '../_internal/disclosure/variants';
     import type { AccordionTriggerProps } from '.';
-    import { getAccordionContext, getAccordionItemContext } from './context';
 
     let { class: className, children, ...rest }: AccordionTriggerProps = $props();
-
-    const ctx = getAccordionContext();
-    const item = getAccordionItemContext();
-    const resolvedId = `${item.id}-trigger`;
-    const readId = () => {
-        return resolvedId;
-    };
-    untrack(() => {
-        item.trigger = readId;
-    });
-    onDestroy(() => {
-        if (item.trigger === readId) {
-            item.trigger = undefined;
-        }
-    });
-    const open = $derived(ctx.isOpen(item.value));
 </script>
 
-<BitsAccordion.Header>
-    <BitsAccordion.Trigger id={resolvedId} {...rest}>
-        {#snippet child({ props })}
-            <button
-                {...props}
-                type="button"
-                aria-controls={open ? item.content?.() : undefined}
-                use:pressable
-                data-ui="accordion-trigger"
-                data-state={open ? 'open' : 'closed'}
-                class={cn(
-                    className,
-                    'min-h-[var(--size-control-md)] justify-between gap-3 py-1.5 text-[length:var(--font-size-header)] font-medium [letter-spacing:var(--tracking-header)] leading-snug text-foreground',
-                    disclosureTrigger({ layout: 'row' })
-                )}
-            >
-                {@render children?.()}
-                <HugeiconsIcon
-                    icon={ChevronDown}
-                    size={DISCLOSURE_ICON_SIZE}
-                    aria-hidden="true"
-                    class={disclosureChevron({ open })}
-                />
-            </button>
-        {/snippet}
-    </BitsAccordion.Trigger>
-</BitsAccordion.Header>
+<AccordionHeader>
+    {#snippet render({ props })}
+        <div {...props} role="heading" aria-level={2}>
+            <AccordionTrigger {...rest}>
+                {#snippet render({ props, state })}
+                    <button
+                        {...props}
+                        type="button"
+                        disabled={state.disabled}
+                        use:pressable
+                        data-ui="accordion-trigger"
+                        class={cn(
+                            className,
+                            'min-h-[var(--size-control-md)] justify-between gap-3 py-1.5 text-[length:var(--font-size-header)] font-medium [letter-spacing:var(--tracking-header)] leading-snug text-foreground',
+                            disclosureTrigger({ layout: 'row' })
+                        )}
+                    >
+                        {@render children?.()}
+                        <HugeiconsIcon
+                            icon={ChevronDown}
+                            size={DISCLOSURE_ICON_SIZE}
+                            aria-hidden="true"
+                            class={disclosureChevron({ open: state.open })}
+                        />
+                    </button>
+                {/snippet}
+            </AccordionTrigger>
+        </div>
+    {/snippet}
+</AccordionHeader>

@@ -3,6 +3,7 @@
     import { getCssDuration } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
     import { onMount } from 'svelte';
+    import { persistentLayer } from '../../components/_internal/overlay/persistent-layer';
     import { overlaySurface } from '../../components/_internal/surface';
     import { observeThemeChanges } from '../../components/_internal/theme-changes';
     import { Button } from '../../components/button';
@@ -87,6 +88,7 @@
         }
         const node = host;
         const unregister = context.register(node, true);
+        const layer = persistentLayer(node);
 
         updateMotion();
         const resize = new ResizeObserver(updateMotion);
@@ -98,6 +100,7 @@
                 context.returnFocus?.focus({ preventScroll: true });
             }
             unregister();
+            layer.destroy();
             resize.disconnect();
             stopThemeChanges();
         };

@@ -19,7 +19,7 @@ describe('ui.css Tier 1 primitives', () => {
     });
     it('overrides the neutral ramp under .dark', () => {
         const darkBlock = css.slice(css.indexOf('.dark'));
-        expect(darkBlock).toContain('--mielui-neutral-0: #131313');
+        expect(darkBlock).toContain('--mielui-neutral-0: #0b0d0a');
     });
 });
 
@@ -64,7 +64,7 @@ describe('ui.css Tier 2 semantic', () => {
     it('maps semantic color tokens to neutral/blue primitives', () => {
         expect(css).toContain('--color-background: var(--mielui-neutral-10)');
         expect(css).toContain('--color-card: var(--mielui-neutral-0)');
-        expect(css).toContain('--color-primary: #ba7ca5');
+        expect(css).toContain('--color-primary: #e5808a');
         expect(css).toContain(
             '--color-ring: color-mix(in srgb, var(--color-primary) 50%, transparent)'
         );

@@ -1,66 +1,65 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { RangeCalendar as CalendarPrimitive } from 'bits-ui';
-    import { untrack } from 'svelte';
-    import Header from '../calendar/calendar-header.svelte';
-    import Heading from '../calendar/calendar-heading.svelte';
-    import NextButton from '../calendar/calendar-next-button.svelte';
-    import PrevButton from '../calendar/calendar-prev-button.svelte';
+    import { Calendar as CalendarPrimitive } from '@ui-sdk/svelte/calendar';
+    import Body from '../calendar/calendar-body.svelte';
+    import { setCalendarContext } from '../calendar/context';
+    import { toRange } from '../calendar/value';
+    import { calendarClasses } from '../calendar/variants';
     import type { RangeCalendarProps } from '.';
-    import Month from './range-calendar-month.svelte';
+    import Day from './range-calendar-day.svelte';
 
     let {
         value = $bindable(),
-        placeholder = $bindable(),
+        month = $bindable(),
+        onValueChange,
         element = $bindable(null),
         class: className,
-        children: content,
+        children,
+        months = 1,
         fixedWeeks = true,
-        disableDaysOutsideMonth = true,
         weekdayFormat = 'short',
         locale = 'en-US',
         ...rest
     }: RangeCalendarProps = $props();
-    let keptPlaceholder = $state(untrack(() => placeholder));
+
+    setCalendarContext({
+        Day,
+        get months() {
+            return months;
+        }
+    });
 </script>
 
-<CalendarPrimitive.Root
+<CalendarPrimitive
     {...rest}
-    bind:value
-    bind:placeholder={
-        () => placeholder ?? keptPlaceholder,
-        (next) => {
-            keptPlaceholder = next;
-            placeholder = next;
+    mode="range"
+    {value}
+    onValueChange={(next, details) => {
+        const range = toRange(next);
+        onValueChange?.(range, details);
+        if (!details.canceled) {
+            value = range;
         }
-    }
-    bind:ref={element}
+    }}
+    bind:month
+    {months}
     {fixedWeeks}
-    {disableDaysOutsideMonth}
     {weekdayFormat}
     {locale}
-    data-ui="range-calendar"
-    class={cn(className, 'w-fit max-w-full space-y-3 p-3 text-foreground [--calendar-cell-size:calc(var(--spacing)*10)]')}
 >
-    {#snippet children(data)}
-        {#if content}
-            {@render content(data)}
-        {:else}
-            <Header>
-                <PrevButton />
-                <Heading />
-                <NextButton />
-            </Header>
-            <div class="flex max-w-full flex-wrap justify-center gap-3">
-                {#each data.months as month (month.value.toString())}
-                    <Month
-                        {month}
-                        weekdays={data.weekdays}
-                        {locale}
-                        showHeading={data.months.length > 1}
-                    />
-                {/each}
-            </div>
-        {/if}
+    {#snippet render({ props, children: content, state })}
+        <div
+            {...props}
+            bind:this={element}
+            data-ui="range-calendar"
+            class={cn(className, calendarClasses)}
+        >
+            {@render content?.(state)}
+        </div>
     {/snippet}
-</CalendarPrimitive.Root>
+    {#if children}
+        {@render children()}
+    {:else}
+        <Body />
+    {/if}
+</CalendarPrimitive>

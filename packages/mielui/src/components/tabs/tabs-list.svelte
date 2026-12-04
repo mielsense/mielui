@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Tabs as BitsTabs } from 'bits-ui';
+    import { TabsIndicator, TabsList } from '@ui-sdk/svelte/tabs';
     import type { TabsListProps } from '.';
     import { getTabsContext } from './context';
     import { createTabIndicators } from './indicators.svelte';
@@ -22,34 +22,15 @@
         select: tabsState.select
     });
 
-    type HighlightRect = NonNullable<typeof indicators.indicator>;
-    type HighlightStyles = {
-        opacity?: number;
-        transition?: string;
-    };
-
-    const settle = $derived(indicators.ready && !keyboardDriven ? undefined : 'none');
+    const settle = $derived(keyboardDriven ? 'none' : undefined);
+    const indicatorClass =
+        'pointer-events-none absolute invisible data-visible:visible [transition-duration:var(--motion-duration-item)] ease-[var(--ease-out)] data-[activation-direction=none]:transition-none motion-reduce:transition-none';
 </script>
 
-{#snippet highlight(rect: HighlightRect, classes: string, styles: HighlightStyles)}
-    <div
-        aria-hidden="true"
-        class={classes}
-        style:translate={`${rect.left}px ${rect.top}px`}
-        style:width={`${rect.width}px`}
-        style:height={`${rect.height}px`}
-        style:opacity={styles.opacity}
-        style:transition={styles.transition}
-    ></div>
-{/snippet}
-
-<BitsTabs.List
-    bind:ref={listEl}
-    role="tablist"
-    aria-orientation={tabsState.orientation}
+<TabsList
+    {...rest}
     data-ui="tabs-list"
     data-variant={variant}
-    data-indicator-ready={indicators.indicator ? '' : undefined}
     class={cn(
         className,
         'relative inline-flex',
@@ -72,46 +53,49 @@
     onfocusin={indicators.handleMouseOver}
     onmouseleave={indicators.handleMouseLeave}
     onfocusout={indicators.handleMouseLeave}
-    {...rest}
 >
+    {#snippet render({ props, state, children: content })}
+        <div {...props} aria-orientation={tabsState.orientation} bind:this={listEl}>
+            {@render content?.(state)}
+        </div>
+    {/snippet}
     {#if variant === 'default' && indicators.hover}
-        {@render highlight(
-            indicators.hover,
-            'pointer-events-none absolute rounded-[var(--radius-control)] top-0 left-0 bg-[var(--color-wash)] transition-[translate,width,height,opacity] [transition-duration:var(--motion-duration-item),var(--motion-duration-item),var(--motion-duration-item),var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none',
-            { opacity: indicators.hovering ? 1 : 0 }
-        )}
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 rounded-[var(--radius-control)] bg-[var(--color-wash)] transition-[translate,width,height,opacity] [transition-duration:var(--motion-duration-item),var(--motion-duration-item),var(--motion-duration-item),var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none"
+            style:translate={`${indicators.hover.left}px ${indicators.hover.top}px`}
+            style:width={`${indicators.hover.width}px`}
+            style:height={`${indicators.hover.height}px`}
+            style:opacity={indicators.hovering ? 1 : 0}
+        ></div>
     {/if}
-    {#if variant === 'ghost' && indicators.ghostRect}
-        {@render highlight(
-            indicators.ghostRect,
-            'pointer-events-none absolute rounded-[var(--radius-control)] top-0 left-0 bg-[var(--color-wash)] transition-[translate,width,height] [transition-duration:var(--motion-duration-item)] ease-[var(--ease-out)] motion-reduce:transition-none',
-            { transition: settle }
-        )}
-    {/if}
-    {#if indicators.indicator}
-        {#if variant === 'default'}
-            <div
-                aria-hidden="true"
-                class={cn(
-                    'pointer-events-none absolute rounded-full bg-foreground [transition-duration:var(--motion-duration-item)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                    vertical
-                        ? 'end-0 top-0 w-[var(--size-hairline)] transition-[translate,height]'
-                        : 'bottom-0 left-0 h-[var(--size-hairline)] transition-[translate,width]'
-                )}
-                style:translate={vertical
-                    ? `0 ${indicators.indicator.top}px`
-                    : `${indicators.indicator.left}px 0`}
-                style:width={vertical ? undefined : `${indicators.indicator.width}px`}
-                style:height={vertical ? `${indicators.indicator.height}px` : undefined}
-                style:transition={settle}
-            ></div>
-        {:else if variant === 'segmented'}
-            {@render highlight(
-                indicators.indicator,
-                'mielui-glow mielui-glow-neutral pointer-events-none absolute rounded-[min(calc(var(--radius-control)-var(--spacing)),calc(var(--size-control-sm)/2))] top-0 left-0 shadow-[var(--mielui-glow-shadow)] transition-[translate,width,height] [transition-duration:var(--motion-duration-item)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                { transition: settle }
+    {#if variant === 'default'}
+        <TabsIndicator
+            data-ui="tabs-indicator"
+            aria-hidden="true"
+            class={cn(
+                indicatorClass,
+                'rounded-full bg-foreground',
+                vertical
+                    ? 'end-0 top-0 h-(--active-tab-height) w-[var(--size-hairline)] [translate:0_var(--active-tab-top)] transition-[translate,height]'
+                    : 'bottom-0 left-0 h-[var(--size-hairline)] w-(--active-tab-width) [translate:var(--active-tab-left)_0] transition-[translate,width]'
             )}
-        {/if}
+            style={settle ? `transition: ${settle}` : undefined}
+        />
+    {:else}
+        <TabsIndicator
+            data-ui="tabs-indicator"
+            aria-hidden="true"
+            followHover={variant === 'ghost'}
+            class={cn(
+                indicatorClass,
+                'top-0 left-0 h-(--active-tab-height) w-(--active-tab-width) [translate:var(--active-tab-left)_var(--active-tab-top)] transition-[translate,width,height]',
+                variant === 'ghost'
+                    ? 'rounded-[var(--radius-control)] bg-[var(--color-wash)]'
+                    : 'mielui-glow mielui-glow-neutral rounded-[min(calc(var(--radius-control)-var(--spacing)),calc(var(--size-control-sm)/2))] shadow-[var(--mielui-glow-shadow)]'
+            )}
+            style={settle ? `transition: ${settle}` : undefined}
+        />
     {/if}
     {@render children?.()}
-</BitsTabs.List>
+</TabsList>

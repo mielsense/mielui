@@ -52,7 +52,8 @@ const COMPONENT_PEERS: Record<string, string> = {
     cnfast: '^0.0.8',
     'tailwind-merge': '^3.0.0',
     'tailwind-variants': '^3.0.0',
-    '@floating-ui/dom': '^1.0.0',
+    '@ui-sdk/core': '0.1.0-beta.24',
+    '@ui-sdk/svelte': '0.1.0-beta.24',
     '@hugeicons/core-free-icons': '^4.3.0',
     'fuse.js': '^7.0.0'
 };
@@ -286,19 +287,19 @@ const CHECKS: Check[] = [
         }
     },
     {
-        label: 'add pulls internal deps (dialog → _internal/overlay)',
+        label: 'add pulls internal deps (accordion → _internal/disclosure)',
         run: () => {
             const f: string[] = [];
             initApp();
-            const r = mielui(['add', 'dialog']);
+            const r = mielui(['add', 'accordion']);
             if (r.status !== 0) {
-                f.push(`add dialog exited ${r.status}`);
+                f.push(`add accordion exited ${r.status}`);
             }
-            if (!exists(`${MIELUI}/components/_internal/overlay/overlay.svelte.ts`)) {
-                f.push('internal overlay not installed');
+            if (!exists(`${MIELUI}/components/_internal/disclosure/lifecycle.svelte.ts`)) {
+                f.push('internal disclosure not installed');
             }
-            if (!exists(`${MIELUI}/components/dialog/dialog.svelte`)) {
-                f.push('dialog not installed');
+            if (!exists(`${MIELUI}/components/accordion/accordion.svelte`)) {
+                f.push('accordion not installed');
             }
             return f;
         }
@@ -396,7 +397,7 @@ const CHECKS: Check[] = [
         run: () => {
             const f: string[] = [];
             initApp();
-            const r = mielui(['add', '_internal/overlay']);
+            const r = mielui(['add', '_internal/utils']);
             if (r.status === 0) {
                 f.push('expected non-zero exit');
             }

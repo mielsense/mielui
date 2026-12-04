@@ -71,7 +71,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text={"Bind `value` on Root and add one `RadioGroup.Item` per option. Each group owns its keyboard selection and generated item ids. Set `name` when the selected value should be submitted with a form. Descriptions are linked to their inputs, and keyboard focus appears on the visible radio."}
+                text={"Bind `value` on Root and add one `RadioGroup.Item` per option. The group is one Tab stop: arrow keys move and check the selection. Set `name` when the selected value should be submitted with a form. Descriptions are linked to their radios."}
             />
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />

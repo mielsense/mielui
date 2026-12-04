@@ -362,16 +362,3 @@ html.revealed .stagger > * {
         animation: none;
     }
 }
-
-/* The site's own ink, from mielwm: a neutral grey page with white cards in light mode, a
-   near-black page with lighter cards in dark mode. A live Studio theme writes its own style tag
-   and replaces this. */
-:root:not(:has(#mielui-live-theme-style)) {
-    --mielui-neutral-10: #f5f5f5;
-}
-
-:root.dark:not(:has(#mielui-live-theme-style)),
-:root:not(:has(#mielui-live-theme-style)) .dark {
-    --mielui-neutral-0: #161616;
-    --mielui-neutral-10: #0e0e0e;
-}

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Switch as BitsSwitch } from 'bits-ui';
+    import { Switch as SwitchPrimitive, SwitchThumb } from '@ui-sdk/svelte/switch';
     import { fieldMetadata } from '../_internal/field-metadata';
     import type { SwitchProps } from '.';
 
@@ -13,10 +13,11 @@
         element = $bindable<HTMLButtonElement | undefined>(),
         onclick: userOnclick,
         id: suppliedId,
+        name,
+        value,
+        form,
         ...rest
     }: SwitchProps = $props();
-
-    const isOn = $derived(checked ?? false);
 
     const id = $props.id();
     const metadata = $derived(
@@ -33,18 +34,6 @@
 
     const buttonClasses =
         'group relative inline-flex h-5 w-11 shrink-0 items-center rounded-full p-[var(--size-hairline)] hover:cursor-[var(--ui-cursor-interactive)] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)]';
-
-    function getElement() {
-        return element ?? null;
-    }
-
-    function setElement(next: HTMLButtonElement | null) {
-        element = next ?? undefined;
-    }
-
-    function updateChecked(next: boolean) {
-        checked = next;
-    }
 </script>
 
 <div
@@ -53,43 +42,49 @@
         description ? 'items-start' : 'items-center'
     )}
 >
-    <BitsSwitch.Root
-        bind:ref={getElement, setElement}
-        checked={isOn}
-        onCheckedChange={updateChecked}
-        id={metadata.controlId}
+    <SwitchPrimitive
         {...rest}
-        name={rest.name ?? undefined}
-        value={rest.value ?? undefined}
-        type={rest.type ?? 'button'}
-        role="switch"
-        aria-label={rest['aria-label']}
-        aria-checked={isOn}
-        aria-labelledby={metadata.labelledBy}
-        aria-describedby={metadata.describedBy}
-        data-ui="switch"
-        data-state={isOn ? 'checked' : 'unchecked'}
-        {disabled}
-        class={cn(
-            className,
-            buttonClasses,
-            isOn
-                ? 'bg-[color-mix(in_oklab,var(--color-primary)_92%,var(--color-foreground))] dark:bg-primary'
-                : 'bg-[var(--color-border-strong)]'
-        )}
+        bind:checked
+        disabled={disabled ?? undefined}
+        name={name ?? undefined}
+        value={value === undefined || value === null ? undefined : String(value)}
+        form={form ?? undefined}
         onclick={userOnclick}
     >
-        <span
-            aria-hidden="true"
-            data-state={isOn ? 'checked' : 'unchecked'}
-            class={cn(
-                'mielui-glow mielui-glow-neutral block h-full w-6 shrink-0 rounded-full shadow-[var(--mielui-glow-shadow)] dark:[--mielui-glow-color:var(--color-foreground)] will-change-transform transition-[translate] [transition-duration:var(--motion-duration-spring)] ease-[var(--ease-spring-layout)] motion-reduce:transition-none',
-                isOn
-                    ? 'translate-x-[calc(var(--spacing)*5-var(--size-hairline)*2)] rtl:-translate-x-[calc(var(--spacing)*5-var(--size-hairline)*2)] [--mielui-glow-ring:color-mix(in_srgb,var(--color-on-primary)_40%,transparent)]'
-                    : 'translate-x-0'
-            )}
-        ></span>
-    </BitsSwitch.Root>
+        {#snippet render({ props, state })}
+            <button
+                {...props}
+                bind:this={element}
+                type="button"
+                id={metadata.controlId}
+                aria-labelledby={metadata.labelledBy}
+                aria-describedby={metadata.describedBy}
+                data-ui="switch"
+                class={cn(
+                    className,
+                    buttonClasses,
+                    state.checked
+                        ? 'bg-[color-mix(in_oklab,var(--color-primary)_92%,var(--color-foreground))] dark:bg-primary'
+                        : 'bg-[var(--color-border-strong)]'
+                )}
+            >
+                <SwitchThumb>
+                    {#snippet render({ props: thumb })}
+                        <span
+                            {...thumb}
+                            aria-hidden="true"
+                            class={cn(
+                                'mielui-glow mielui-glow-neutral block h-full w-6 shrink-0 rounded-full shadow-[var(--mielui-glow-shadow)] dark:[--mielui-glow-color:var(--color-foreground)] will-change-transform transition-[translate] [transition-duration:var(--motion-duration-spring)] ease-[var(--ease-spring-layout)] motion-reduce:transition-none',
+                                state.checked
+                                    ? 'translate-x-[calc(var(--spacing)*5-var(--size-hairline)*2)] rtl:-translate-x-[calc(var(--spacing)*5-var(--size-hairline)*2)] [--mielui-glow-ring:color-mix(in_srgb,var(--color-on-primary)_40%,transparent)]'
+                                    : 'translate-x-0'
+                            )}
+                        ></span>
+                    {/snippet}
+                </SwitchThumb>
+            </button>
+        {/snippet}
+    </SwitchPrimitive>
 
     {#if label || description}
         <label

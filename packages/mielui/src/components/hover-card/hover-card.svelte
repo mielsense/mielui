@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { LinkPreview } from 'bits-ui';
+    import { HoverCard as HoverCardPrimitive } from '@ui-sdk/svelte/hover-card';
     import type { HoverCardProps } from '.';
     import { setHoverCardContext } from './context';
 
@@ -15,18 +15,16 @@
     setHoverCardContext({
         id,
         state,
-        get placement() {
-            return placement;
-        },
         get open() {
             return open;
         },
         set open(next: boolean) {
             open = next;
+        },
+        get placement() {
+            return placement;
         }
     });
 </script>
 
-<LinkPreview.Root bind:open openDelay={delay} {closeDelay}>
-    {@render children?.()}
-</LinkPreview.Root>
+<HoverCardPrimitive bind:open {delay} {closeDelay}> {@render children?.()} </HoverCardPrimitive>

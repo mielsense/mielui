@@ -122,7 +122,6 @@
         surfaceClass="flex flex-col gap-2 p-2"
         focusTrap
         lockScroll={false}
-        dismissLayer={false}
         aria-label={labels?.()?.facet?.(filter.label) ?? `${filter.label} filter`}
     >
         <Popover.Title class="px-1 text-[length:var(--font-size-body)] leading-snug">
@@ -225,9 +224,9 @@
                         value={filterDate(Array.isArray(value) ? value[index] : value)}
                         onValueChange={(date) => {
                             if (operator === 'between') {
-                                setBound(index, date?.toString());
+                                setBound(index, date ?? undefined);
                             } else {
-                                commit(date?.toString());
+                                commit(date ?? undefined);
                             }
                         }}
                     >

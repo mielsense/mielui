@@ -4,7 +4,6 @@
     import { cn } from '@mielui/svelte/utils';
     import { onDestroy } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
-    import { insetLayout } from '../../components/_internal/inset-layout';
     import { overlaySurface } from '../../components/_internal/surface';
     import { setToastContext } from './context';
     import { pauseToast, resumeToast, type Toast } from './lib.svelte';
@@ -31,15 +30,6 @@
     } = $props();
 
     let element = $state<HTMLElement | null>(null);
-    $effect(() => {
-        if (!element) {
-            return;
-        }
-        const layout = insetLayout(element);
-        return () => {
-            layout.destroy();
-        };
-    });
     const reduced = useReducedMotion();
     let duration = $state(0);
     $effect.pre(() => {
@@ -95,7 +85,7 @@
         className,
         overlaySurface(surface),
         !toast.description && !toast.actions?.length && 'w-fit max-w-full',
-        'mielui-inset-frame relative ml-auto flex w-full flex-col text-foreground shadow-[var(--elevation-float)] [--mielui-modal-inset:calc(var(--spacing)*var(--mielui-border-inset-scale,1))] has-[[data-ui=toast-close]]:[&_[data-ui=toast-content]]:pr-11 has-[[data-ui=toast-close]]:[&>[data-ui=toast-footer][data-inset-position=top]]:pr-10'
+        'mielui-inset-frame relative ml-auto flex w-full flex-col text-foreground shadow-[var(--elevation-float)] has-[[data-ui=toast-close]]:[&_[data-ui=toast-content]]:pr-11'
     )}
     onmouseenter={(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement }) => {
         hovered = true;

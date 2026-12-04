@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'card',
-    version: '1.1.0',
+    version: '1.2.0',
     visibility: 'public',
     description: 'Surface container with Header, Title, Description, Content, and Footer subparts.',
     files: [
@@ -17,9 +17,8 @@ export const manifest: Manifest = {
         'components/card/manifest.ts'
     ],
     components: ['_internal/utils', 'typography'],
-    shared: ['components/_internal/inset-layout', 'utils.cn', 'utils.createContext'],
+    shared: ['utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

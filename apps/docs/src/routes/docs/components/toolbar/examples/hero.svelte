@@ -83,19 +83,22 @@
             {#each tools as tool (tool.id)}
                 <Tooltip.Root placement="top" delay={300}>
                     <Tooltip.Trigger>
-                        <Toolbar.Item
-                            value={tool.id}
-                            aria-label={tool.label}
-                            class="size-8 shrink-0 p-0"
-                        >
-                            <HugeiconsIcon
-                                icon={tool.icon}
-                                size={16}
-                                class="size-4"
-                                aria-hidden="true"
-                            />
-                            <span class="sr-only"><Kbd shortcut={tool.shortcut} /></span>
-                        </Toolbar.Item>
+                        {#snippet render({ props })}
+                            <Toolbar.Item
+                                {...props}
+                                value={tool.id}
+                                aria-label={tool.label}
+                                class="size-8 shrink-0 p-0"
+                            >
+                                <HugeiconsIcon
+                                    icon={tool.icon}
+                                    size={16}
+                                    class="size-4"
+                                    aria-hidden="true"
+                                />
+                                <span class="sr-only"><Kbd shortcut={tool.shortcut} /></span>
+                            </Toolbar.Item>
+                        {/snippet}
                     </Tooltip.Trigger>
                     <Tooltip.Content
                         rich

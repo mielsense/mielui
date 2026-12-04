@@ -1,17 +1,30 @@
 <script lang="ts">
-    import { DropdownMenu as MenuPrimitive } from 'bits-ui';
+    import { Menu } from '@ui-sdk/svelte/menu';
     import type { DropdownMenuProps } from '.';
     import { type DropdownMenuContext, setDropdownMenuContext } from './context';
 
     let { children, open = $bindable(false), onOpenChange }: DropdownMenuProps = $props();
 
-    const menu = $state<DropdownMenuContext>({});
+    const menu = $state<DropdownMenuContext>({
+        content: {
+            allowClickOutside: true,
+            focusTrap: false,
+            lockScroll: false
+        }
+    });
     setDropdownMenuContext(menu);
+
+    const modal = $derived(menu.content.focusTrap || menu.content.lockScroll ? true : 'pointer');
 </script>
 
-<MenuPrimitive.Root
+<Menu
     bind:open
-    onOpenChange={(next) => {
+    {modal}
+    onOpenChange={(next, details) => {
+        if (!next && details.reason === 'outside-press' && !menu.content.allowClickOutside) {
+            details.cancel();
+            return;
+        }
         if (next) {
             menu.beforeOpen?.();
         }
@@ -20,4 +33,4 @@
     }}
 >
     {@render children?.()}
-</MenuPrimitive.Root>
+</Menu>

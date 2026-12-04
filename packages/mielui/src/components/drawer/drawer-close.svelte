@@ -1,32 +1,25 @@
 <script lang="ts">
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Drawer as Primitive } from 'vaul-svelte';
+    import { DrawerClose } from '@ui-sdk/svelte/drawer';
     import { button } from '../button/variants';
     import type { DrawerCloseProps } from '.';
-    import { getDrawerContext } from './context';
 
     let {
         element = $bindable(null),
         children,
-        onclick,
         class: className,
+        onclick,
         ...rest
     }: DrawerCloseProps = $props();
-    const drawer = getDrawerContext();
-    function activate(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
-        onclick?.(event);
-        if (!event.defaultPrevented) {
-            drawer.close();
-        }
-    }
 </script>
 
-<Primitive.Close {...rest} onclick={activate} bind:ref={element}>
-    {#snippet child({ props })}
+<DrawerClose {onclick}>
+    {#snippet render({ props })}
         <button
             type="button"
+            {...rest}
             {...props}
-            data-state={undefined}
+            bind:this={element}
             use:pressable
             data-ui="drawer-close"
             class={cn(className, button({ variant: 'ghost', size: 'md' }))}
@@ -34,4 +27,4 @@
             {@render children?.()}
         </button>
     {/snippet}
-</Primitive.Close>
+</DrawerClose>

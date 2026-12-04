@@ -1,13 +1,7 @@
 import '@mielui/svelte/ui.css';
-import { resetOverlayStackForTests } from '@mielui/svelte/components/_internal/overlay';
-import { resetSharedTooltipForTests } from '@mielui/svelte/components/tooltip/shared-tooltip';
-import {
-    resetBodyLocksForTests,
-    resetClickOutsideForTests,
-    resetEscapeStackForTests
-} from '@mielui/svelte/utils';
 import { afterEach, beforeEach } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { cleanup } from 'vitest-browser-svelte';
 
 function pointerParkingTarget() {
     let target = document.querySelector<HTMLElement>('[data-pointer-parking-target]');
@@ -25,16 +19,12 @@ function pointerParkingTarget() {
 }
 
 async function resetBrowserState() {
+    cleanup();
     const target = pointerParkingTarget();
     if (!target.inert) {
         await userEvent.hover(target);
     }
     document.documentElement.classList.remove('dark');
-    resetSharedTooltipForTests();
-    resetBodyLocksForTests();
-    resetEscapeStackForTests();
-    resetClickOutsideForTests();
-    resetOverlayStackForTests();
 }
 
 beforeEach(resetBrowserState);

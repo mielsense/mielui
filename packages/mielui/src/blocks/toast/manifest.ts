@@ -12,13 +12,16 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  * 2.1.0: client-side shared store + single primary renderer + body
  *        portal. Toasts stack across page navigations; nested Toasters
  *        no longer split or mis-position the stack. SSR still no-ops.
+ * 3.2.0: the Toaster opens in the top layer as a persistent layer instead of
+ *        a body portal, so toasts stay above and clickable over open ui-sdk
+ *        modals without dismissing them.
  */
 export const manifest: Manifest = {
     name: 'toast',
-    version: '3.1.0',
+    version: '3.2.0',
     visibility: 'public',
     description:
-        'Toast notification system with body-portaled Toaster, free-function toast() API, and a shared client stack (SSR-safe).',
+        'Toast notification system with a top-layer Toaster, free-function toast() API, and a shared client stack (SSR-safe).',
     files: [
         'actions/number-shuffle/index.ts',
         'actions/number-shuffle/render.ts',
@@ -43,8 +46,8 @@ export const manifest: Manifest = {
     ],
     components: ['_internal/utils', 'button', 'notch'],
     shared: [
-        'components/_internal/inset-layout',
         'components/_internal/button-attributes',
+        'components/_internal/overlay/persistent-layer',
         'components/_internal/surface',
         'hugeicons-icon',
         'utils.cn',
@@ -53,11 +56,11 @@ export const manifest: Manifest = {
     ],
     peerDependencies: {
         '@humanspeak/svelte-motion': '^1.2.1',
-        '@floating-ui/dom': '1.7.6',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',
-        svelte: '^5.56.0'
+        svelte: '^5.56.0',
+        '@ui-sdk/core': '0.1.0-beta.24'
     }
 };

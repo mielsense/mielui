@@ -15,15 +15,7 @@
     }}
 >
     <Label for="code-form">Security code</Label>
-    <OTPField.Root
-        id="code-form"
-        name="code"
-        length={6}
-        minlength={6}
-        required
-        bind:value={code}
-        pasteTransformer={(text) => text.replace(/[\s-]/g, '')}
-    />
+    <OTPField.Root id="code-form" name="code" length={6} required bind:value={code} />
     <div class="flex gap-2">
         <Button type="submit">Verify</Button>
         <Button type="reset" variant="outline">Reset</Button>

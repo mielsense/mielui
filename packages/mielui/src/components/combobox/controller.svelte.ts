@@ -1,5 +1,6 @@
+import type { ComboboxController, ListItem } from '@ui-sdk/svelte/combobox';
 import Fuse from 'fuse.js';
-import { onDestroy, tick, untrack } from 'svelte';
+import { tick } from 'svelte';
 import { SvelteSet } from 'svelte/reactivity';
 import type { Placement } from '../popover';
 import type { ComboboxItem, ComboboxState } from '.';
@@ -8,15 +9,24 @@ export type RegisteredComboboxItem = ComboboxItem & {
     readonly disabled: boolean;
 };
 
+type ComboboxEntry = {
+    value: string;
+    label: string;
+    disabled: boolean;
+    item: RegisteredComboboxItem;
+};
+
+export type ComboboxContentSettings = {
+    readonly allowClickOutside: boolean;
+    readonly lockScroll: boolean;
+};
+
 type ControllerOptions = {
     value: string | string[] | undefined;
     readonly multiple: boolean;
-    open: boolean;
+    readonly open: boolean;
     readonly placement: Placement;
-    readonly inert: boolean;
-    readonly hoverable: boolean;
-    readonly delay: number;
-    readonly closeDelay: number;
+    readonly primitive: ComboboxController<string, boolean>;
 };
 
 export function createComboboxController(options: ControllerOptions) {
@@ -31,19 +41,29 @@ export function createComboboxController(options: ControllerOptions) {
     let anchor = $state<HTMLElement | null>(null);
     let trigger = $state<HTMLElement | null>(null);
     let input = $state<HTMLInputElement | null>(null);
-    let panel = $state<HTMLElement | null>(null);
+    let content = $state<ComboboxContentSettings>({
+        allowClickOutside: true,
+        lockScroll: true
+    });
     let beforeOpen: (() => void) | undefined;
-    let hoverTimer: ReturnType<typeof setTimeout> | undefined;
-    let suppressReturnFocus = false;
-    let previousOpen = false;
+    let lastFilter:
+        | {
+              index: Fuse<ComboboxEntry>;
+              text: string;
+              scores: Map<string, number>;
+          }
+        | undefined;
+    let returnFocus = true;
 
     const entries = $derived(
-        Array.from(items).map((item) => ({
-            value: item.value,
-            label: item.label,
-            disabled: item.disabled,
-            item
-        }))
+        Array.from(items).map(
+            (item): ComboboxEntry => ({
+                value: item.value,
+                label: item.label,
+                disabled: item.disabled,
+                item
+            })
+        )
     );
     const entriesByValue = $derived(new Map(entries.map((entry) => [entry.value, entry])));
     const selectedValues = $derived.by(() => {
@@ -51,13 +71,7 @@ export function createComboboxController(options: ControllerOptions) {
         return Array.isArray(value) ? value : value ? [value] : [];
     });
     const selectedValueSet = $derived(new Set(selectedValues));
-    const selectionLabel = $derived(
-        selectedValues
-            .map((value) => {
-                return entriesByValue.get(value)?.label ?? value;
-            })
-            .join(', ')
-    );
+    const selectionLabel = $derived(selectedValues.map(labelOf).join(', '));
     const selected = $derived.by(() => {
         const value = selectedValues[0];
         if (value === undefined) {
@@ -77,144 +91,103 @@ export function createComboboxController(options: ControllerOptions) {
             keys: ['value', 'label'],
             threshold,
             ignoreLocation: true,
+            includeScore: true,
             minMatchCharLength: 1
         })
     );
-    const matches = $derived(query ? fuse.search(query).map((result) => result.item) : entries);
-    const resultValues = $derived(new Set(matches.map((entry) => entry.value)));
-    const results = $derived(new Set<ComboboxItem>(matches.map((entry) => entry.item)));
+    const ranking = $derived(query ? rank(query) : undefined);
+    const results = $derived(
+        new Set<ComboboxItem>(
+            ranking
+                ? ranking.matches.map((entry) => entry.item)
+                : entries.map((entry) => entry.item)
+        )
+    );
+    const bestMatch = $derived(ranking?.matches.find((entry) => !entry.disabled)?.value);
 
-    function cancelHover() {
-        clearTimeout(hoverTimer);
-        hoverTimer = undefined;
+    function rank(text: string) {
+        const found = fuse.search(text);
+        const scores = new Map(
+            found.map((result) => [result.item.value, 1 - (result.score ?? 0)] as const)
+        );
+
+        return {
+            scores,
+            matches: found.map((result) => result.item)
+        };
+    }
+
+    function labelOf(value: string) {
+        return entriesByValue.get(value)?.label ?? value;
+    }
+
+    function filter(item: ListItem<string>, text: string) {
+        if (!text) {
+            return true;
+        }
+        return scoresFor(text).get(item.value) ?? 0;
+    }
+
+    function scoresFor(text: string) {
+        if (text === query && ranking) {
+            return ranking.scores;
+        }
+        if (lastFilter?.text !== text || lastFilter.index !== fuse) {
+            lastFilter = {
+                index: fuse,
+                text,
+                scores: rank(text).scores
+            };
+        }
+
+        return lastFilter.scores;
     }
 
     function setOpen(next: boolean) {
-        if (options.open === next || (next && disabled)) {
+        options.primitive.setOpen(next);
+    }
+
+    function prepareOpen(byTyping: boolean) {
+        beforeOpen?.();
+        returnFocus = true;
+        if (byTyping) {
             return;
         }
-        if (next) {
-            beforeOpen?.();
-        }
-        options.open = next;
-        synchronizeOpen(next);
-    }
-
-    function synchronizeOpen(next: boolean) {
-        previousOpen = next;
-        cancelHover();
-        if (next) {
-            query =
-                !options.multiple && appearance === 'input' && searchPlacement === 'trigger'
-                    ? (selected?.label ?? '')
-                    : '';
-            void tick().then(() => {
-                if (options.open) {
-                    input?.focus({ preventScroll: true });
-                    if (searchPlacement === 'trigger') {
-                        input?.select();
-                    }
-                }
-            });
-        } else {
-            const returnFocus = !suppressReturnFocus && searchPlacement === 'menu';
-            suppressReturnFocus = false;
-            if (returnFocus) {
-                void tick().then(() => {
-                    trigger?.focus({ preventScroll: true });
-                });
+        query =
+            !options.multiple && appearance === 'input' && searchPlacement === 'trigger'
+                ? (selected?.label ?? '')
+                : '';
+        void tick().then(() => {
+            if (!options.open) {
+                return;
             }
-        }
+            input?.focus({ preventScroll: true });
+            if (searchPlacement === 'trigger') {
+                input?.select();
+            }
+        });
     }
 
-    $effect(() => {
-        const open = options.open;
-        if (open !== previousOpen) {
-            untrack(() => {
-                synchronizeOpen(open);
-            });
+    function finishClose() {
+        if (returnFocus && searchPlacement === 'menu') {
+            trigger?.focus({ preventScroll: true });
         }
-    });
+    }
 
     function commitValue(value: string) {
-        const entry = entriesByValue.get(value);
-        if (disabled || entry?.disabled) {
-            return;
-        }
         options.value = value;
-        entry?.item.callback?.();
+        entriesByValue.get(value)?.item.callback?.();
     }
 
     function commitValues(next: string[]) {
-        if (disabled) {
-            return;
-        }
         const nextValues = new Set(next);
-        const values = [...nextValues];
         const changed = entries.filter((entry) => {
             return nextValues.has(entry.value) !== selectedValueSet.has(entry.value);
         });
-        if (changed.some((entry) => entry.disabled)) {
-            return;
-        }
-        if (
-            values.length === selectedValues.length &&
-            values.every((value) => selectedValueSet.has(value))
-        ) {
-            return;
-        }
-        options.value = values;
-        query = '';
+        options.value = [...nextValues];
         for (const entry of changed) {
             entry.item.callback?.();
         }
-    }
-
-    function clearSelection() {
-        if (disabled) {
-            return;
-        }
-        query = '';
-        activeValue = undefined;
-        options.value = options.multiple ? [] : '';
-    }
-
-    function handleInput(event: Event) {
-        const target = event.currentTarget;
-        if (!(target instanceof HTMLInputElement)) {
-            return;
-        }
-        setOpen(true);
-        query = target.value;
-    }
-
-    function handleKeydown(event: KeyboardEvent) {
-        if (event.key === 'Tab') {
-            suppressReturnFocus = true;
-            if (searchPlacement === 'menu') {
-                trigger?.focus({ preventScroll: true });
-            }
-        }
-    }
-
-    function hoverEnter() {
-        cancelHover();
-        if (!options.hoverable || disabled) {
-            return;
-        }
-        hoverTimer = setTimeout(() => {
-            setOpen(true);
-        }, options.delay);
-    }
-
-    function hoverLeave() {
-        cancelHover();
-        if (!options.hoverable) {
-            return;
-        }
-        hoverTimer = setTimeout(() => {
-            setOpen(false);
-        }, options.closeDelay);
     }
 
     const state: ComboboxState = {
@@ -265,21 +238,22 @@ export function createComboboxController(options: ControllerOptions) {
         }
     };
 
-    onDestroy(cancelHover);
-
     return {
         state,
-        get multiple() {
-            return options.multiple;
-        },
         get selectionLabel() {
             return selectionLabel;
         },
-        get items() {
-            return entries;
+        get query() {
+            return query;
         },
-        get inputValue() {
+        set query(value: string) {
+            query = value;
+        },
+        get displayQuery() {
             return options.open ? query : selectionLabel;
+        },
+        get bestMatch() {
+            return bestMatch;
         },
         get disabled() {
             return disabled;
@@ -311,26 +285,20 @@ export function createComboboxController(options: ControllerOptions) {
         set input(value: HTMLInputElement | null) {
             input = value;
         },
-        get panel() {
-            return panel;
+        get content() {
+            return content;
         },
-        set panel(value: HTMLElement | null) {
-            panel = value;
+        set content(value: ComboboxContentSettings) {
+            content = value;
         },
         get placement() {
             return options.placement;
-        },
-        get inert() {
-            return options.inert;
-        },
-        get hoverable() {
-            return options.hoverable;
         },
         set beforeOpen(value: (() => void) | undefined) {
             beforeOpen = value;
         },
         matches(value: string) {
-            return resultValues.has(value);
+            return !ranking || ranking.scores.has(value);
         },
         register(item: RegisteredComboboxItem) {
             items.add(item);
@@ -338,17 +306,15 @@ export function createComboboxController(options: ControllerOptions) {
                 items.delete(item);
             };
         },
-        suppressReturnFocus() {
-            suppressReturnFocus = true;
+        keepFocus() {
+            returnFocus = false;
         },
+        labelOf,
+        filter,
         setOpen,
+        prepareOpen,
+        finishClose,
         commitValue,
-        commitValues,
-        clearSelection,
-        handleInput,
-        handleKeydown,
-        hoverEnter,
-        hoverLeave,
-        cancelHover
+        commitValues
     };
 }

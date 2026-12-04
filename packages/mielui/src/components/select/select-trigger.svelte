@@ -2,8 +2,7 @@
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { Select as BitsSelect, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { SelectTrigger } from '@ui-sdk/svelte/select';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { SelectTriggerProps } from '.';
@@ -11,7 +10,6 @@
     import SelectValue from './select-value.svelte';
 
     const context = getSelectContext();
-    const { state } = context;
 
     let {
         children,
@@ -20,6 +18,7 @@
         element = $bindable(),
         onopen,
         onclick,
+        disabled,
         ...rest
     }: SelectTriggerProps = $props();
     const inheritsText = $derived(
@@ -28,9 +27,10 @@
     const labelledBy = $derived(
         rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : `${context.id}-value`)
     );
+    const triggerId = $derived(rest.id ?? `${context.id}-trigger`);
 
     $effect.pre(() => {
-        context.triggerId = rest.id ?? `${context.id}-trigger`;
+        context.triggerId = triggerId;
     });
     $effect(() => {
         context.onTriggerOpen = onopen;
@@ -40,32 +40,23 @@
     });
 </script>
 
-<BitsSelect.Trigger {...rest} id={rest.id ?? `${context.id}-trigger`}>
-    {#snippet child({ props })}
+<SelectTrigger
+    id={triggerId}
+    aria-labelledby={labelledBy}
+    disabled={disabled ?? undefined}
+    onclick={buttonAttributes({ onclick }).onclick}
+>
+    {#snippet render({ props, state })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
             bind:element
-            role="combobox"
-            aria-labelledby={labelledBy}
-            aria-controls={`${context.id}-content`}
-            onpointerdown={undefined}
-            onpointerup={undefined}
-            onclick={(event) => {
-                onclick?.(event);
-                if (event.defaultPrevented || rest.disabled) {
-                    return;
-                }
-                if (event.currentTarget instanceof HTMLElement) {
-                    event.currentTarget.focus();
-                }
-                context.setOpen(!context.open);
-            }}
+            {...buttonAttributes(rest)}
+            {...props}
             {variant}
             class={cn(
                 className,
                 'flex flex-row items-center justify-between',
                 variant === 'outline' &&
-                    'px-[calc(var(--spacing)*3.5)] [font-weight:var(--font-weight-body)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] focus-visible:border-primary data-[state=open]:border-[var(--color-border-strong)] data-[state=open]:bg-[var(--color-field)] aria-invalid:border-error aria-invalid:focus-visible:shadow-[0_0_0_calc(var(--border-size)*3)_color-mix(in_srgb,var(--color-error)_30%,transparent)]'
+                    'px-[calc(var(--spacing)*3.5)] [font-weight:var(--font-weight-body)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] focus-visible:border-primary data-open:border-[var(--color-border-strong)] data-open:bg-[var(--color-field)] aria-invalid:border-error aria-invalid:focus-visible:shadow-[0_0_0_calc(var(--border-size)*3)_color-mix(in_srgb,var(--color-error)_30%,transparent)]'
             )}
         >
             <div
@@ -74,9 +65,9 @@
                     'flex min-w-0 flex-1 items-center gap-2 overflow-hidden pe-2 text-start leading-normal [&_svg]:shrink-0',
                     inheritsText
                         ? 'text-inherit [&_[data-ui=select-value]]:text-inherit [&_[data-ui=select-value][data-placeholder]]:opacity-75'
-                        : state.value.length > 0
-                          ? 'text-foreground'
-                          : 'text-foreground-muted'
+                        : state.placeholder
+                          ? 'text-foreground-muted'
+                          : 'text-foreground'
                 )}
             >
                 {#if children}
@@ -91,9 +82,9 @@
                 class={cn(
                     'shrink-0 transition-transform [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none',
                     inheritsText ? 'text-inherit opacity-75' : 'text-foreground-muted',
-                    context.open && 'rotate-180'
+                    state.open && 'rotate-180'
                 )}
             />
         </Button>
     {/snippet}
-</BitsSelect.Trigger>
+</SelectTrigger>

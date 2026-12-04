@@ -32,7 +32,9 @@ export const mesh = {
     pink: 'radial-gradient(circle at 85% 15%, #e450c8 0, transparent 50%), radial-gradient(circle at 15% 85%, #ffc2d6 0, transparent 55%), #f08fc0',
     lime: 'radial-gradient(circle at 20% 20%, #d9f99d 0, transparent 55%), radial-gradient(circle at 85% 80%, #22b07d 0, transparent 55%), #7bd6a3',
     mauve: 'radial-gradient(circle at 20% 15%, #fbe4f3 0, transparent 55%), radial-gradient(circle at 85% 85%, #8e4a78 0, transparent 60%), #ba7ca5',
-    blue: 'radial-gradient(circle at 20% 15%, #dbeafe 0, transparent 55%), radial-gradient(circle at 85% 85%, #1d4ed8 0, transparent 60%), #60a5fa'
+    blue: 'radial-gradient(circle at 20% 15%, #dbeafe 0, transparent 55%), radial-gradient(circle at 85% 85%, #1d4ed8 0, transparent 60%), #60a5fa',
+    brand: 'radial-gradient(circle at 80% 15%, color-mix(in srgb, var(--color-primary) 55%, white) 0, transparent 55%), radial-gradient(circle at 20% 90%, color-mix(in srgb, var(--color-primary) 75%, black) 0, transparent 60%), var(--color-primary)',
+    ember: 'radial-gradient(circle at 18% 12%, var(--color-primary) 0, transparent 60%), radial-gradient(circle at 88% 20%, color-mix(in oklab, var(--color-primary) 55%, var(--color-background)) 0, transparent 50%), color-mix(in oklab, var(--color-background) 94%, var(--color-foreground))'
 };
 
 /** A docs group's look: a sticker glyph on a mesh, and the mesh's base color as a flat tint. */

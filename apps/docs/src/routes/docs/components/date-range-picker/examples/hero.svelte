@@ -1,18 +1,11 @@
 <script lang="ts">
-    import { CalendarDate, type DateValue } from '@internationalized/date';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 
-    let value = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: new CalendarDate(2026, 9, 17),
-        end: new CalendarDate(2026, 9, 23)
-    });
+    let value = $state<[string, string] | null>(['2026-09-17', '2026-09-23']);
 </script>
 
 <div class="w-full max-w-lg">
-    <DateRangePicker.Root bind:value calendarLabel="Travel dates">
+    <DateRangePicker.Root bind:value>
         <div class="grid gap-2">
             <DateRangePicker.Label>Travel dates</DateRangePicker.Label>
             <div class="flex flex-wrap items-center gap-2">
@@ -24,7 +17,7 @@
                 Choose a start and end date, or edit each field.
             </p>
         </div>
-        <DateRangePicker.Content align="end">
+        <DateRangePicker.Content>
             <DateRangePicker.Calendar />
         </DateRangePicker.Content>
     </DateRangePicker.Root>

@@ -1,13 +1,11 @@
 <script lang="ts">
-    import { Dialog as DialogPrimitive } from 'bits-ui';
-    import type { Snippet } from 'svelte';
+    import { Dialog as DialogPrimitive } from '@ui-sdk/svelte/dialog';
     import type { SheetProps, SheetState } from '.';
-    import { setSheetContext } from './context';
+    import { type SheetContext, setSheetContext } from './context';
 
     let { open = $bindable(false), onOpenChange, labels, children }: SheetProps = $props();
 
-    const id = $props.id();
-    const sheetState = $state<SheetState>({
+    const sheetState: SheetState = {
         get open() {
             return open;
         },
@@ -17,34 +15,24 @@
             }
             open = value;
             onOpenChange?.(value);
-        },
-        triggerRef: null
-    });
-    const context = $state({
-        id,
+        }
+    };
+    const context = $state<SheetContext>({
         get labels() {
             return labels;
         },
         state: sheetState,
-        titleId: undefined as string | undefined,
-        descriptionId: undefined as string | undefined,
-        footer: undefined as Snippet | undefined
+        dismissal: {
+            allowClickOutside: true
+        },
+        footer: undefined
     });
     setSheetContext(context);
-    let wasOpen = false;
-
-    $effect.pre(() => {
-        if (
-            open &&
-            !wasOpen &&
-            typeof document !== 'undefined' &&
-            document.activeElement instanceof HTMLElement &&
-            document.activeElement !== document.body
-        ) {
-            sheetState.triggerRef = document.activeElement;
-        }
-        wasOpen = open;
-    });
 </script>
 
-<DialogPrimitive.Root bind:open={sheetState.open}> {@render children?.()} </DialogPrimitive.Root>
+<DialogPrimitive
+    bind:open={sheetState.open}
+    closeOnOutsidePress={context.dismissal.allowClickOutside}
+>
+    {@render children?.()}
+</DialogPrimitive>

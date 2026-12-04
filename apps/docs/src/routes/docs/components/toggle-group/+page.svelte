@@ -118,7 +118,7 @@
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             <InlineText
-                text={'Give the group a name with `aria-label`, or point `aria-labelledby` at a visible label. The group is one tab stop, and arrow keys move between enabled items. `disabled` on Root turns off every item, and `disabled` on an Item turns off that one.'}
+                text={'Give the group a name with `aria-label`, or point `aria-labelledby` at a visible label. The group is one tab stop, and arrow keys move between items. `disabled` on Root turns off every item, and `disabled` on an Item turns off that one. Disabled items stay focusable so arrow keys still reach them.'}
             />
         </Typography.Text>
     </section>

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import RadioGroupFixture from '../../fixtures/RadioGroupFixture.svelte';
 import { queryRequired } from '../../test-utils';
 
@@ -62,9 +62,53 @@ describe('RadioGroup -- selection interaction', () => {
         expect(apple.checked).toBe(true);
 
         const user = userEvent.setup();
-        await user.click(banana);
+        await user.click(screen.getByRole('radio', { name: 'Banana' }));
         expect(banana.checked).toBe(true);
         expect(apple.checked).toBe(false);
+        expect(screen.getByRole('radio', { name: 'Banana' })).toHaveAttribute(
+            'aria-checked',
+            'true'
+        );
+    });
+
+    it('moves and checks the selection with arrow keys from one tab stop', async () => {
+        render(RadioGroupFixture, { props: { value: 'apple' } });
+        const user = userEvent.setup();
+
+        await user.tab();
+        expect(screen.getByRole('radio', { name: 'Apple' })).toHaveFocus();
+
+        await user.keyboard('{ArrowDown}');
+        const banana = screen.getByRole('radio', { name: 'Banana' });
+        expect(banana).toHaveFocus();
+        expect(banana).toHaveAttribute('aria-checked', 'true');
+
+        await user.tab();
+        expect(document.activeElement?.getAttribute('role')).not.toBe('radio');
+    });
+});
+
+describe('RadioGroup -- forms', () => {
+    it('submits the checked value and restores the initial value on reset', async () => {
+        const form = document.body.appendChild(document.createElement('form'));
+        render(RadioGroupFixture, {
+            props: { value: 'apple', name: 'fruit' },
+            target: form
+        });
+        const user = userEvent.setup();
+
+        await user.click(screen.getByRole('radio', { name: 'Cherry' }));
+        expect(new FormData(form).get('fruit')).toBe('cherry');
+
+        form.reset();
+        await vi.waitFor(() => {
+            expect(screen.getByRole('radio', { name: 'Apple' })).toHaveAttribute(
+                'aria-checked',
+                'true'
+            );
+        });
+        expect(new FormData(form).get('fruit')).toBe('apple');
+        form.remove();
     });
 });
 

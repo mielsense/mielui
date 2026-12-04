@@ -17,7 +17,6 @@
         Upload04Icon as Upload,
         Edit02Icon as Write
     } from '@hugeicons/core-free-icons';
-    import { CalendarDate } from '@internationalized/date';
     import { Button } from '@mielui/svelte/components/button';
     import * as Calendar from '@mielui/svelte/components/calendar';
     import { Checkbox } from '@mielui/svelte/components/checkbox';
@@ -69,11 +68,8 @@
     }
 
     const id = $props.id();
-    const date = new CalendarDate(2026, 9, 17);
-    const range = {
-        start: new CalendarDate(2026, 9, 17),
-        end: new CalendarDate(2026, 9, 23)
-    };
+    const date = '2026-09-17';
+    const range: [string, string] = ['2026-09-17', '2026-09-23'];
     const commandItems = [
         {
             label: 'Inbox',
@@ -122,16 +118,16 @@
     <div
         class="self-start rounded-[var(--radius-xl)] border-[length:var(--border-size)] border-border bg-card [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
     >
-        <Calendar.Root value={date} calendarLabel="Meeting date" />
+        <Calendar.Root value={date} />
     </div>
 {:else if slug === 'range-calendar'}
     <div
         class="self-start rounded-[var(--radius-xl)] border-[length:var(--border-size)] border-border bg-card [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
     >
-        <RangeCalendar.Root value={range} calendarLabel="Travel dates" />
+        <RangeCalendar.Root value={range} />
     </div>
 {:else if slug === 'date-picker'}
-    <DatePicker.Root value={date} calendarLabel="Publish date">
+    <DatePicker.Root value={date}>
         <div class="grid w-60 gap-2">
             <DatePicker.Label>Publish date</DatePicker.Label>
             <Group.Root aria-label="Publish date controls" class="w-full">
@@ -142,7 +138,7 @@
         </div>
     </DatePicker.Root>
 {:else if slug === 'date-range-picker'}
-    <DateRangePicker.Root value={range} calendarLabel="Travel dates">
+    <DateRangePicker.Root value={range}>
         <div class="grid w-fit gap-2">
             <DateRangePicker.Label>Travel dates</DateRangePicker.Label>
             <div class="flex items-center gap-2">

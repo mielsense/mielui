@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { DEFAULT_THEME } from '../../src/themes/theme';
 import { DEFAULT_CONFIG, loadConfig, saveConfig } from '../config';
@@ -25,7 +25,8 @@ async function tempProject() {
                 svelte: '^5.0.0',
                 tailwindcss: '^4.0.0',
                 cnfast: '^0.0.8',
-                '@floating-ui/dom': '^1.0.0',
+                '@ui-sdk/core': '0.1.0-beta.24',
+                '@ui-sdk/svelte': '0.1.0-beta.24',
                 '@hugeicons/core-free-icons': '^4.3.0',
                 'tailwind-variants': '^3.0.0',
                 'fuse.js': '^7.0.0'
@@ -71,6 +72,31 @@ describe('add command', () => {
         expect(source).toContain('$lib/mielui');
         expect(source).not.toContain('@mielui/svelte');
         expect(config?.components.button).toMatch(/^\d+\.\d+\.\d+$/);
+    });
+
+    test('suggests the exact ui-sdk versions the component was built against', async () => {
+        const cwd = await initializedProject();
+        await writeFile(
+            path.join(cwd, 'package.json'),
+            JSON.stringify({
+                private: true,
+                dependencies: {
+                    svelte: '^5.0.0',
+                    tailwindcss: '^4.0.0'
+                }
+            })
+        );
+        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+        try {
+            await add(['popover'], { cwd, yes: false, overwrite: false });
+            const output = log.mock.calls.flat().join('\n');
+
+            expect(output).toContain('@ui-sdk/svelte@0.1.0-beta.24');
+            expect(output).toContain('@ui-sdk/core@0.1.0-beta.24');
+        } finally {
+            log.mockRestore();
+        }
     });
 
     test('preserves consumer files unless overwrite is requested', async () => {

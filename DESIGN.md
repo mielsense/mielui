@@ -267,6 +267,9 @@ the same contracts; a visual exception must have a specific functional reason.
   secondary lines are 12 or 13px.
 - Use `tabular-nums` for any number that sits in a column or changes in place.
 - Sentence case everywhere: titles, buttons, labels, and tabs.
+- Never set text in all capitals. Do not use `uppercase`, `text-transform:
+  uppercase`, or small caps, including for nav links, eyebrows, and codes such
+  as hex values. Acronyms keep their normal spelling.
 
 ### Shape
 
@@ -312,17 +315,15 @@ the same contracts; a visual exception must have a specific functional reason.
 - `.mielui-plate` is the resting surface: card fill, one hairline, plate radius,
   and `--elevation-1`. The default Card is a plate.
 - `.mielui-inset-frame` or `.mielui-modal-frame` with `.mielui-inset-surface`
-  is the two-layer surface: a white frame around a recessed inset in the stage
-  color. Header and footer strips sit on the frame. Content sits in the inset.
-  The gutter between them follows the border setting (see Borders). Fields
-  inside an inset are white, so they read as raised. Keep inner corners
-  concentric: the contract computes them from `--mielui-plate-radius`.
-- Header and footer strips move to the theme's `--mielui-inset-position` edge.
-  `insetLayout()` reorders the DOM once scripts run, and a `ui.css` style query
-  orders the strips the same way before that, so server-rendered frames never
-  jump. A new strip goes in both lists.
+  is the two-layer surface: a white frame holding an inset in the stage color.
+  Header and footer strips sit on the frame. Content sits in the inset, which
+  meets the frame's border with no gutter. Fields inside an inset are white, so
+  they read as raised. The contract computes the inset's corners from
+  `--mielui-plate-radius`.
+- Strips render where they are written. Footers go after the inset and headers
+  before it. No theme token moves them.
 - `.mielui-card-frame` with `.mielui-card-surface` is the panel Card: the same
-  two layers with a half-unit gutter at `--radius-xl`.
+  two layers at `--radius-xl`.
 - `.mielui-float-frame` is the floating panel: one layer, panel fill, hairline,
   the nested panel radius above, and `--elevation-float`. Menus, selects,
   comboboxes, popovers, hover cards, date-picker panels, and chart tooltips use
@@ -397,16 +398,18 @@ controls take the shared `.mielui-press` class, which shrinks them by
   NumberField steppers, show the field ring only while the text input has focus
   (`has-[input:focus-visible]`). A focused part shows its own ring; never both.
 - Dialog panels carry `data-dialog-panel`; shared overlay styles and stacking key
-  on that attribute. Viewport-level hosts that must stay usable above a modal,
-  such as the Toaster, carry `data-overlay-root`.
+  on that attribute. Viewport-level hosts that must stay usable above a ui-sdk
+  modal, such as the Toaster and Notch, use the internal `persistentLayer` action.
+  It marks the host `data-persistent-layer`, so page shortcuts keep working while
+  focus is inside it.
 
 ### Motion
 
 | Spring | Token | Used for |
 | --- | --- | --- |
-| Panel 550/38 | `--ease-spring-panel`, `panelIn` | menus, selects, popovers, anything that opens in place |
+| Panel 550/38 | `--ease-spring-panel`, `.mielui-motion-panel`, `panelIn` | menus, selects, popovers, anything that opens in place |
 | Layout 550/40 | `--ease-spring-layout` | switch thumbs, chart tooltips, measured width and height |
-| Pop 400/26 | `--ease-spring-pop`, `dialogIn` | dialog entrance |
+| Pop 400/26 | `--ease-spring-pop`, `.mielui-motion-modal` | dialog entrance |
 | Flick 900/50 | `--ease-spring-flick` | icon micro-moves: a chevron turning, a glyph swap |
 
 Springs run for `--motion-duration-spring` (280ms), `--motion-duration-pop`
@@ -441,8 +444,8 @@ Frequency decides whether something moves at all:
   spring on these is too much and an instant jump is too little. Never flip a
   background per item. Move indicators with `translate`, not `left` or `top`.
 - A measured indicator needs a CSS fallback for server-rendered HTML. Tabs
-  styles the selected trigger itself until its list carries
-  `data-indicator-ready`. Text drawn on top of an indicator keeps its resting
+  styles the selected trigger itself until its indicator carries
+  `data-visible`. Text drawn on top of an indicator keeps its resting
   color until the indicator exists, so it is never invisible before
   hydration.
 - Nothing enters from below 0.9 scale, and nothing loops for attention.
@@ -455,9 +458,14 @@ Frequency decides whether something moves at all:
   primitive, and do not write a local `cubic-bezier`.
 - Size changes and interruptible entry or exit use the established Humanspeak
   motion implementation. Continue from the current rendered state when reversed.
-  An overlay a person toggles uses one reversible Svelte `transition:` (pick the
-  enter or exit helper from the open state), never separate `in:` and `out:`
-  that restart from their first frame. Never drop input while something moves.
+  Never drop input while something moves.
+- Overlays built on ui-sdk (Popover, menus, Select, Combobox, Tooltip, Hover
+  Card, Dialog, Sheet, Drawer, Command, date pickers) animate with CSS only:
+  put the shared `.mielui-motion-*` class on the panel and style the
+  `data-starting-style` and `data-ending-style` states. ui-sdk keeps the panel
+  mounted until its exit transition ends. Do not add a Svelte `transition:` or a
+  second presence controller on top. A panel reopened during its exit restarts
+  its entrance; that is ui-sdk's contract today.
 - Honor reduced motion and zero-duration theme settings, including preference
   changes after mount. Cancel animation frames, observers, and timers on
   teardown. Continuous chart effects pause offscreen and in hidden documents.
@@ -487,19 +495,10 @@ the changelog; do not leave the next agent to infer them from one example.
 
 ## Borders
 
-`chrome.borders` accepts `double` or `single` and defaults to `single`. Single
-has no gutter: the inset meets the frame's border, and the frame shows only
-where a header, toolbar, or footer strip sits on it. Double gives every
-two-layer surface a gutter: dialogs, sheets, drawers, toasts, Notch, code
-blocks, diffs, inset tables, data tables, inset and panel cards, composers, and
-docs previews. Alert is a single plate and has no gutter. Menus, selects,
-popovers, and tooltips are always one layer.
-
-Shared frames scale their gutter and inner ring with
-`--mielui-border-inset-scale`. Single uses zero; double uses one. Keep the outer
-border and concentric inner radius in both styles. Never set
-`--mielui-modal-inset` to a fixed length on a frame. Multiply by
-`--mielui-border-inset-scale` when a component needs a narrower gutter.
+Every frame has one border. The inset meets it with no gutter, and the frame
+shows only where a header, toolbar, or footer strip sits on it. Menus, selects,
+popovers, and tooltips are one layer. Do not add a gutter or an inner ring to a
+frame.
 
 ## Edge highlight strength
 
@@ -622,11 +621,9 @@ own share one group. Catalog tiles are an inset preview above the name and summa
 footer bar or hover card.
 
 Previews, code blocks, row groups, API lists, and catalog tiles use the shared
-inset frame: a white frame around a recessed inset in the stage color. Frames
-follow the theme's border mode, exactly like cards. With double borders a gutter
-surrounds the inset. With single borders the inset is flush with the frame on
-every side except the one carrying a tab or toolbar strip, which stays on the
-frame. Do not force the gutter on docs previews or code blocks. An example
+inset frame: a white frame around an inset in the stage color. The inset is
+flush with the frame on every side except the one carrying a tab or toolbar
+strip, which stays on the frame. An example
 frame has one toolbar strip on the frame: the playground or example controls at
 the start, then Replay when the example can restart, Full screen, and Code. Code
 opens the source under the preview inside the same inset, so the preview stays
@@ -832,10 +829,8 @@ the direction: first in a bottom drawer, last in a top drawer, and a vertical ba
 on the inner edge of a side drawer. Opening a drawer focuses the panel, not its
 first control. Regions do not set their own max width.
 
-Modal overlays (Dialog, AlertDialog, Sheet, Drawer, Command, and Notch) share one
-frame inset, `--mielui-modal-inset`. Anchored floating panels keep the half inset.
-Never hardcode the inset in pixels; measure the shared token when geometry needs a
-number. Overlay titles use the shared header title classes, and descriptions use the
+Modal overlays (Dialog, AlertDialog, Sheet, Drawer, Command, and Notch) share the
+modal frame, and their inset surface fills it. Overlay titles use the shared header title classes, and descriptions use the
 shared description classes. The dismiss X is the shared internal overlay close: a
 ghost icon Button at the small control height with a 14px Cancel icon, aligned with
 the title's first line. Overlay footers sit on the outer frame below the inner
@@ -907,14 +902,10 @@ and semantic status tones. Studio edits the active color mode and exports those
 values as theme tokens.
 
 The default radius scale is 10/12/16/20px, with 28px plates and 14px controls.
-Table cell corners subtract the frame border and inset from its outer radius;
+Table cell corners subtract the frame border from its outer radius;
 never substitute a smaller fixed radius.
 Preview frames clip their toolbar backgrounds to preserve the perimeter.
 
-`--mielui-inset-position: top | bottom` moves exposed inset chrome in DOM order.
-The default theme sets it to `bottom`, so footer and toolbar strips sit under
-the inset. Components that opt in use the shared internal inset layout action, and override the token on a particular frame when its content
-requires a fixed order. Install command tabs and File Diff headers stay on top.
 DataTable inset mode frames only the table and its footer. The toolbar floats
 above the frame as plain controls with a gap, never inside it. Root lifts the
 Toolbar out of the frame the way an inset Card lifts its Footer. The header row
@@ -936,46 +927,28 @@ The Studio glass backdrop is preview-only and never exported with a theme.
 
 ## Landing page showcase
 
-The landing page is the library showing itself: real Mielui components first,
-then where to find them, how they compose, and how to start. It reads Mielui's
-own theme tokens, so a live Studio theme still restyles it. Every section sits
-in one `.wrap` column, 88rem at most. Render the whole page with the first
-response; do not lazy-mount or defer any part. Do not bring back the mielwm
-site's layout: no left hero over one banner, no alternating 7/5 feature tiles,
-no numbers tile or `.sunrise` closing card.
+The landing page is one quiet reading column, 672px wide, with a single live
+product shot between the hero and the prose. It reads Mielui's own theme
+tokens, so a live Studio theme still restyles it. Render the whole page with
+the first response; do not lazy-mount or defer any part. Do not bring back a
+component wall, a theme dot row, a component index, feature tiles, or a
+numbers tile.
 
-- **Header.** A bare 16-unit row: the brand at the start, then quiet text links
-  (Docs, Components, Studio, Themes) with a hover wash, GitHub with its star
-  count, the theme toggle, and a small primary Get started. Below the medium
-  breakpoint only the brand, Docs, and the toggle remain.
-- **Hero.** One centered `.stagger` column: a version pill linking to the
-  changelog, a display headline with one `.accent` word, a muted lead that
-  states the real component count, then the install command with a Copy
-  button beside a primary and a `.glow-plain` button. The component wall is the
-  last child and rises in. The reveal runs once per visit.
-- **Component wall.** A row of built-in theme dots, the hovered or picked
-  theme's name and description, then a `.grain.wall` canvas holding real cards
-  (settings, invite, calendar, composer, chart, buttons, progress) in CSS
-  columns. Picking a theme scopes that theme's CSS to the wall only, so its
-  colors, fonts, corners, and density change there and nowhere else. The
-  canvas mesh is mixed from the theme's brand through the registered
-  `--wall-tint` color and glides to the new brand. Below the canvas, one link
-  opens the picked theme in Theme Studio. Narrow screens hide some cards and
-  let the dots scroll sideways.
-- **Component index.** A heading with the live count and a catalog link, then
-  every catalog group plus Actions as plain hairline rows: sticker, name,
-  count, and the first component names. Each row links to its catalog page. Two
-  columns on phones (names hidden), four on wide screens. No cards.
-- **Composition.** A short copy block beside ghost tabs. Each tab pairs a
-  snippet with the same markup rendered live on a mesh stage, so the code and
-  the result never disagree.
-- **Live demos.** A label, heading, and copy, then ghost tabs for Coding agent,
-  Chat, and Issue above one demo surface on a mesh stage. Show one demo at a
-  time at a fixed height. Do not stack the demos or add a preset switcher.
-- **Close.** A hairline, a centered display line, three numbered install steps
-  in columns, and four plain link rows (copy the source, agent skill, Theme
-  Studio, GitHub).
-- **Footer.** The license, the maker, and Docs, Changelog, and GitHub links.
+- **Nav.** The brand mark at the start, then a mono Docs link and the theme
+  toggle at the end. Nothing else.
+- **Hero.** A centered title, "Composable Svelte 5 components for" followed by
+  a rolling phrase that steps through the audiences and settles on the last
+  one. With reduced motion it shows the last phrase and does not roll. Below
+  it, one bordered link pairs the brand mark on a mesh tile with the real
+  component count and "Get started".
+- **Product shot.** The live coding-agent demo inside a two-layer frame on a
+  grainy mesh, wider than the column, with a visually hidden caption that
+  describes the screen.
+- **Prose.** Short sections in the column, each under a plain muted label:
+  why Mielui, a numbered list of what's inside, what to expect before you
+  start, and the install command in a CodeBlock with the next steps under it.
+- **Footer.** The license and maker, then Docs, Changelog, and GitHub links in
+  small mono text.
 
 Use plain labels on every control and say when data is sample data. Never
 invent a number, endorsement, or usage count.
@@ -1006,7 +979,7 @@ Documentation error pages use a single centered recovery message in the reading
 column. Keep navigation available, show the status beside the message, and omit
 pagination until content loads successfully.
 
-The default appearance uses single borders, bottom inset strips, solid surfaces,
+The default appearance uses single borders, solid surfaces,
 and no edge highlight, so filled controls are flat. Cards, menus, and controls
 have no shadow and are held by their hairline; dialog shadows, which also cover
 sheets, remain enabled. Studio has no primary button border setting, because

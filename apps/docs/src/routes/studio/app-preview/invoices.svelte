@@ -89,13 +89,16 @@
                         <DropdownMenu.Root>
                             <Tooltip.Root>
                                 <Tooltip.Trigger>
-                                    <DropdownMenu.Trigger
-                                        variant="ghost"
-                                        size="icon"
-                                        aria-label={`Actions for ${invoice.reference}`}
-                                    >
-                                        <HugeiconsIcon icon={MoreHorizontal} size={16} />
-                                    </DropdownMenu.Trigger>
+                                    {#snippet render({ props })}
+                                        <DropdownMenu.Trigger
+                                            {...props}
+                                            variant="ghost"
+                                            size="icon"
+                                            aria-label={`Actions for ${invoice.reference}`}
+                                        >
+                                            <HugeiconsIcon icon={MoreHorizontal} size={16} />
+                                        </DropdownMenu.Trigger>
+                                    {/snippet}
                                 </Tooltip.Trigger>
                                 <Tooltip.Content>Invoice actions</Tooltip.Content>
                             </Tooltip.Root>

@@ -1,7 +1,7 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 export const manifest: Manifest = {
     name: 'data-table',
-    version: '1.1.0',
+    version: '1.2.0',
     visibility: 'public',
     description:
         'Composable TanStack Table v9 presentation with native table semantics, sorting, filtering, selection, and pagination.',
@@ -44,9 +44,9 @@ export const manifest: Manifest = {
     shared: ['utils.cn', 'utils.createContext', 'utils.pressable', 'hugeicons-icon'],
     peerDependencies: {
         '@hugeicons/core-free-icons': '^4.3.0',
-        '@internationalized/date': '^3.12.0',
         '@tanstack/svelte-table': '9.2.4',
-        'bits-ui': '^2.19.2',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

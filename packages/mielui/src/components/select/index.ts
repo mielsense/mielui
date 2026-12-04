@@ -10,11 +10,6 @@ import Label from './select-label.svelte';
 import Trigger from './select-trigger.svelte';
 import Value from './select-value.svelte';
 
-export type SelectState<Value extends string | string[] = string> = {
-    value: Value;
-    selectedLabel: string;
-};
-
 type SelectRootProps = {
     /** Whether it is open. Bind it to control the state from outside. */
     open?: boolean;

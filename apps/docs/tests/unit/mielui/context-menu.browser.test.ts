@@ -15,6 +15,7 @@ async function openContextMenu() {
     const event = new MouseEvent('contextmenu', {
         bubbles: true,
         cancelable: true,
+        button: 2,
         clientX: 100,
         clientY: 100
     });
@@ -49,6 +50,8 @@ describe('ContextMenu -- open via right-click', () => {
             new PointerEvent('pointerdown', {
                 bubbles: true,
                 button: 0,
+                isPrimary: true,
+                pointerId: 1,
                 pointerType: 'touch',
                 clientX: 100,
                 clientY: 100

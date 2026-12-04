@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive } from 'bits-ui';
+    import { MenuSeparator } from '@ui-sdk/svelte/menu';
     import type { Snippet } from 'svelte';
 
     type Props = {
@@ -11,10 +11,6 @@
     let { children, class: className, ...rest }: Props = $props();
 </script>
 
-<MenuPrimitive.Separator
-    {...rest}
-    data-ui="menu-separator"
-    class={cn(className, 'mielui-menu-separator')}
->
+<MenuSeparator {...rest} data-ui="menu-separator" class={cn(className, 'mielui-menu-separator')}>
     {@render children?.()}
-</MenuPrimitive.Separator>
+</MenuSeparator>

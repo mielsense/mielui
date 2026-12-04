@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { ContextMenu as MenuPrimitive } from 'bits-ui';
+    import { MenuContextTrigger } from '@ui-sdk/svelte/menu';
     import type { ContextMenuTriggerProps } from '.';
 
     let { class: className, children, ...rest }: ContextMenuTriggerProps = $props();
 </script>
 
-<MenuPrimitive.Trigger {...rest} class={className} tabindex={0}>
+<MenuContextTrigger {...rest} class={className} tabindex={0}>
     {@render children?.()}
-</MenuPrimitive.Trigger>
+</MenuContextTrigger>

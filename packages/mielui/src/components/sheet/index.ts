@@ -53,7 +53,6 @@ export type SheetCloseProps = ButtonProps;
 
 export type SheetState = {
     open: boolean;
-    triggerRef?: HTMLElement | null;
 };
 
 export { Close, Content, Description, Footer, Header, Root, Title, Trigger };

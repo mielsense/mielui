@@ -1,8 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Accordion as BitsAccordion } from 'bits-ui';
+    import { Accordion as AccordionPrimitive } from '@ui-sdk/svelte/accordion';
     import type { AccordionProps } from '.';
-    import { setAccordionContext } from './context';
 
     let {
         class: className,
@@ -18,64 +17,35 @@
         return rest;
     });
 
-    function isOpen(itemValue: string) {
-        if (type === 'multiple') {
-            return Array.isArray(value) && value.includes(itemValue);
+    const openValues = $derived.by(() => {
+        if (Array.isArray(value)) {
+            return value;
         }
-        return value === itemValue;
-    }
 
-    function singleValue() {
-        return typeof value === 'string' ? value : '';
-    }
+        return value ? [value] : [];
+    });
 
-    function updateValue(next: string | string[]) {
-        if (type === 'single' && next === '' && !collapsible) {
-            return;
-        }
+    function updateValue(next: string[]) {
         if (mode.type === 'multiple') {
-            if (!Array.isArray(next)) {
-                return;
-            }
             value = next;
             mode.onValueChange?.(next);
-        } else {
-            if (Array.isArray(next)) {
-                return;
-            }
-            const selected = next === '' ? undefined : next;
-            value = selected;
-            mode.onValueChange?.(selected);
+            return;
         }
+        const selected = next[0];
+        value = selected;
+        mode.onValueChange?.(selected);
     }
-
-    setAccordionContext({
-        isOpen,
-        toggle: updateValue
-    });
 </script>
 
-{#if type === 'multiple'}
-    <BitsAccordion.Root
-        type="multiple"
-        value={Array.isArray(value) ? value : []}
-        onValueChange={updateValue}
-        data-ui="accordion"
-        data-type={type}
-        class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
-        {...attributes}
-    >
-        {@render children?.()}
-    </BitsAccordion.Root>
-{:else}
-    <BitsAccordion.Root
-        type="single"
-        bind:value={singleValue, updateValue}
-        data-ui="accordion"
-        data-type={type}
-        class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
-        {...attributes}
-    >
-        {@render children?.()}
-    </BitsAccordion.Root>
-{/if}
+<AccordionPrimitive
+    {...attributes}
+    value={openValues}
+    multiple={type === 'multiple'}
+    {collapsible}
+    onValueChange={updateValue}
+    data-ui="accordion"
+    data-type={type}
+    class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
+>
+    {@render children?.()}
+</AccordionPrimitive>

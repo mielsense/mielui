@@ -1,8 +1,6 @@
 import {
     constraintAttributes,
     contentAttributes,
-    dateImport,
-    hasTime,
     pickerAttributes,
     pickerControls,
     script,
@@ -15,11 +13,9 @@ export const controls = pickerControls;
 type Values = PlaygroundValues<typeof controls>;
 
 export function code(values: Values): string {
-    const withTime = hasTime(values);
     const root = tag(
         'DatePicker.Root',
         {
-            calendarLabel: 'Publish date',
             ...pickerAttributes(values),
             ...constraintAttributes(values)
         },
@@ -43,11 +39,10 @@ export function code(values: Values): string {
         : '';
 
     return `<script lang="ts">
-${dateImport(values, withTime)}
     import * as DatePicker from '@mielui/svelte/components/date-picker';
     import * as Group from '@mielui/svelte/components/group';
 
-${script(values, [valueDeclaration(withTime)])}
+${script(values, [valueDeclaration()])}
 </script>
 
 <div class="w-full max-w-sm">

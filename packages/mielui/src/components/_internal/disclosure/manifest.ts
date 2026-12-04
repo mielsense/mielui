@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: '_internal/disclosure',
-    version: '1.0.0',
+    version: '1.1.0',
     visibility: 'internal',
     description:
         'Private disclosure lifecycle shared by Tool and Reasoning, and the trigger row, chevron, and measured-height slide shared by every disclosure.',

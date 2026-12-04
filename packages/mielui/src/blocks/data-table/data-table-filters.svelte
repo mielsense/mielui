@@ -24,10 +24,10 @@
     let shown = $state<string[]>([]);
     let opened = $state<string>();
     let pickerOpen = $state(false);
-    let container = $state<HTMLDivElement>();
+    let picker = $state<HTMLButtonElement | HTMLAnchorElement>();
     async function restorePicker() {
         await tick();
-        container?.querySelector<HTMLButtonElement>('[data-dropdown-menu-trigger]')?.focus();
+        picker?.focus();
     }
     const available = $derived(
         filters.filter((filter) => {
@@ -68,7 +68,6 @@
     }
 </script>
 <div
-    bind:this={container}
     data-ui="data-table-filters"
     class={cn(className, 'flex min-w-0 flex-wrap items-center gap-2')}
 >
@@ -81,7 +80,12 @@
             <Group.Separator />
         {/if}
         <Menu.Root bind:open={pickerOpen}>
-            <Menu.Trigger variant="outline" size="md" disabled={hidden.length === 0}>
+            <Menu.Trigger
+                bind:element={picker}
+                variant="outline"
+                size="md"
+                disabled={hidden.length === 0}
+            >
                 <HugeiconsIcon icon={FilterIcon} size={14} />
                 {labels?.()?.filter ?? 'Filter'}
             </Menu.Trigger>
@@ -89,7 +93,7 @@
                 <Menu.Label>{labels?.()?.filterBy ?? 'Filter by'}</Menu.Label>
                 {#each hidden as filter (filter.column)}
                     <Menu.Item
-                        onclick={() => {
+                        callback={() => {
                             void reveal(filter.column);
                         }}
                     >

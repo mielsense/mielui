@@ -1,45 +1,21 @@
 <script lang="ts">
-    import { cn, type WithElement } from '@mielui/svelte/utils';
-    import { DateRangePicker as DatePickerPrimitive } from 'bits-ui';
-    import FormField from '../date-picker/date-picker-form-field.svelte';
-    import Segment from '../date-picker/date-picker-segment.svelte';
-    import { fieldSegments } from '../date-picker/segments';
-    import { dateFieldClasses } from '../date-picker/variants';
-    import { input } from '../input/variants';
+    import type { WithElement } from '@mielui/svelte/utils';
+    import type { HTMLInputAttributes } from 'svelte/elements';
+    import DateInput from '../date-picker/date-input.svelte';
 
     let {
-        class: className,
-        name,
-        form,
-        type,
-        children: content,
+        type = 'start',
         element = $bindable(null),
         ...rest
-    }: WithElement<Omit<DatePickerPrimitive.InputProps, 'child'> & { form?: string }> = $props();
+    }: WithElement<
+        Omit<HTMLInputAttributes, 'type' | 'value' | 'children' | 'form'> & {
+            /** Which end of the range it edits. */
+            type?: 'start' | 'end';
+            /** The id of the form the date submits with, when it is not inside it. */
+            form?: string;
+        },
+        HTMLInputElement
+    > = $props();
 </script>
 
-<DatePickerPrimitive.Input
-    {...rest}
-    {type}
-    name=""
-    bind:ref={element}
-    data-ui="date-range-picker-input"
-    class={cn(
-        className,
-        dateFieldClasses,
-        input({ variant: 'outline' })
-    )}
->
-    {#snippet children(data)}
-        {const segments = $derived(fieldSegments(data.segments))}
-        {#if content}
-            {@render content({ ...data, segments })}
-        {:else}
-            {#each segments as segment, index (index)}
-                <Segment part={segment.part}>{segment.value}</Segment>
-            {/each}
-        {/if}
-    {/snippet}
-</DatePickerPrimitive.Input>
-
-<FormField {name} {form} field={element} {type} />
+<DateInput {...rest} bind:element end={type === 'end'} data-ui="date-range-picker-input" />

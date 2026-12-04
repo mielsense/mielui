@@ -61,11 +61,7 @@ describe('DropdownMenu -- open and close', () => {
         outside.style.top = '8px';
         document.body.append(outside);
         try {
-            await page
-                .elementLocator(
-                    document.querySelector('[data-overlay-root][aria-hidden="true"]') as HTMLElement
-                )
-                .click({ position: { x: 5, y: 5 } });
+            await userEvent.click(outside);
             await expect.element(page.getByTestId('item-1')).not.toBeInTheDocument();
         } finally {
             outside.remove();
@@ -150,7 +146,7 @@ describe('DropdownMenu -- reopening while it closes', () => {
             await expect
                 .element(page.getByRole('button', { name: 'Open menu' }))
                 .toHaveAttribute('aria-expanded', 'true');
-            expect(content()?.dataset.state).toBe('open');
+            expect(content()?.hasAttribute('data-open')).toBe(true);
         } finally {
             restorePanel();
         }

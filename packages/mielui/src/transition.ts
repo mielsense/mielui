@@ -1,5 +1,5 @@
 import { cubicOut } from 'svelte/easing';
-import { type EasingFunction, fade, type TransitionConfig } from 'svelte/transition';
+import type { EasingFunction, TransitionConfig } from 'svelte/transition';
 
 /**
  * Reads a CSS duration variable and normalizes it to milliseconds.
@@ -72,9 +72,6 @@ function sampleBezier(t: number, p1: number, p2: number) {
     return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
 }
 
-/** iOS-like drawer curve: cubic-bezier(0.32, 0.72, 0, 1) */
-const drawerEase = cubicBezier(0.32, 0.72, 0, 1);
-
 /**
  * Unit-step response of a damped spring, time-normalized so it settles at `t = 1`.
  * The transition helpers use the panel (550/38) and pop (400/26) members of the
@@ -113,7 +110,6 @@ export function springEase(stiffness: number, damping: number): EasingFunction {
 }
 
 const panelSpring = springEase(550, 38);
-const popSpring = springEase(400, 26);
 
 function readCssEasing(node: Element, fallback: EasingFunction): EasingFunction {
     const value = getComputedStyle(node).getPropertyValue('--ease-out').trim();
@@ -144,55 +140,35 @@ function readCssNumber(node: Element, names: string[], fallback: number) {
     return fallback;
 }
 
+/**
+ * Starts on the trigger's side of the panel, so it emerges from what opened it. With a spring,
+ * movement follows the spring while opacity and blur finish early on a plain fade, so an
+ * overshoot never brightens or re-blurs the panel.
+ */
 function panelTransition(
     node: Element,
     durationVariable: string,
     fallbackDuration: number,
-    options?: {
-        easing?: EasingFunction;
-        offsetVars?: string[];
-        offsetFallback?: number;
-        scaleVars?: string[];
-        scaleFallback?: number;
-        blurVars?: string[];
-        blurFallback?: number;
-        opacityVars?: string[];
-        opacityFallback?: number;
-        /**
-         * Moves on a spring while opacity and blur finish early on a plain fade,
-         * so an overshoot never brightens or re-blurs the panel.
-         */
-        spring?: EasingFunction;
-        /** Starts on the trigger's side of the panel, so it emerges from what opened it. */
-        anchored?: boolean;
-    }
+    spring?: EasingFunction
 ): TransitionConfig {
     const style = getComputedStyle(node);
     const opacity = Number(style.opacity);
     const baseTransform = style.transform === 'none' ? '' : style.transform;
     const baseFilter = style.filter === 'none' ? '' : style.filter;
-    const distance = readCssNumber(
-        node,
-        options?.offsetVars ?? ['--motion-panel-y'],
-        options?.offsetFallback ?? 4
-    );
-    const offsetY = options?.anchored ? distance * anchoredDirection(node) : distance;
+    const distance = readCssNumber(node, ['--motion-menu-y', '--motion-panel-y'], 4);
+    const offsetY = distance * anchoredDirection(node);
     const endScale = readCssNumber(
         node,
-        options?.scaleVars ?? ['--motion-panel-scale-start'],
-        options?.scaleFallback ?? 0.98
+        ['--motion-menu-scale-start', '--motion-panel-scale-start'],
+        0.98
     );
-    const blur = readCssNumber(node, options?.blurVars ?? [], options?.blurFallback ?? 2);
-    const opacityStart = readCssNumber(
-        node,
-        options?.opacityVars ?? ['--motion-opacity-start'],
-        options?.opacityFallback ?? 0
-    );
+    const blur = readCssNumber(node, ['--motion-menu-blur'], 0);
+    const opacityStart = readCssNumber(node, ['--motion-opacity-start'], 0);
+    const duration = motionDuration(node, durationVariable, fallbackDuration);
 
-    const spring = options?.spring;
     if (spring) {
         return {
-            duration: motionDuration(node, durationVariable, fallbackDuration),
+            duration,
             css: (t) => {
                 const move = spring(t);
                 const fadeProgress = cubicOut(Math.min(t * 2.2, 1));
@@ -204,8 +180,8 @@ function panelTransition(
     }
 
     return {
-        duration: motionDuration(node, durationVariable, fallbackDuration),
-        easing: readCssEasing(node, options?.easing ?? cubicOut),
+        duration,
+        easing: readCssEasing(node, cubicOut),
         css: (t) => {
             const filter = blur > 0 ? `filter:${baseFilter} blur(${(1 - t) * blur}px)` : '';
 
@@ -222,109 +198,14 @@ function anchoredDirection(node: Element) {
     return side === 'top' ? 1 : -1;
 }
 
-const MENU_MOVEMENT: {
-    offsetVars: string[];
-    offsetFallback: number;
-    scaleVars: string[];
-    scaleFallback: number;
-    blurVars: string[];
-    blurFallback: number;
-} = {
-    offsetVars: ['--motion-menu-y', '--motion-panel-y'],
-    offsetFallback: 4,
-    scaleVars: ['--motion-menu-scale-start', '--motion-panel-scale-start'],
-    scaleFallback: 0.98,
-    blurVars: ['--motion-menu-blur'],
-    blurFallback: 0
-};
-
-const MODAL_MOVEMENT: typeof MENU_MOVEMENT = {
-    offsetVars: ['--motion-modal-y'],
-    offsetFallback: 8,
-    scaleVars: ['--motion-modal-scale-start'],
-    scaleFallback: 0.96,
-    blurVars: ['--motion-modal-blur'],
-    blurFallback: 0
-};
-
 /** Panel enter: springs open in place from a small offset (panel spring, 550/38). */
 export function panelIn(node: Element) {
-    return panelTransition(node, '--motion-duration-panel-in', 220, {
-        ...MENU_MOVEMENT,
-        spring: panelSpring,
-        anchored: true
-    });
+    return panelTransition(node, '--motion-duration-panel-in', 220, panelSpring);
 }
 
 /** Panel exit: a short fade. A closing menu gets out of the way. */
 export function panelOut(node: Element) {
-    return panelTransition(node, '--motion-duration-panel-out', 100, {
-        ...MENU_MOVEMENT,
-        anchored: true
-    });
-}
-
-/**
- * Panel enter or exit, picked from `open`. Use it as `transition:panelMotion={open}` so a
- * panel reopened while it closes reverses from where it is instead of restarting.
- */
-export function panelMotion(node: Element, open: boolean) {
-    return open ? panelIn(node) : panelOut(node);
-}
-
-/** Dialog enter: pops from a slight shrink (pop spring, 400/26). It never slides from an edge. */
-export function dialogIn(node: Element) {
-    return panelTransition(node, '--motion-duration-modal-in', 400, {
-        ...MODAL_MOVEMENT,
-        spring: popSpring
-    });
-}
-
-/** Dialog exit: a short ease-out back to the entrance's start scale and offset. */
-export function dialogOut(node: Element) {
-    return panelTransition(node, '--motion-duration-modal-out', 150, {
-        ...MODAL_MOVEMENT,
-        easing: cubicOut
-    });
-}
-
-export function overlayIn(node: Element) {
-    return fade(node, {
-        duration: motionDuration(node, '--motion-duration-overlay', 150)
-    });
-}
-
-export const overlayOut = overlayIn;
-
-export type SheetSide = 'left' | 'right';
-
-function sheetSlide(
-    node: Element,
-    side: SheetSide,
-    durationVariable: string,
-    fallbackDuration: number
-): TransitionConfig {
-    const dir = side === 'left' ? -1 : 1;
-    const style = getComputedStyle(node);
-    const baseTransform = style.transform === 'none' ? '' : style.transform;
-
-    return {
-        duration: motionDuration(node, durationVariable, fallbackDuration),
-        easing: drawerEase,
-        css: (t) => {
-            return `transform:${baseTransform} translate3d(${(1 - t) * 100 * dir}%, 0, 0)`;
-        }
-    };
-}
-
-/** Sheet enter: slides in from the anchored edge with the drawer curve. */
-export function sheetIn(node: Element, params: { side?: SheetSide } = {}) {
-    return sheetSlide(node, params.side ?? 'right', '--motion-duration-sheet', 420);
-}
-
-/** Sheet exit: same path, slightly faster so dismiss feels snappy. */
-export function sheetOut(node: Element, params: { side?: SheetSide } = {}) {
-    return sheetSlide(node, params.side ?? 'right', '--motion-duration-sheet-out', 294);
+    return panelTransition(node, '--motion-duration-panel-out', 100);
 }
 
 type ThemedSlideParams = {

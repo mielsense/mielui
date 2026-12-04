@@ -16,7 +16,7 @@
     data-ui="drawer-header"
     class={cn(
         className,
-        'flex flex-col gap-1.5 px-5 pt-5 group-data-[vaul-drawer-direction=bottom]/drawer:[[data-ui=drawer-handle]+&]:pt-3'
+        'flex flex-col gap-1.5 px-5 pt-5 group-data-[side=bottom]/drawer:[[data-ui=drawer-handle]+&]:pt-3'
     )}
 >
     {@render children?.()}

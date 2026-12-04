@@ -3,8 +3,8 @@ import type { HoverCardPlacement } from '.';
 
 export type HoverCardContext = {
     readonly id: string;
-    readonly placement: HoverCardPlacement;
     open: boolean;
+    readonly placement: HoverCardPlacement;
     state: {
         title: boolean;
         description: boolean;

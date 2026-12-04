@@ -195,12 +195,12 @@
         <Typography.H2 class="docs-section-heading">Panel behavior</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"In browsers with the EyeDropper API, currently Chrome and Edge on desktop, the hex field shows a pipette button that picks a color from anywhere on screen. Other browsers do not show the button. Content shares its panel with Popover. A press outside closes the picker unless you set `allowClickOutside={false}`. `dismissLayer={false}` removes the invisible layer that catches the first outside press. `focusTrap` and `lockScroll` decide whether Tab and page scrolling are held while it is open."}
+                text={"In browsers with the EyeDropper API, currently Chrome and Edge on desktop, the hex field shows a pipette button that picks a color from anywhere on screen. Other browsers do not show the button. Content shares its panel with Popover. A press outside closes the picker unless you set `allowClickOutside={false}`. `focusTrap` and `lockScroll` decide whether Tab and page scrolling are held while it is open."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`portal={false}` renders the panel in place, which you need when the picker sits inside a dialog that traps focus. `refElement` anchors it to another element. `role` and `tabindex` set the panel's ARIA role and tab index, and `surfaceClass` styles the inner surface while `class` styles the frame."}
+                text={"The panel opens in the browser's top layer, in place, so it works inside a dialog without a portal. `refElement` anchors it to another element, and `surfaceClass` styles the inner surface while `class` styles the frame."}
             />
         </Typography.Text>
     </section>

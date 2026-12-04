@@ -29,3 +29,7 @@ export const disclosureChevron = tv({
         }
     }
 });
+
+export const disclosurePanel = tv({
+    base: 'overflow-hidden transition-[height,padding-block,margin-block] [transition-duration:var(--motion-duration-spring)] ease-[var(--ease-spring-layout)] motion-reduce:transition-none data-starting-style:my-0 data-starting-style:h-0 data-starting-style:py-0 data-ending-style:my-0 data-ending-style:h-0 data-ending-style:py-0'
+});

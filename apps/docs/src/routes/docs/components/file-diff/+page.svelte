@@ -120,7 +120,6 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
-            The theme setting chrome.borders chooses single framing, the default, or double framing.
             The filename and change counts always stay above the diff.
         </Typography.Text>
         <Typography.Text variant="supporting">

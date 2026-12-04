@@ -1,77 +1,86 @@
 <script lang="ts">
-    import { DatePicker as DatePickerPrimitive } from 'bits-ui';
-    import { untrack } from 'svelte';
+    import { datePattern } from '@ui-sdk/core/date';
+    import { DatePicker as DatePickerPrimitive } from '@ui-sdk/svelte/date-picker';
+    import Day from '../calendar/calendar-day.svelte';
+    import { setCalendarContext } from '../calendar/context';
+    import { toDate } from '../calendar/value';
     import type { DatePickerProps } from '.';
-    import { setDatePickerContext } from './context';
+    import { type DatePickerField, setDatePickerContext } from './context';
 
     let {
         value = $bindable(),
-        placeholder = $bindable(),
+        month = $bindable(),
         open = $bindable(false),
+        onValueChange,
         element = $bindable(null),
         locale = 'en-US',
         disabled = false,
-        readonly = false,
-        required = false,
+        months = 1,
         fixedWeeks = true,
-        disableDaysOutsideMonth = true,
         weekdayFormat = 'short',
         labels,
         children,
         ...rest
     }: DatePickerProps = $props();
-    let keptPlaceholder = $state(untrack(() => placeholder));
-    const initialValue = untrack(() => value);
+
+    const id = $props.id();
+    let field = $state<DatePickerField>();
+
     setDatePickerContext({
         get labels() {
-            return {
-                trigger: labels?.trigger ?? 'Choose date',
-                content: labels?.content ?? 'Choose date',
-                invalid: labels?.invalid ?? 'Enter a valid date.'
-            };
+            return labels ?? {};
         },
-        get readonly() {
-            return readonly;
-        },
-        get required() {
-            return required;
-        },
-        getValue() {
-            return value;
-        },
-        reset() {
-            value = initialValue;
-            open = false;
+        get placeholder() {
+            return datePattern(locale).placeholder.toLowerCase();
         },
         get disabled() {
             return disabled;
         },
-        get locale() {
-            return locale;
+        get labelFor() {
+            return field?.id ?? `${id}-start`;
+        },
+        inputId(type) {
+            return `${id}-${type}`;
+        },
+        setField(type, next) {
+            if (type === 'start') {
+                field = next;
+            }
+        }
+    });
+    setCalendarContext({
+        Day,
+        get months() {
+            return months;
         }
     });
 </script>
 
-<DatePickerPrimitive.Root
+<DatePickerPrimitive
     {...rest}
-    bind:value
-    bind:placeholder={
-        () => placeholder ?? keptPlaceholder,
-        (next) => {
-            keptPlaceholder = next;
-            placeholder = next;
+    mode="single"
+    {value}
+    onValueChange={(next, details) => {
+        const date = toDate(next);
+        onValueChange?.(date, details);
+        if (!details.canceled) {
+            value = date;
         }
-    }
+    }}
+    bind:month
     bind:open
+    name={field?.name}
+    form={field?.form}
     {locale}
     {disabled}
-    {readonly}
-    {required}
+    {months}
     {fixedWeeks}
-    {disableDaysOutsideMonth}
     {weekdayFormat}
 >
-    <div bind:this={element}>
-        {@render children?.()}
-    </div>
-</DatePickerPrimitive.Root>
+    {#snippet render({ props, children: content, state })}
+        <div {...props} bind:this={element}>
+            {@render content?.(state)}
+        </div>
+    {/snippet}
+    {@render children?.()}
+</DatePickerPrimitive>

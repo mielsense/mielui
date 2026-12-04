@@ -1,33 +1,87 @@
 import type { WithElement } from '@mielui/svelte/utils';
-import type { DateRangePicker as DatePickerPrimitive } from 'bits-ui';
+import type { ChangeDetails } from '@ui-sdk/core';
+import type {
+    DatePickerOpenChangeReason,
+    DatePickerOptions,
+    DatePickerValueChangeReason,
+    ISOMonth
+} from '@ui-sdk/core/date-picker';
+import type { Snippet } from 'svelte';
+import type { HTMLAttributes } from 'svelte/elements';
 import type { DatePickerLabels } from '../date-picker/context';
 
 export type DateRangePickerLabels = DatePickerLabels;
 
-export type DateRangePickerProps = WithElement<Omit<DatePickerPrimitive.RootProps, 'child'>> & {
-    /**
-     * Overrides the built-in text and accessible names. Every key is optional and English is the
-     * fallback.
-     */
-    labels?: DateRangePickerLabels;
-};
+export type DateRangePickerProps = WithElement<
+    Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
+        Pick<
+            DatePickerOptions,
+            | 'defaultMonth'
+            | 'onMonthChange'
+            | 'onOpenChangeComplete'
+            | 'min'
+            | 'max'
+            | 'unavailable'
+            | 'disabled'
+            | 'readOnly'
+            | 'required'
+            | 'closeOnSelect'
+            | 'months'
+            | 'pageBy'
+            | 'locale'
+            | 'weekStartsOn'
+            | 'weekdayFormat'
+            | 'monthFormat'
+            | 'fixedWeeks'
+            | 'showOutsideDays'
+            | 'today'
+            | 'timeZone'
+            | 'minDays'
+            | 'maxDays'
+            | 'allowUnavailable'
+        > & {
+            /** The selected `[start, end]` ISO dates, or `null`. Bind it to control it. */
+            value?: [string, string] | null;
+            /** The range it starts with, and goes back to when its form resets. */
+            defaultValue?: [string, string] | null;
+            /** Called once both ends are set, with the range and why it changed. */
+            onValueChange?: (
+                value: [string, string] | null,
+                details: ChangeDetails<DatePickerValueChangeReason>
+            ) => void;
+            /** The first month the calendar shows, like `"2026-10"`. Bind it to control it. */
+            month?: ISOMonth;
+            /** Whether the calendar is open. Bind it to control the state from outside. */
+            open?: boolean;
+            /** Called when the calendar wants to open or close, and why. */
+            onOpenChange?: (
+                open: boolean,
+                details: ChangeDetails<DatePickerOpenChangeReason>
+            ) => void;
+            /**
+             * Overrides the built-in text and accessible names. Every key is optional and English
+             * is the fallback.
+             */
+            labels?: DateRangePickerLabels;
+            /** Content rendered inside. */
+            children?: Snippet;
+        },
+    HTMLDivElement
+>;
 
 export { default as Content } from '../date-picker/date-picker-content.svelte';
-export { default as Segment } from '../date-picker/date-picker-segment.svelte';
 export {
-    Cell,
     Day,
     Grid,
-    GridBody,
-    GridHead,
-    GridRow,
-    HeadCell,
     Header,
     Heading,
     Month,
     MonthSelect,
     NextButton,
     PrevButton,
+    Weekday,
+    Weekdays,
+    Weeks,
     YearSelect
 } from '../range-calendar';
 export { default as Root } from './date-range-picker.svelte';

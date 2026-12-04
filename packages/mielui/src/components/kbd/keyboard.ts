@@ -100,7 +100,7 @@ export function registerShortcut(
         const activeLayer =
             focused instanceof Element
                 ? focused.closest(
-                      '[data-overlay-root], [data-floating-content], [data-dialog-content], [data-alert-dialog-content], [data-popover-content], [data-dropdown-menu-content], [data-context-menu-content], [data-select-content], [data-menu-content], [data-menu-sub-content], [data-link-preview-content]'
+                      '[popover]:not([data-persistent-layer]), [role="dialog"], [role="alertdialog"]'
                   )
                 : null;
         if (activeLayer && !activeLayer.contains(anchor)) {

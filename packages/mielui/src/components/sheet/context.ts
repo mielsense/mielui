@@ -2,11 +2,13 @@ import { createContext } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { SheetLabels, SheetState } from '.';
 
+export type SheetDismissal = {
+    readonly allowClickOutside: boolean;
+};
+
 export type SheetContext = {
-    id: string;
     readonly labels?: SheetLabels;
-    titleId?: string;
-    descriptionId?: string;
+    dismissal: SheetDismissal;
     footer?: Snippet;
     state: SheetState;
 };

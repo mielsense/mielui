@@ -34,9 +34,10 @@ describe('Switch -- checked state', () => {
         expect(screen.getByRole('switch').getAttribute('aria-checked')).toBe('true');
     });
 
-    it('exposes data-state matching checked', () => {
+    it('exposes data-checked while checked', () => {
         render(Switch, { props: { checked: true } });
-        expect(screen.getByRole('switch').getAttribute('data-state')).toBe('checked');
+        expect(screen.getByRole('switch')).toHaveAttribute('data-checked');
+        expect(screen.getByRole('switch')).not.toHaveAttribute('data-unchecked');
     });
 });
 

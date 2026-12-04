@@ -18,6 +18,13 @@
             untrack(() => resetCommand(command));
         }
     });
+
+    function handleOpenChange(next: boolean) {
+        if (!next) {
+            command.activeId = undefined;
+        }
+        onOpenChange?.(next);
+    }
 </script>
 
-<Dialog.Root bind:open {onOpenChange}> {@render children?.()} </Dialog.Root>
+<Dialog.Root bind:open onOpenChange={handleOpenChange}> {@render children?.()} </Dialog.Root>

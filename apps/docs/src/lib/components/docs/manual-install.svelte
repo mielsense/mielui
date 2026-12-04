@@ -98,7 +98,7 @@
             {#if activeFile}
                 <CodeBlock.Root
                     value={activeFile.path}
-                    class="[--mielui-inset-position:top] [&_[data-ui=code-block-header]]:gap-2 [&_[data-ui=code-block-header]]:[--size-icon-md:var(--size-control-sm)]"
+                    class="[&_[data-ui=code-block-header]]:gap-2 [&_[data-ui=code-block-header]]:[--size-icon-md:var(--size-control-sm)]"
                 >
                     <CodeBlock.Header>
                         <Combobox.Root

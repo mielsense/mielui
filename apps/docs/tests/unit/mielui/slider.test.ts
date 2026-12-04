@@ -1,17 +1,21 @@
 import Slider from '@mielui/svelte/components/slider/slider.svelte';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { flushSync } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { queryRequired } from '../../test-utils';
+
+function thumbValue(element: HTMLElement) {
+    if (!(element instanceof HTMLInputElement)) {
+        throw new Error('Expected the slider role on a range input');
+    }
+
+    return element.value;
+}
 
 describe('Slider', () => {
     it('renders an accessible slider thumb', () => {
         render(Slider, { value: 50, label: 'Volume' });
-        expect(screen.getByRole('slider', { name: 'Volume' })).toHaveAttribute(
-            'aria-valuenow',
-            '50'
-        );
+        expect(thumbValue(screen.getByRole('slider', { name: 'Volume' }))).toBe('50');
     });
 
     it('shows the label and formatted value in the field variant', () => {
@@ -36,7 +40,7 @@ describe('Slider', () => {
         const thumb = screen.getByRole('slider');
         thumb.focus();
         await userEvent.keyboard('{ArrowRight}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '500');
+        expect(thumbValue(thumb)).toBe('500');
     });
 
     it('moves ten steps with Shift and an arrow key', async () => {
@@ -44,7 +48,7 @@ describe('Slider', () => {
         const thumb = screen.getByRole('slider');
         thumb.focus();
         await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '60');
+        expect(thumbValue(thumb)).toBe('60');
     });
 
     it('takes a typed value when editable and reports the commit', async () => {
@@ -62,19 +66,19 @@ describe('Slider', () => {
         const input = screen.getByRole('textbox', { name: 'Opacity value' });
         await userEvent.clear(input);
         await userEvent.type(input, '250px{Enter}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '100');
+        expect(thumbValue(thumb)).toBe('100');
         expect(onValueCommit).toHaveBeenLastCalledWith(100);
     });
 
     it('exposes the supplied value', () => {
         render(Slider, { value: 42 });
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '42');
+        expect(thumbValue(screen.getByRole('slider'))).toBe('42');
     });
 
     it('exposes minimum and maximum to assistive technology', () => {
         render(Slider, { value: 0, min: -10, max: 200 });
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuemin', '-10');
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuemax', '200');
+        expect(screen.getByRole('slider')).toHaveAttribute('min', '-10');
+        expect(screen.getByRole('slider')).toHaveAttribute('max', '200');
     });
 
     it('lets an explicit accessible name override label', () => {
@@ -87,9 +91,9 @@ describe('Slider', () => {
         const thumb = screen.getByRole('slider');
         thumb.focus();
         await userEvent.keyboard('{End}{ArrowRight}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '10');
+        expect(thumbValue(thumb)).toBe('10');
         await userEvent.keyboard('{Home}{ArrowLeft}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '0');
+        expect(thumbValue(thumb)).toBe('0');
     });
 
     it('applies the configured keyboard step', async () => {
@@ -97,7 +101,7 @@ describe('Slider', () => {
         const thumb = screen.getByRole('slider');
         thumb.focus();
         await userEvent.keyboard('{ArrowRight}');
-        expect(thumb).toHaveAttribute('aria-valuenow', '5');
+        expect(thumbValue(thumb)).toBe('5');
     });
 
     it('reports numeric values from keyboard changes', async () => {
@@ -108,41 +112,9 @@ describe('Slider', () => {
         expect(onValueChange).toHaveBeenCalledWith(37);
     });
 
-    it('keeps pointer dragging active until release', () => {
-        const { container } = render(Slider, { value: 0 });
-        const thumb = screen.getByRole('slider');
-        const root = queryRequired(container, '[data-ui="slider"]');
-        Object.assign(root, {
-            setPointerCapture: vi.fn(),
-            hasPointerCapture: () => true,
-            releasePointerCapture: vi.fn()
-        });
-        flushSync(() =>
-            thumb.dispatchEvent(
-                new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 1 })
-            )
-        );
-        expect(thumb).toHaveAttribute('data-dragging');
-        flushSync(() =>
-            root.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }))
-        );
-        expect(thumb).not.toHaveAttribute('data-dragging');
-    });
-
-    it('ignores pointer dragging when disabled', () => {
-        render(Slider, { value: 0, disabled: true });
-        const thumb = screen.getByRole('slider');
-        flushSync(() =>
-            thumb.dispatchEvent(
-                new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 1 })
-            )
-        );
-        expect(thumb).not.toHaveAttribute('data-dragging');
-    });
-
     it('removes disabled thumbs from keyboard navigation and disables form values', () => {
         const { container } = render(Slider, { value: 50, disabled: true, name: 'volume' });
-        expect(screen.getByRole('slider')).toHaveAttribute('tabindex', '-1');
+        expect(screen.getByRole('slider')).toBeDisabled();
         expect(queryRequired(container, 'input[name="volume"]')).toBeDisabled();
     });
 
@@ -152,7 +124,7 @@ describe('Slider', () => {
         const lower = screen.getAllByRole('slider')[0];
         lower.focus();
         await userEvent.keyboard('{End}');
-        expect(lower).toHaveAttribute('aria-valuenow', '70');
+        expect(thumbValue(lower)).toBe('70');
         expect(onValueChange).toHaveBeenLastCalledWith([70, 70]);
     });
 
@@ -160,8 +132,8 @@ describe('Slider', () => {
         const onValueChange = vi.fn();
         render(Slider, { range: true, value: [130, -20], onValueChange });
         const [lower, upper] = screen.getAllByRole('slider');
-        expect(lower).toHaveAttribute('aria-valuenow', '0');
-        expect(upper).toHaveAttribute('aria-valuenow', '100');
+        expect(thumbValue(lower)).toBe('0');
+        expect(thumbValue(upper)).toBe('100');
         expect(onValueChange).not.toHaveBeenCalled();
     });
 
@@ -173,13 +145,7 @@ describe('Slider', () => {
             thumbLabels: ['Minimum price', 'Maximum price']
         });
         expect(queryRequired(container, '[data-ui="slider"]')).toHaveAttribute('dir', 'rtl');
-        expect(screen.getByRole('slider', { name: 'Minimum price' })).toHaveAttribute(
-            'aria-valuemax',
-            '70'
-        );
-        expect(screen.getByRole('slider', { name: 'Maximum price' })).toHaveAttribute(
-            'aria-valuemin',
-            '20'
-        );
+        expect(screen.getByRole('slider', { name: 'Minimum price' })).toHaveAttribute('max', '70');
+        expect(screen.getByRole('slider', { name: 'Maximum price' })).toHaveAttribute('min', '20');
     });
 });

@@ -42,7 +42,9 @@ describe('detectPackageManager', () => {
     });
 
     test('builds a Bun install command for consumer dependencies', () => {
-        expect(installCommand('bun', ['bits-ui', 'cnfast'])).toBe('bun add bits-ui cnfast');
+        expect(installCommand('bun', ['@ui-sdk/svelte@0.1.0-beta.24', 'cnfast'])).toBe(
+            'bun add @ui-sdk/svelte@0.1.0-beta.24 cnfast'
+        );
     });
 
     test('defaults to npm without a recognized lockfile', async () => {

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { Button } from '@mielui/svelte/components/button';
+    import { DialogTrigger } from '@ui-sdk/svelte/dialog';
     import type { SheetTriggerProps } from '.';
     import { getSheetContext } from './context';
 
@@ -8,27 +9,17 @@
         children,
         element = $bindable(),
         onclick,
+        disabled,
         ...rest
     }: SheetTriggerProps = $props();
 
-    const { id, state: sheetState } = getSheetContext();
+    getSheetContext();
 </script>
 
-<Button
-    bind:element
-    aria-haspopup="dialog"
-    aria-expanded={sheetState.open}
-    aria-controls={`sheet-${id}`}
-    onclick={(event) => {
-        onclick?.(event);
-        if (event.defaultPrevented) {
-            return;
-        }
-        sheetState.triggerRef = element;
-        sheetState.open = !sheetState.open;
-    }}
-    class={className}
-    {...rest}
->
-    {@render children?.()}
-</Button>
+<DialogTrigger {disabled} {onclick}>
+    {#snippet render({ props })}
+        <Button bind:element {...rest} {...props} class={className}>
+            {@render children?.()}
+        </Button>
+    {/snippet}
+</DialogTrigger>

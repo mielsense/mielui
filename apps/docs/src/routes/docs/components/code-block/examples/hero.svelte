@@ -3,7 +3,6 @@
         InformationCircleIcon as Info,
         SparklesIcon as Sparkles
     } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as CodeBlock from '@mielui/svelte/components/code-block';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
@@ -25,18 +24,14 @@
         </CodeBlock.List>
         <CodeBlock.Actions>
             <Tooltip.Root>
-                <Tooltip.Trigger>
-                    <Button variant="ghost" size="icon" aria-label="About this snippet">
-                        <HugeiconsIcon icon={Info} size={15} />
-                    </Button>
+                <Tooltip.Trigger variant="ghost" size="icon" aria-label="About this snippet">
+                    <HugeiconsIcon icon={Info} size={15} />
                 </Tooltip.Trigger>
                 <Tooltip.Content>About this snippet</Tooltip.Content>
             </Tooltip.Root>
             <Tooltip.Root>
-                <Tooltip.Trigger>
-                    <Button variant="ghost" size="icon" aria-label="Explain with AI">
-                        <HugeiconsIcon icon={Sparkles} size={15} />
-                    </Button>
+                <Tooltip.Trigger variant="ghost" size="icon" aria-label="Explain with AI">
+                    <HugeiconsIcon icon={Sparkles} size={15} />
                 </Tooltip.Trigger>
                 <Tooltip.Content>Explain with AI</Tooltip.Content>
             </Tooltip.Root>

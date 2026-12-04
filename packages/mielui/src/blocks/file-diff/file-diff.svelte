@@ -1,6 +1,5 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { insetLayout } from '../../components/_internal/inset-layout';
     import type { FileDiffContext, FileDiffRootProps } from '.';
     import { setFileDiffContext } from './context';
     import Content from './file-diff-content.svelte';
@@ -56,11 +55,10 @@
 </script>
 
 <div
-    use:insetLayout
     data-ui="file-diff"
     class={cn(
         className,
-        'mielui-inset-frame flex w-full flex-col overflow-hidden text-foreground shadow-[var(--elevation-1)] [--mielui-inset-position:top]',
+        'mielui-inset-frame flex w-full flex-col overflow-hidden text-foreground shadow-[var(--elevation-1)]',
         // token-lint-disable-next-line no-literal-length: file-diff geometry contract
         '[--file-diff-line-height:1.7] [--file-diff-max-height:min(32rem,70vh)]'
     )}

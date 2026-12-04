@@ -1,51 +1,109 @@
 import Fuse from 'fuse.js';
-import type { CommandItem } from './index';
 
 export const DEFAULT_COMMAND_SEARCH_THRESHOLD = 0.2;
 
-export function searchCommandItems(
-    items: CommandItem[],
+type SearchableCommand = {
+    id: string;
+    name: string;
+};
+
+export type CommandMatch<T extends SearchableCommand> = {
+    item: T;
+    score: number;
+};
+
+const NAME_MATCH_SCORE = 2;
+
+export function searchCommandItems<T extends SearchableCommand>(
+    items: T[],
     query: string,
     threshold = DEFAULT_COMMAND_SEARCH_THRESHOLD
 ) {
-    const q = query.toLowerCase().trim();
-    if (!q) {
-        return [...items];
+    return rankCommandItems(items, query, threshold).map((match) => match.item);
+}
+
+/** Maps each ranked match's item id to its score, in rank order. */
+export function scoreCommandMatches<T extends SearchableCommand>(matches: CommandMatch<T>[]) {
+    const scores = new Map<string, number>();
+    for (const match of matches) {
+        scores.set(match.item.id, match.score);
     }
 
-    const fuseResults = new Fuse(Array.from(items), {
+    return scores;
+}
+
+/**
+ * Ranks the matching items, best first. A Fuse match scores `1 - fuseScore`, and a word-prefix
+ * or acronym match scores above every Fuse-only match. Items that do not match are left out.
+ */
+export function rankCommandItems<T extends SearchableCommand>(
+    items: T[],
+    query: string,
+    threshold: number
+): CommandMatch<T>[] {
+    const q = query.toLowerCase().trim();
+    if (!q) {
+        return items.map((item) => {
+            return {
+                item,
+                score: 1
+            };
+        });
+    }
+
+    const fuseMatches = new Fuse(Array.from(items), {
         keys: ['name'],
         threshold,
         ignoreLocation: true,
-        minMatchCharLength: 1
+        minMatchCharLength: 1,
+        includeScore: true
     })
         .search(q)
-        .map((result) => result.item);
+        .map((result) => {
+            return {
+                item: result.item,
+                score: fuseMatchScore(result.score)
+            };
+        });
     if (threshold < DEFAULT_COMMAND_SEARCH_THRESHOLD) {
-        return fuseResults;
+        return fuseMatches;
     }
 
-    const commandMatches = items.filter((item) => matchesName(item.name, q));
-    if (commandMatches.length === 0) {
-        return fuseResults;
+    const nameMatches = items.filter((item) => matchesName(item.name, q));
+    if (nameMatches.length === 0) {
+        return fuseMatches;
     }
 
-    const commandMatchIds = new Set(commandMatches.map((item) => item.id));
-    const results = fuseResults.filter((item) => commandMatchIds.has(item.id));
-    const resultIds = new Set(results.map((item) => item.id));
+    const nameMatchIds = new Set(nameMatches.map((item) => item.id));
+    const ranked = fuseMatches
+        .filter((match) => nameMatchIds.has(match.item.id))
+        .map((match) => {
+            return {
+                item: match.item,
+                score: NAME_MATCH_SCORE + match.score
+            };
+        });
+    const rankedIds = new Set(ranked.map((match) => match.item.id));
 
-    for (const item of commandMatches) {
-        if (!resultIds.has(item.id)) {
-            results.push(item);
+    for (const item of nameMatches) {
+        if (!rankedIds.has(item.id)) {
+            ranked.push({
+                item,
+                score: NAME_MATCH_SCORE
+            });
         }
     }
-    for (const item of fuseResults) {
-        if (!commandMatchIds.has(item.id)) {
-            results.push(item);
+    for (const match of fuseMatches) {
+        if (!nameMatchIds.has(match.item.id)) {
+            ranked.push(match);
         }
     }
 
-    return results;
+    return ranked;
+}
+
+function fuseMatchScore(fuseScore = 1) {
+    return Math.max(1 - fuseScore, Number.EPSILON);
 }
 
 function matchesName(name: string, query: string) {

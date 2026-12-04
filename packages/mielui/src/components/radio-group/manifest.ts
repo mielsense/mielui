@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'radio-group',
-    version: '1.0.1',
+    version: '2.0.0',
     visibility: 'public',
     description: 'Single-select radio group with bindable value and per-item label/description.',
     role: 'radiogroup',
@@ -16,7 +16,8 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn', 'utils.createContext', 'utils.pressable'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

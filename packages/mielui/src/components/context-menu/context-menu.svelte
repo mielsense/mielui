@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ContextMenu as MenuPrimitive } from 'bits-ui';
+    import { Menu } from '@ui-sdk/svelte/menu';
     import type { ContextMenuProps } from '.';
     import { setContextMenuContext } from './context';
 
@@ -17,4 +17,4 @@
     });
 </script>
 
-<MenuPrimitive.Root bind:open {onOpenChange}> {@render children?.()} </MenuPrimitive.Root>
+<Menu bind:open {onOpenChange}> {@render children?.()} </Menu>

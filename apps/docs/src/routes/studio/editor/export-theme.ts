@@ -49,7 +49,6 @@ export function exportTheme(state: ThemeEditorState, baseBrand: BrandColors): Th
             roleWeights: state.roleWeights
         },
         chrome: {
-            borders: state.borders,
             edgeHighlight: state.edgeHighlight,
             surfaceShadows: state.surfaceShadows,
             controlShadows: state.controlShadows,
@@ -63,7 +62,6 @@ export function exportTheme(state: ThemeEditorState, baseBrand: BrandColors): Th
                 ...state.baseTheme.tokens?.shared,
                 ...cleanTokens(state.advancedTokens.spacing),
                 ...cleanTokens(state.advancedTokens.animation),
-                '--mielui-inset-position': state.insetPosition,
                 '--mielui-surface': state.glassSurfaces ? 'glass' : 'solid'
             },
             light: {

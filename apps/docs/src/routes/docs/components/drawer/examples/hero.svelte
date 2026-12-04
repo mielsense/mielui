@@ -30,7 +30,6 @@
 <div class="flex flex-col items-center gap-3">
     <Drawer.Root
         bind:open
-        handleOnly
         onOpenChange={(next) => {
             if (!next) {
                 restore();
@@ -38,48 +37,38 @@
         }}
     >
         <Drawer.Trigger>Reading preferences</Drawer.Trigger>
-        <Drawer.Portal>
-            <Drawer.Overlay />
-            <Drawer.Content>
-                <Drawer.Handle />
-                <Drawer.Header>
-                    <Drawer.Title>Make yourself comfortable</Drawer.Title>
-                    <Drawer.Description>
-                        Adjust the text to suit the way you read.
-                    </Drawer.Description>
-                </Drawer.Header>
-                <Drawer.Body class="flex flex-col gap-6 py-6">
-                    <div class="flex flex-col gap-3" data-vaul-no-drag>
-                        <div class="flex items-center justify-between text-sm">
-                            <span>Text size</span>
-                            <span class="tabular-nums text-foreground-muted">
-                                <span use:numberShuffle={{ value: textSize }}>{textSize}</span>
-                                px
-                            </span>
-                        </div>
-                        <Slider
-                            bind:value={textSize}
-                            min={14}
-                            max={24}
-                            step={1}
-                            label="Text size"
-                        />
+        <Drawer.Overlay />
+        <Drawer.Content>
+            <Drawer.Handle />
+            <Drawer.Header>
+                <Drawer.Title>Make yourself comfortable</Drawer.Title>
+                <Drawer.Description> Adjust the text to suit the way you read. </Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Body class="flex flex-col gap-6 py-6">
+                <div class="flex flex-col gap-3" data-drawer-no-drag>
+                    <div class="flex items-center justify-between text-sm">
+                        <span>Text size</span>
+                        <span class="tabular-nums text-foreground-muted">
+                            <span use:numberShuffle={{ value: textSize }}>{textSize}</span>
+                            px
+                        </span>
                     </div>
-                    <Switch bind:checked={comfortableSpacing} label="Comfortable spacing" />
-                    <p
-                        class="rounded-[var(--radius-xl)] border border-border bg-card p-4 text-foreground-muted"
-                        style:font-size={`${textSize}px`}
-                        style:line-height={comfortableSpacing ? 1.8 : 1.4}
-                    >
-                        A quiet place to pause, find a new idea, and enjoy the next page.
-                    </p>
-                </Drawer.Body>
-                <Drawer.Footer>
-                    <Drawer.Close>Cancel</Drawer.Close>
-                    <Button onclick={save}>Save</Button>
-                </Drawer.Footer>
-            </Drawer.Content>
-        </Drawer.Portal>
+                    <Slider bind:value={textSize} min={14} max={24} step={1} label="Text size" />
+                </div>
+                <Switch bind:checked={comfortableSpacing} label="Comfortable spacing" />
+                <p
+                    class="rounded-[var(--radius-xl)] border border-border bg-card p-4 text-foreground-muted"
+                    style:font-size={`${textSize}px`}
+                    style:line-height={comfortableSpacing ? 1.8 : 1.4}
+                >
+                    A quiet place to pause, find a new idea, and enjoy the next page.
+                </p>
+            </Drawer.Body>
+            <Drawer.Footer>
+                <Drawer.Close>Cancel</Drawer.Close>
+                <Button onclick={save}>Save</Button>
+            </Drawer.Footer>
+        </Drawer.Content>
     </Drawer.Root>
 
     <p role="status" class="text-sm text-foreground-muted">

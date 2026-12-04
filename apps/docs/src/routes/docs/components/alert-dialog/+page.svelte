@@ -92,11 +92,6 @@
                 text={"Confirm and Close call `onclick` before closing. Call `event.preventDefault()` to keep the alert dialog open, or set `closeOnClick={false}` for asynchronous work. Both support `bind:element`. Focus starts on Exit when the dialog opens. Set `ariaBusy` on Content while a confirmation is pending."}
             />
         </Typography.Text>
-        <Typography.Text variant="supporting">
-            <InlineText
-                text={"The theme's `chrome.borders` setting chooses `single` or `double` framing. `single` is the default."}
-            />
-        </Typography.Text>
         <CodeBlock code={usage} lang="svelte" copy="overlay" />
     </section>
 

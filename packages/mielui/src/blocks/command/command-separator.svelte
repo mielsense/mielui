@@ -1,9 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { CommandSeparator } from '@ui-sdk/svelte/command';
     import type { Snippet } from 'svelte';
-    import { getCommandContext } from './context';
-
-    const { state: command } = getCommandContext();
 
     type Props = {
         children?: Snippet;
@@ -13,8 +11,6 @@
     let { children, class: className, ...rest }: Props = $props();
 </script>
 
-{#if command.searchContent === ''}
-    <div {...rest} data-ui="menu-separator" class={cn(className, 'mielui-menu-separator')}>
-        {@render children?.()}
-    </div>
-{/if}
+<CommandSeparator {...rest} data-ui="menu-separator" class={cn(className, 'mielui-menu-separator')}>
+    {@render children?.()}
+</CommandSeparator>

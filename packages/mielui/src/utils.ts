@@ -66,20 +66,3 @@ export {
     travelingHighlight,
     visualViewportBounds
 } from './components/_internal/utils/actions';
-export {
-    clickOutside,
-    getFocusableElements,
-    inertOutside,
-    lockBodyBackground,
-    lockBodyScroll,
-    pushEscapeLayer,
-    resetBodyLocksForTests,
-    resetClickOutsideForTests,
-    resetEscapeStackForTests,
-    trapFocus
-} from './components/_internal/utils/overlays';
-export {
-    isPointInSubmenuTriangle,
-    positionFloatingPanel,
-    submenuPanelOffset
-} from './components/_internal/utils/positioning';

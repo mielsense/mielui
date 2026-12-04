@@ -8,10 +8,15 @@ export const BASE_PEER_DEPENDENCIES = [
     'svelte',
     'tailwindcss',
     'cnfast',
-    '@floating-ui/dom',
+    '@ui-sdk/core',
     '@fontsource/inter-tight',
     '@fontsource/geist-mono'
 ];
+
+/** Versions `mielui init` installs for base dependencies that must match the registry exactly. */
+export const PINNED_BASE_VERSIONS: Record<string, string> = {
+    '@ui-sdk/core': '0.1.0-beta.24'
+};
 
 /**
  * The registry snapshot lives at the package root (next to dist/), so it

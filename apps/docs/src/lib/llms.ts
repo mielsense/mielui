@@ -396,17 +396,6 @@ function themingMarkdown(): string {
         '',
         fence('console', sourceExample),
         '',
-        '## Borders',
-        '',
-        'Framed surfaces are a white frame holding a recessed inset in the page background. Set `chrome.borders` to `"single"` so the inset meets the border of the frame, or `"double"` for a gutter between the two. The default is `"single"`.',
-        '',
-        fence(
-            'ts',
-            "const theme = {\n    ...DEFAULT_THEME,\n    chrome: { borders: 'single' as const }\n};\n\nconst css = themeToCss(theme);"
-        ),
-        '',
-        'The setting covers inset layouts: dialogs, sheets, drawers, toasts, Notch, code blocks, diffs, inset tables, inset and panel cards, alerts, and composers. Menus, selects, comboboxes, popovers, hover cards, date-picker panels, and chart tooltips always use a single border.',
-        '',
         '## Chart colors',
         '',
         '`--chart-1` through `--chart-5` color data series in order. Cartesian charts, pie charts, gauges, and heatmaps read them. Explicit series colors and semantic gauge tones still take precedence.',
@@ -415,10 +404,6 @@ function themingMarkdown(): string {
             'css',
             ':root {\n  --chart-1: #b8a1f2;\n  --chart-2: #f49d9d;\n  --chart-3: #8bc7f5;\n  --chart-4: #8ed8b0;\n  --chart-5: #f2d77d;\n}'
         ),
-        '',
-        '## Inset strip position',
-        '',
-        '`--mielui-inset-position` moves exposed chrome above or below its inset content. It takes `top` or `bottom`. Without that token, components keep their authored order. Override it locally with `class="[--mielui-inset-position:top]"` when a header must stay above its content. Data tables keep filters above rows and pagination below them.',
         '',
         '## Edge highlights',
         '',

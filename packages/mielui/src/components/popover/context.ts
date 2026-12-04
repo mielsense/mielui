@@ -1,10 +1,16 @@
 import { createContext } from '@mielui/svelte/utils';
-import type { PopoverState } from '.';
+import type { Placement } from '.';
+
+export type PopoverContentSettings = {
+    readonly allowClickOutside: boolean;
+    readonly focusTrap: boolean;
+    readonly lockScroll: boolean;
+};
 
 export type PopoverContext = {
-    id: string;
-    state: PopoverState;
-    titleId?: string;
+    readonly open: boolean;
+    readonly placement: Placement;
+    content: PopoverContentSettings;
 };
 
 const { set: setPopoverContext, get: getPopoverContext } = createContext<PopoverContext>('popover');

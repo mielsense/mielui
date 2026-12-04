@@ -1,8 +1,7 @@
 <script lang="ts">
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { MenuItem } from '@ui-sdk/svelte/menu';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { DropdownMenuItemProps } from '.';
 
@@ -10,31 +9,37 @@
         children,
         class: className,
         disabled = false,
-        onclick: userOnclick,
         element = $bindable(),
+        onclick,
+        onkeydown,
         callback,
         variant,
         ...rest
     }: DropdownMenuItemProps = $props();
+
+    const handlers = $derived(
+        buttonAttributes({
+            onclick,
+            onkeydown
+        })
+    );
 </script>
 
-<MenuPrimitive.Item
-    id={rest.id ?? undefined}
+<MenuItem
+    onclick={handlers.onclick}
+    onkeydown={handlers.onkeydown}
     disabled={disabled ?? undefined}
-    onclick={(event) => {
-        buttonAttributes({ onclick: userOnclick }).onclick?.(event);
-    }}
+    destructive={variant === 'destructive'}
     onSelect={() => {
         callback?.();
     }}
 >
-    {#snippet child({ props })}
+    {#snippet render({ props })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
             bind:element
-            disabled={disabled ?? undefined}
+            {...buttonAttributes(rest)}
+            {...props}
             data-collection-item
-            data-destructive={variant === 'destructive' || undefined}
             class={cn(
                 className,
                 'mielui-menu-item flex-row text-sm',
@@ -45,4 +50,4 @@
             {@render children?.()}
         </Button>
     {/snippet}
-</MenuPrimitive.Item>
+</MenuItem>

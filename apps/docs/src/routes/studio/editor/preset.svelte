@@ -1,6 +1,5 @@
 <script lang="ts">
     import { PaintBoardIcon, RotateLeft01Icon as RotateCcw } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as Select from '@mielui/svelte/components/select';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
@@ -55,16 +54,14 @@
         </Select.Content>
     </Select.Root>
     <Tooltip.Root>
-        <Tooltip.Trigger>
-            <Button
-                variant="ghost"
-                size="icon"
-                class="text-foreground-muted hover:text-foreground"
-                onclick={editor.resetTheme}
-                aria-label="Reset theme to selected preset"
-            >
-                <HugeiconsIcon icon={RotateCcw} size={15} />
-            </Button>
+        <Tooltip.Trigger
+            variant="ghost"
+            size="icon"
+            class="text-foreground-muted hover:text-foreground"
+            onclick={editor.resetTheme}
+            aria-label="Reset theme to selected preset"
+        >
+            <HugeiconsIcon icon={RotateCcw} size={15} />
         </Tooltip.Trigger>
         <Tooltip.Content>Reset to selected preset</Tooltip.Content>
     </Tooltip.Root>

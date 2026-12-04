@@ -2,7 +2,6 @@ import {
     calendarAttributes,
     calendarControls,
     constraintAttributes,
-    dateImport,
     headerSnippet,
     rangeAttributes,
     rangeControls,
@@ -23,7 +22,6 @@ export function code(values: Values): string {
     const root = tag(
         'RangeCalendar.Root',
         {
-            calendarLabel: 'Travel dates',
             ...calendarAttributes(values),
             ...constraintAttributes(values),
             ...rangeAttributes(values)
@@ -35,7 +33,6 @@ export function code(values: Values): string {
     const children = custom ? headerSnippet('RangeCalendar', values) : '';
 
     return `<script lang="ts">
-${dateImport(values)}
     import * as RangeCalendar from '@mielui/svelte/components/range-calendar';
 
 ${script(values, [rangeDeclaration()])}

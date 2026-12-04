@@ -13,7 +13,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils', 'input'],
     shared: ['components/_internal/field-metadata', 'utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

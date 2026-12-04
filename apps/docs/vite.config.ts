@@ -58,11 +58,9 @@ export default defineConfig({
     plugins: [tailwindcss(), sveltekit(kitOptions)],
     ssr: {
         noExternal: [
-            'bits-ui',
+            '@ui-sdk/svelte',
             '@tanstack/svelte-table',
-            ...(process.env.DOCS_ADAPTER === 'node'
-                ? ['@floating-ui/dom', 'clsx', 'tailwind-variants']
-                : [])
+            ...(process.env.DOCS_ADAPTER === 'node' ? ['clsx', 'tailwind-variants'] : [])
         ]
     },
     server: {

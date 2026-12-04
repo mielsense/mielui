@@ -1,7 +1,7 @@
 <script lang="ts">
     import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons';
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Checkbox } from 'bits-ui';
+    import { Checkbox } from '@ui-sdk/svelte/checkbox';
     import { checkboxBox } from '../../components/checkbox/variants';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { DataTableSelectionProps } from '.';
@@ -15,17 +15,19 @@
         onCheckedChange
     }: DataTableSelectionProps = $props();
 </script>
-<Checkbox.Root
-    {checked}
-    indeterminate={indeterminate && !checked}
+
+<Checkbox
+    checked={indeterminate && !checked ? 'indeterminate' : checked}
     {disabled}
-    {onCheckedChange}
+    onCheckedChange={(next) => {
+        onCheckedChange(next === true);
+    }}
     aria-label={label}
 >
-    {#snippet child({ props })}
+    {#snippet render({ props })}
         <button
-            type="button"
             {...props}
+            type="button"
             use:pressable
             class={cn(
                 className,
@@ -44,4 +46,4 @@
             />
         </button>
     {/snippet}
-</Checkbox.Root>
+</Checkbox>

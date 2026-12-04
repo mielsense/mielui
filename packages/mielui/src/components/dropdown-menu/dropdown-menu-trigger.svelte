@@ -4,11 +4,9 @@
     import { Button } from '@mielui/svelte/components/button';
     import type * as Popover from '@mielui/svelte/components/popover';
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive, mergeProps } from 'bits-ui';
+    import { MenuTrigger } from '@ui-sdk/svelte/menu';
     import type { Snippet } from 'svelte';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
-    import { buttonAttributes } from '../_internal/button-attributes';
     import { getDropdownMenuContext } from './context';
 
     type Props = {
@@ -21,10 +19,12 @@
         children,
         class: className,
         variant,
+        size,
+        unstyled,
         icon = false,
         element = $bindable(),
         onopen,
-        onclick,
+        disabled,
         ...rest
     }: Props = $props();
 
@@ -43,14 +43,9 @@
     });
 </script>
 
-<MenuPrimitive.Trigger id={rest.id ?? undefined} disabled={rest.disabled} {onclick}>
-    {#snippet child({ props })}
-        <Button
-            {...buttonAttributes(mergeProps(rest, { ...(props as HTMLButtonAttributes) }))}
-            bind:element
-            class={className}
-            {variant}
-        >
+<MenuTrigger {...rest} disabled={disabled ?? undefined}>
+    {#snippet render({ props, state })}
+        <Button bind:element {...props} class={className} {variant} {size} {unstyled}>
             {@render children?.()}
             {#if icon}
                 <HugeiconsIcon
@@ -58,10 +53,10 @@
                     aria-hidden="true"
                     class={cn(
                         'shrink-0 text-foreground-muted transition-transform [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none',
-                        props['data-state'] === 'open' && 'rotate-180'
+                        state.open && 'rotate-180'
                     )}
                 />
             {/if}
         </Button>
     {/snippet}
-</MenuPrimitive.Trigger>
+</MenuTrigger>

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { motion } from '@humanspeak/svelte-motion';
     import { cn } from '@mielui/svelte/utils';
+    import { Progress } from '@ui-sdk/svelte/progress';
     import type { FileUploadPartProps } from '.';
     import { getFileUploadContext, getFileUploadItem } from './context';
 
@@ -11,15 +12,12 @@
 </script>
 
 {#if item().status === 'uploading'}
-    <div
+    <Progress
         {...rest}
+        value={item().progress ?? null}
         data-ui="file-upload-progress"
-        role="progressbar"
         aria-label={root.labels?.uploadingFile?.(item().file.name) ??
             `Uploading ${item().file.name}`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={item().progress}
         class={cn(className, 'h-1.5 overflow-hidden rounded-full bg-secondary')}
     >
         {#if children}
@@ -32,5 +30,5 @@
                 transition={{ duration: root.duration }}
             />
         {/if}
-    </div>
+    </Progress>
 {/if}

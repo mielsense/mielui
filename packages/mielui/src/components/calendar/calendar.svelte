@@ -1,67 +1,67 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Calendar as CalendarPrimitive } from 'bits-ui';
-    import { untrack } from 'svelte';
+    import { Calendar as CalendarPrimitive } from '@ui-sdk/svelte/calendar';
     import type { CalendarProps } from '.';
-    import Header from './calendar-header.svelte';
-    import Heading from './calendar-heading.svelte';
-    import Month from './calendar-month.svelte';
-    import NextButton from './calendar-next-button.svelte';
-    import PrevButton from './calendar-prev-button.svelte';
+    import Body from './calendar-body.svelte';
+    import Day from './calendar-day.svelte';
+    import { setCalendarContext } from './context';
+    import { toDate } from './value';
+    import { calendarClasses } from './variants';
 
     let {
         value = $bindable(),
-        placeholder = $bindable(),
+        month = $bindable(),
+        onValueChange,
         element = $bindable(null),
         class: className,
-        children: content,
+        children,
+        months = 1,
         fixedWeeks = true,
-        disableDaysOutsideMonth = true,
+        deselectable = true,
         weekdayFormat = 'short',
         locale = 'en-US',
         ...rest
     }: CalendarProps = $props();
-    let keptPlaceholder = $state(untrack(() => placeholder));
+
+    setCalendarContext({
+        Day,
+        get months() {
+            return months;
+        }
+    });
 </script>
 
-<CalendarPrimitive.Root
+<CalendarPrimitive
     {...rest}
-    type="single"
-    bind:value
-    bind:placeholder={
-        () => placeholder ?? keptPlaceholder,
-        (next) => {
-            keptPlaceholder = next;
-            placeholder = next;
+    mode="single"
+    {value}
+    onValueChange={(next, details) => {
+        const date = toDate(next);
+        onValueChange?.(date, details);
+        if (!details.canceled) {
+            value = date;
         }
-    }
-    bind:ref={element}
+    }}
+    bind:month
+    {months}
     {fixedWeeks}
-    {disableDaysOutsideMonth}
+    {deselectable}
     {weekdayFormat}
     {locale}
-    data-ui="calendar"
-    class={cn(className, 'w-fit max-w-full space-y-3 p-3 text-foreground [--calendar-cell-size:calc(var(--spacing)*10)]')}
 >
-    {#snippet children(data)}
-        {#if content}
-            {@render content(data)}
-        {:else}
-            <Header>
-                <PrevButton />
-                <Heading />
-                <NextButton />
-            </Header>
-            <div class="flex max-w-full flex-wrap justify-center gap-3">
-                {#each data.months as month (month.value.toString())}
-                    <Month
-                        {month}
-                        weekdays={data.weekdays}
-                        {locale}
-                        showHeading={data.months.length > 1}
-                    />
-                {/each}
-            </div>
-        {/if}
+    {#snippet render({ props, children: content, state })}
+        <div
+            {...props}
+            bind:this={element}
+            data-ui="calendar"
+            class={cn(className, calendarClasses)}
+        >
+            {@render content?.(state)}
+        </div>
     {/snippet}
-</CalendarPrimitive.Root>
+    {#if children}
+        {@render children()}
+    {:else}
+        <Body />
+    {/if}
+</CalendarPrimitive>

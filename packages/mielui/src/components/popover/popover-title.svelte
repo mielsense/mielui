@@ -1,26 +1,12 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { PopoverTitle } from '@ui-sdk/svelte/popover';
     import type { PopoverTitleProps } from '.';
-    import { getPopoverContext } from './context';
 
     let { children, class: className, ...rest }: PopoverTitleProps = $props();
-
-    const popover = getPopoverContext();
-    const id = `popover-${popover.id}-title`;
-
-    $effect(() => {
-        popover.titleId = id;
-
-        return () => {
-            if (popover.titleId === id) {
-                popover.titleId = undefined;
-            }
-        };
-    });
 </script>
 
-<p
-    {id}
+<PopoverTitle
     {...rest}
     class={cn(
         className,
@@ -28,4 +14,4 @@
     )}
 >
     {@render children?.()}
-</p>
+</PopoverTitle>

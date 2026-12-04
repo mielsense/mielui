@@ -1,0 +1,3 @@
+- Color Picker shows its channel letters and hex value in lowercase instead of capitals.
+- Dark-mode colors from a theme, such as Background and On brand in the Theme Studio, now apply instead of being overridden by the default dark palette.
+- The docs site now runs SvelteKit 3.1.1 and patched Vercel and Node adapters, which fix several published security advisories.

@@ -1,6 +1,5 @@
 <script lang="ts">
     import { Copy01Icon, Delete02Icon, Download01Icon } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
 
@@ -37,32 +36,36 @@
 <div class="flex flex-col items-center gap-3">
     <div class="flex items-center gap-2">
         <Tooltip.Root>
-            <Tooltip.Trigger>
-                <Button variant="ghost" size="icon" aria-label="Download sample" onclick={download}>
-                    <HugeiconsIcon icon={Download01Icon} size={16} />
-                </Button>
+            <Tooltip.Trigger
+                variant="ghost"
+                size="icon"
+                aria-label="Download sample"
+                onclick={download}
+            >
+                <HugeiconsIcon icon={Download01Icon} size={16} />
             </Tooltip.Trigger>
             <Tooltip.Content>Download sample</Tooltip.Content>
         </Tooltip.Root>
         <Tooltip.Root>
-            <Tooltip.Trigger>
-                <Button variant="ghost" size="icon" aria-label="Copy release notes" onclick={copy}>
-                    <HugeiconsIcon icon={Copy01Icon} size={16} />
-                </Button>
+            <Tooltip.Trigger
+                variant="ghost"
+                size="icon"
+                aria-label="Copy release notes"
+                onclick={copy}
+            >
+                <HugeiconsIcon icon={Copy01Icon} size={16} />
             </Tooltip.Trigger>
             <Tooltip.Content>Copy release notes</Tooltip.Content>
         </Tooltip.Root>
         <Tooltip.Root>
-            <Tooltip.Trigger>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={removed ? 'Restore attachment' : 'Remove attachment'}
-                    aria-pressed={removed}
-                    onclick={remove}
-                >
-                    <HugeiconsIcon icon={Delete02Icon} size={16} />
-                </Button>
+            <Tooltip.Trigger
+                variant="ghost"
+                size="icon"
+                aria-label={removed ? 'Restore attachment' : 'Remove attachment'}
+                aria-pressed={removed}
+                onclick={remove}
+            >
+                <HugeiconsIcon icon={Delete02Icon} size={16} />
             </Tooltip.Trigger>
             <Tooltip.Content>
                 {removed ? 'Restore attachment' : 'Remove attachment'}

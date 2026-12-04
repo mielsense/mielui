@@ -105,16 +105,14 @@
                 </p>
             </div>
             <Tooltip.Root>
-                <Tooltip.Trigger>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label="Select parent"
-                        disabled={!parentSelectable}
-                        onclick={onSelectParent}
-                    >
-                        <HugeiconsIcon icon={Parent} size={15} />
-                    </Button>
+                <Tooltip.Trigger
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Select parent"
+                    disabled={!parentSelectable}
+                    onclick={onSelectParent}
+                >
+                    <HugeiconsIcon icon={Parent} size={15} />
                 </Tooltip.Trigger>
                 <Tooltip.Content>Select parent</Tooltip.Content>
             </Tooltip.Root>

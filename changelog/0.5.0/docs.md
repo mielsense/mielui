@@ -1,0 +1,1 @@
+- The home page is redesigned as one quiet column: a short headline, a live coding-agent screen built from Mielui components, and plain notes on what's inside, in light and dark.

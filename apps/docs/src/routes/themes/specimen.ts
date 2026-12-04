@@ -18,11 +18,11 @@ export function specimen(theme: Theme, dark: boolean) {
     const defaultBrand = theme.brand.toLowerCase() === DEFAULT_THEME.brand;
 
     return {
-        background: foundation?.background ?? (dark ? '#1a1a1a' : '#f6f6f6'),
-        base: foundation?.base ?? (dark ? '#131313' : '#ffffff'),
-        secondary: foundation?.secondary ?? (dark ? '#262626' : '#e9e9e9'),
-        border: foundation?.border ?? (dark ? '#2d2d2d' : '#e0e0e0'),
-        foreground: foundation?.foreground ?? (dark ? '#ededed' : '#292929'),
+        background: foundation?.background ?? (dark ? '#10120f' : '#f3f2ec'),
+        base: foundation?.base ?? (dark ? '#0b0d0a' : '#ffffff'),
+        secondary: foundation?.secondary ?? (dark ? '#1c1f1a' : '#e6e5dd'),
+        border: foundation?.border ?? (dark ? '#2b2c29' : '#e3e3e3'),
+        foreground: foundation?.foreground ?? (dark ? '#ececea' : '#161814'),
         onBrand: foundation?.onPrimary ?? (defaultBrand ? '#21151e' : '#ffffff'),
         accent,
         swatches: [

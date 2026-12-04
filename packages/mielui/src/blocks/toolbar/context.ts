@@ -1,15 +1,20 @@
 import { createContext } from '@mielui/svelte/utils';
 
-type ToolbarOrientation = () => 'horizontal' | 'vertical';
-type ToolbarVariant = () => 'default' | 'depth';
+export type ToolbarContext = {
+    readonly orientation: 'horizontal' | 'vertical';
+    readonly variant: 'default' | 'depth';
+};
 
-const { set: setToolbarOrientation, get: getToolbarOrientation } =
-    createContext<ToolbarOrientation>('toolbar');
-const { set: setToolbarVariant, find: findToolbarVariant } =
-    createContext<ToolbarVariant>('toolbar-variant');
+const { set: setToolbarContext, find: findToolbarContext } =
+    createContext<ToolbarContext>('toolbar');
 
-function getToolbarVariant(): ToolbarVariant {
-    return findToolbarVariant() ?? (() => 'default');
+const defaultToolbarContext: ToolbarContext = {
+    orientation: 'horizontal',
+    variant: 'default'
+};
+
+function readToolbarContext(): ToolbarContext {
+    return findToolbarContext() ?? defaultToolbarContext;
 }
 
-export { getToolbarOrientation, getToolbarVariant, setToolbarOrientation, setToolbarVariant };
+export { defaultToolbarContext, findToolbarContext, readToolbarContext, setToolbarContext };

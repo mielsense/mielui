@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Tabs as BitsTabs } from 'bits-ui';
+    import { Tabs as TabsPrimitive } from '@ui-sdk/svelte/tabs';
     import type { TabsProps } from '.';
     import { setTabsContext } from './context';
 
@@ -37,17 +37,20 @@
     });
 </script>
 
-<BitsTabs.Root
+<TabsPrimitive
+    {...rest}
     {value}
     {orientation}
-    {activationMode}
+    activation={activationMode}
     loop
-    onValueChange={updateValue}
+    onValueChange={(next) => {
+        if (next !== null) {
+            updateValue(next);
+        }
+    }}
     class={cn(className, orientation === 'vertical' && 'flex items-start gap-4')}
     data-ui="tabs"
-    data-orientation={orientation}
     data-variant={variant}
-    {...rest}
 >
     {@render children?.()}
-</BitsTabs.Root>
+</TabsPrimitive>

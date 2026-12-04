@@ -47,7 +47,7 @@
     <span aria-hidden="true" class="font-mono text-xs text-foreground-muted">#</span>
     <input
         aria-label={context.labels?.hex ?? 'Hex color'}
-        class="h-full min-w-0 flex-1 select-text bg-transparent font-mono text-xs uppercase tabular-nums text-[var(--color-field-foreground)] outline-none placeholder:text-foreground-muted"
+        class="h-full min-w-0 flex-1 select-text bg-transparent font-mono text-xs tabular-nums text-[var(--color-field-foreground)] outline-none placeholder:text-foreground-muted"
         value={controller.state.hexInput.replace(/^#/, '')}
         placeholder="000000"
         spellcheck={false}

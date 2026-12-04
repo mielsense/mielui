@@ -132,7 +132,7 @@
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             <InlineText
-                text={'Arrow keys move between tabs along the orientation and wrap at the ends. Home and End jump to the first and last enabled tab. Focusing a tab selects it unless `activationMode` is `manual`. Inactive panels unmount unless their Content sets `forceMount`. Give List an `aria-label` when nothing nearby names the tabs.'}
+                text={'Arrow keys move between tabs along the orientation and wrap at the ends. Home and End jump to the first and last tab. Disabled tabs stay focusable but never select. Focusing a tab selects it unless `activationMode` is `manual`. Inactive panels unmount unless their Content sets `forceMount`. Give List an `aria-label` when nothing nearby names the tabs.'}
             />
         </Typography.Text>
     </section>

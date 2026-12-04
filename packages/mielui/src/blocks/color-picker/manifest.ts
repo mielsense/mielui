@@ -10,10 +10,11 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  * 3.0.0: BREAKING -- split into a compound API (ColorPicker.Root, .Trigger,
  *        .Content) matching the Popover convention. State is shared via
  *        context. The single `<ColorPicker>` component is gone.
+ * 3.1.1: Channel letters and the hex field keep the case they are written in.
  */
 export const manifest: Manifest = {
     name: 'color-picker',
-    version: '3.1.0',
+    version: '3.1.1',
     visibility: 'public',
     description:
         'Popover-based color picker with a saturation and brightness plane, hue strip, hex input with eyedropper, and HSL, RGB, or HSV channel sliders. Optional preset swatches. Composable Root, Trigger, Content, Plane, Hue, Preview, HexInput, Channels, and Presets.',
@@ -39,7 +40,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils', 'popover', 'button', 'slider'],
     shared: ['hugeicons-icon', 'utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'

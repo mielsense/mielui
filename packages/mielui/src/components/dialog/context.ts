@@ -8,20 +8,24 @@ export type DialogFooterSlot = {
     rest: Omit<DialogFooterProps, 'class' | 'children'>;
 };
 
+export type DialogRole = 'dialog' | 'alertdialog';
+
+export type DialogDismissal = {
+    readonly allowClickOutside: boolean;
+    readonly allowEscape: boolean;
+};
+
 export type DialogContext = {
-    id: string;
-    role: 'dialog' | 'alertdialog';
+    readonly role: DialogRole;
     readonly labels?: DialogLabels;
     motion?: 'none';
-    titleId?: string;
-    descriptionId?: string;
-    contentId: string;
-    returnFocusEl: HTMLElement | undefined;
     state: DialogState;
-    footerSlot: DialogFooterSlot | undefined;
+    dismissal: DialogDismissal;
     headerSlot: DialogFooterSlot | undefined;
+    footerSlot: DialogFooterSlot | undefined;
 };
 
 const { set: setDialogContext, get: getDialogContext } = createContext<DialogContext>('dialog');
+const { set: setDialogRole, find: findDialogRole } = createContext<DialogRole>('dialog-role');
 
-export { getDialogContext, setDialogContext };
+export { findDialogRole, getDialogContext, setDialogContext, setDialogRole };
