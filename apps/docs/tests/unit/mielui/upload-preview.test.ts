@@ -2,6 +2,7 @@ import type { FileUploadEntry } from '@mielui/svelte/components/file-upload';
 import { render } from '@testing-library/svelte';
 import { afterEach, expect, it, vi } from 'vitest';
 import UploadPreviewFixture from '../../fixtures/UploadPreviewFixture.svelte';
+import UploadProgressFixture from '../../fixtures/UploadProgressFixture.svelte';
 
 afterEach(() => {
     vi.unstubAllGlobals();
@@ -27,4 +28,33 @@ it('keeps one preview URL across progress updates and releases it on unmount', a
     expect(revokeObjectURL).not.toHaveBeenCalled();
     view.unmount();
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:upload-preview');
+});
+
+it('names upload progress with the consumer aria-label before the built-in one', () => {
+    const item: FileUploadEntry = {
+        id: 'progress',
+        file: new File(['data'], 'report.pdf', { type: 'application/pdf' }),
+        status: 'uploading',
+        progress: 40,
+        retryable: true
+    };
+    const view = render(UploadProgressFixture, {
+        item,
+        label: 'Sending report'
+    });
+
+    expect(view.getByRole('progressbar').getAttribute('aria-label')).toBe('Sending report');
+});
+
+it('falls back to the built-in upload progress name', () => {
+    const item: FileUploadEntry = {
+        id: 'progress',
+        file: new File(['data'], 'report.pdf', { type: 'application/pdf' }),
+        status: 'uploading',
+        progress: 40,
+        retryable: true
+    };
+    const view = render(UploadProgressFixture, { item });
+
+    expect(view.getByRole('progressbar').getAttribute('aria-label')).toBe('Uploading report.pdf');
 });

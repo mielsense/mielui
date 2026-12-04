@@ -18,7 +18,8 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *         manifest no longer pulls Popover, which it never imported.
  *   3.0.0 -- Built on ui-sdk's HoverCard. The card opens in the top layer and
  *         animates through `data-starting-style`/`data-ending-style`. A
- *         Trigger without `href` opens on hover and focus, not on click.
+ *         Trigger without `href` renders a button that also opens and closes
+ *         the card on click or tap.
  */
 export const manifest: Manifest = {
     name: 'hover-card',

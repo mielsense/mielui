@@ -16,7 +16,8 @@
         {...rest}
         value={item().progress ?? null}
         data-ui="file-upload-progress"
-        aria-label={root.labels?.uploadingFile?.(item().file.name) ??
+        aria-label={rest['aria-label'] ??
+            root.labels?.uploadingFile?.(item().file.name) ??
             `Uploading ${item().file.name}`}
         class={cn(className, 'h-1.5 overflow-hidden rounded-full bg-secondary')}
     >

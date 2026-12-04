@@ -4,3 +4,5 @@
 - Components no longer depend on `tailwind-merge`. Variants merge through `cn`, so a single small component such as Button, Badge, or Input ships 20–35% less JavaScript.
 - Tooltip loads its rolling-label animation only when it first needs it, which cuts about 11 KB gzip from every page that uses Tooltip.
 - Command and Combobox load the smaller `fuse.js/basic` build, which ranks results the same way.
+- File Upload's progress bar uses your `aria-label` when you pass one, instead of always announcing the built-in name.
+- Dialog's Close button keeps to the start of the footer in right-to-left layouts.
