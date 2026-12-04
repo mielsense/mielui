@@ -1,5 +1,5 @@
 import type { ComboboxController, ListItem } from '@ui-sdk/svelte/combobox';
-import Fuse from 'fuse.js';
+import Fuse from 'fuse.js/basic';
 import { tick } from 'svelte';
 import { SvelteSet } from 'svelte/reactivity';
 import type { Placement } from '../popover';

@@ -1,4 +1,4 @@
-import Fuse from 'fuse.js';
+import Fuse from 'fuse.js/basic';
 
 export const DEFAULT_COMMAND_SEARCH_THRESHOLD = 0.2;
 

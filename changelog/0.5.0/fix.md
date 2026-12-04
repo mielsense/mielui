@@ -3,3 +3,4 @@
 - The docs site now runs SvelteKit 3.1.1 and patched Vercel and Node adapters, which fix several published security advisories.
 - Components no longer depend on `tailwind-merge`. Variants merge through `cn`, so a single small component such as Button, Badge, or Input ships 20–35% less JavaScript.
 - Tooltip loads its rolling-label animation only when it first needs it, which cuts about 11 KB gzip from every page that uses Tooltip.
+- Command and Combobox load the smaller `fuse.js/basic` build, which ranks results the same way.
