@@ -21,6 +21,7 @@ export const guides: PaletteEntry[] = [
     { label: 'Introduction', href: resolve('/docs/introduction') },
     { label: 'Installation', href: resolve('/docs/installation') },
     { label: 'Theming', href: resolve('/docs/theming') },
+    { label: 'Migrating to 0.5', href: resolve('/docs/migration') },
     { label: 'All components', href: resolve('/docs/components') },
     { label: 'Agent skill', href: resolve('/docs/agent-skill') }
 ].map((entry) => {

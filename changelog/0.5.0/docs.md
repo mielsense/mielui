@@ -5,3 +5,4 @@
 - The home page header link uses the same text size as the rest of the page.
 - The Command docs describe `Command.Item`'s `value` correctly: it replaces `name` as the text the search matches.
 - Every key of `FileDiffLabels`, `MarkdownLabels`, `ReorderListLabels`, and `MessageLabels` says what text it controls.
+- A new Migrating to 0.5 guide walks through upgrading from 0.4, including the changes TypeScript does not catch.
