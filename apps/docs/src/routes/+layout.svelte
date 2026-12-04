@@ -5,6 +5,7 @@
     import Navigation from '#lib/components/docs/navigation.svelte';
     import { stayOnPage } from '#lib/components/docs/stay-on-page.js';
     import { setSearch } from '#lib/components/search/context.js';
+    import { openSearch } from '#lib/components/search/open-search.js';
     import Header from '#lib/components/shell/header.svelte';
     import { floatingCluster } from '#lib/components/shell/look.js';
     import ScrollEdge from '#lib/components/shell/scroll-edge.svelte';
@@ -85,7 +86,11 @@
             !event.isComposing
         ) {
             event.preventDefault();
-            search.open = !search.open;
+            if (search.open) {
+                search.open = false;
+            } else {
+                openSearch(search);
+            }
         }
     }
 

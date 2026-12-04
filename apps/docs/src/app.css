@@ -126,6 +126,52 @@ pre {
     animation-timing-function: var(--ease-out);
 }
 
+/* Opening search: the trigger grows into the palette while the page dims underneath. */
+::view-transition-group(docs-search) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-out);
+}
+
+::view-transition-image-pair(docs-search) {
+    overflow: clip;
+    border-radius: calc(var(--radius-2xl) * 1.5);
+}
+
+::view-transition-old(docs-search),
+::view-transition-new(docs-search) {
+    height: 100%;
+    object-fit: none;
+    object-position: top left;
+}
+
+::view-transition-old(docs-search) {
+    animation: search-out 140ms var(--ease-out) both;
+}
+
+::view-transition-new(docs-search) {
+    animation: search-in 260ms var(--ease-out) both;
+}
+
+:root[data-search-morph]::view-transition-old(root) {
+    animation: none;
+}
+
+:root[data-search-morph]::view-transition-new(root) {
+    animation: search-in 200ms var(--ease-out) both;
+}
+
+@keyframes search-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes search-in {
+    from {
+        opacity: 0;
+    }
+}
+
 @keyframes page-out {
     to {
         opacity: 0;

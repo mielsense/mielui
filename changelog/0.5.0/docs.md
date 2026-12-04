@@ -1,1 +1,2 @@
 - The home page is redesigned as one quiet column: a short headline, a live coding-agent screen built from Mielui components, and plain notes on what's inside, in light and dark.
+- Opening search on the docs site grows the search field into the palette instead of popping it in. Reduced motion and browsers without view transitions open it at once.

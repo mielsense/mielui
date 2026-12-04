@@ -47,7 +47,7 @@
 
 <Command.Root bind:open={search.open} labels={{ palette: 'Search documentation' }}>
     <Command.Content
-        class="max-h-[min(25rem,calc(var(--visual-viewport-height,100dvh)-var(--overlay-gutter)))] max-w-[34rem] [&_[data-collection-item]]:h-8 [&_[data-collection-item]]:text-sm [&_div:has(>input[role=combobox])]:h-13 [&_div:has(>input[role=combobox])]:px-4 [&_input]:text-[15px]"
+        class="[view-transition-name:docs-search] max-h-[min(25rem,calc(var(--visual-viewport-height,100dvh)-var(--overlay-gutter)))] max-w-[34rem] [&_[data-collection-item]]:h-8 [&_[data-collection-item]]:text-sm [&_div:has(>input[role=combobox])]:h-13 [&_div:has(>input[role=combobox])]:px-4 [&_input]:text-[15px]"
     >
         <Command.Header class="flex items-center gap-4 px-4 pt-3 pb-3 text-[13px]">
             <span class="flex items-center gap-1.5">

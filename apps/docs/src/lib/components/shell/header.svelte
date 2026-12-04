@@ -11,6 +11,7 @@
     import { guideGroup, sections, siteLinks } from '#lib/components/docs/navigation-items.js';
     import Logo from '#lib/components/logo.svelte';
     import { getSearch } from '#lib/components/search/context.js';
+    import { openSearch } from '#lib/components/search/open-search.js';
     import { GITHUB_URL, githubLabel } from '#lib/github.js';
     import { afterNavigate } from '$app/navigation';
     import { resolve } from '$app/paths';
@@ -59,8 +60,9 @@
             size="icon"
             aria-label="Search the docs"
             class="size-8 text-foreground-muted hover:text-foreground"
-            onclick={() => {
-                search.open = true;
+            data-search-trigger
+            onclick={(event) => {
+                openSearch(search, event.currentTarget);
             }}
         >
             <HugeiconsIcon icon={Search} size={16} />

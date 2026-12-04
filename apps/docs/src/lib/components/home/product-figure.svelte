@@ -8,9 +8,9 @@
     The landing page's product shot: the live coding-agent demo on a grainy mesh.
 -->
 
-<figure class="m-0 mx-auto w-full max-w-[1040px] px-4">
+<figure class="m-0 mx-auto w-full max-w-[1200px] px-4">
     <div
-        class="grain rounded-[10px] px-3 pt-9 pb-3 sm:px-[6%] sm:pt-14 sm:pb-12"
+        class="grain rounded-[10px] px-3 pt-9 pb-3 sm:px-[4%] sm:pt-14 sm:pb-12"
         style:background={mesh.ember}
     >
         <span

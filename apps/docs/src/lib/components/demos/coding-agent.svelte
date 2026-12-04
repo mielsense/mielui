@@ -216,7 +216,11 @@
         {/key}
         <div class="shrink-0 px-4 pb-4">
             <Composer.Root bind:value={prompt} onSubmit={send}>
-                <Composer.Input aria-label="Follow-up" placeholder="Ask for a follow-up" />
+                <Composer.Input
+                    aria-label="Follow-up"
+                    placeholder="Ask for a follow-up"
+                    class="min-h-12 pt-3 pb-1"
+                />
                 <Composer.Toolbar>
                     <Composer.Actions>
                         <Toolbar.Button>

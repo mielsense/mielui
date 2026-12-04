@@ -1,6 +1,6 @@
 import { createContext } from 'svelte';
 
-type SearchController = {
+export type SearchController = {
     open: boolean;
 };
 
