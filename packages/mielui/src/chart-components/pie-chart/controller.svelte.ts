@@ -145,6 +145,13 @@ export function createPieChartController(options: ControllerOptions) {
         },
         percentage(item) {
             return total > 0 ? (item.value / total) * 100 : 0;
+        },
+        releasePointer() {
+            active = focused;
+            pointer = undefined;
+            if (focused) {
+                anchor = document.activeElement ?? undefined;
+            }
         }
     };
 

@@ -21,7 +21,7 @@
     bind:element
     {...rest}
     variant={confirmVariant}
-    onclick={(event: MouseEvent) => {
+    onclick={(event) => {
         onclick?.(event);
         if (!event.defaultPrevented) {
             dialog.state.open = false;

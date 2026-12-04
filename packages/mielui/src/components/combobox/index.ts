@@ -25,9 +25,9 @@ export type ComboboxState = {
     items: Set<ComboboxItem>;
     results: Set<ComboboxItem>;
     searchContent: string;
-    searchPlacement: 'trigger' | 'menu';
-    threshold: number;
-    appearance: 'button' | 'input';
+    readonly searchPlacement: 'trigger' | 'menu';
+    readonly threshold: number;
+    readonly appearance: 'button' | 'input';
     activeValue?: string;
     selected?: ComboboxItem;
 };
@@ -69,6 +69,8 @@ export type ComboboxTriggerProps = Omit<
     PopoverTriggerProps,
     'children' | 'element' | 'value' | 'type'
 > & {
+    /** Id of the control, so a `<label for>` can name it. */
+    id?: string;
     /** Id of the element that names the control, such as a visible label. */
     'aria-labelledby'?: string;
     /** Content at the end of the trigger. */
@@ -95,5 +97,17 @@ export type ComboboxItemProps = {
     /** Called when the item is chosen with the pointer or the keyboard. */
     callback?: () => void;
 } & MenuRowButtonProps;
+
+export type ComboboxResultsProps = {
+    /** Content rendered inside. */
+    children?: Snippet;
+};
+
+export type ComboboxLabelProps = {
+    /** Classes added to the element. */
+    class?: string;
+    /** Content rendered inside. */
+    children: Snippet;
+};
 
 export { Content, Item, Label, Results, Root, Trigger };

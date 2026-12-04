@@ -103,7 +103,7 @@
     />
 
     <span
-        use:pressable
+        {@attach pressable}
         data-ui="checkbox-box"
         data-state={checked ? 'checked' : 'unchecked'}
         class={cn(checkboxBox({ checked: checked ?? false, size }))}

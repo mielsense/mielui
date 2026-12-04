@@ -3196,21 +3196,80 @@
         "name": "Trigger",
         "properties": [
             {
-                "name": "variant",
-                "type": "\"outline\" | \"secondary\" | \"ghost\" | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "'outline'",
-                "description": "Trigger style -- matches Button variants. Defaults to outlined.",
-                "inherited": false
-            },
-            {
                 "name": "class",
                 "type": "string | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "style",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Inline styles for the element.",
+                "inherited": false
+            },
+            17,
+            {
+                "name": "onclick",
+                "type": "((event: MouseEvent) => void) | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Called when it is clicked or activated.",
+                "inherited": false
+            },
+            3974,
+            2995,
+            1069,
+            1070,
+            {
+                "name": "size",
+                "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Control height of the trigger.",
+                "inherited": false
+            },
+            {
+                "name": "element",
+                "type": "HTMLButtonElement | HTMLAnchorElement | undefined",
+                "required": false,
+                "bindable": true,
+                "default": null,
+                "description": "Bindable reference to the DOM element.",
+                "inherited": false
+            },
+            {
+                "name": "unstyled",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Forwarded to Button: render with `class` alone, skipping variant/size.",
+                "inherited": false
+            },
+            {
+                "name": "onopen",
+                "type": "(() => void) | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Called immediately before this trigger opens its popover.",
+                "inherited": false
+            },
+            {
+                "name": "variant",
+                "type": "\"outline\" | \"secondary\" | \"ghost\" | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "'outline'",
+                "description": "Trigger style, matching the Button variant of the same name. Defaults to `outline`.",
                 "inherited": false
             }
         ]

@@ -51,10 +51,13 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *   5.0.1:
  *           - Build variants with `tailwind-variants/lite` and merge them
  *             through `cn`, so `tailwind-merge` is no longer a dependency.
+ *   6.0.0:
+ *           - `onclick` and `onkeydown` receive an event whose `currentTarget`
+ *             is the rendered `<button>` or `<a>`.
  */
 export const manifest: Manifest = {
     name: 'button',
-    version: '5.0.1',
+    version: '6.0.0',
     visibility: 'public',
     description:
         'Click target with eight variants: primary, secondary, glow, ghost, quiet, outline, destructive, and panel. Primary, secondary, and destructive are flat fills; glow is the lit headline action. Quiet matches ghost text color without a hover fill. Supports four sizes and stable loading, success, and error states. Renders as <button> by default or <a> when `href` is provided.',

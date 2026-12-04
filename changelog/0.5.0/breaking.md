@@ -34,4 +34,12 @@
 - In Command, Escape clears the search before it closes the palette, and Home and End move the caret in the search field.
 - `@mielui/svelte/utils` no longer exports `clickOutside`, `getFocusableElements`, `inertOutside`, `lockBodyBackground`, `lockBodyScroll`, `pushEscapeLayer`, `trapFocus`, `isPointInSubmenuTriangle`, `positionFloatingPanel`, `submenuPanelOffset`, or their `reset*ForTests` helpers.
 - `@mielui/svelte/transition` no longer exports `panelMotion`, `dialogIn`, `dialogOut`, `overlayIn`, `overlayOut`, `sheetIn`, `sheetOut`, or `SheetSide`.
-- The `TooltipState` and `SelectState` types are removed, along with `ContextMenuState.virtualElement`, `SheetState.triggerRef`, `CommandItem.ref`, `CommandItem.callback`, and the `name`, `isSelected`, and `setValue` fields of `RadioGroupContext`.
+- The `TooltipState` and `SelectState` types are removed, along with `ContextMenuState`, `CommandState.itemsVersion`, `SheetState.triggerRef`, `CommandItem.ref`, `CommandItem.callback`, and the `name`, `isSelected`, and `setValue` fields of `RadioGroupContext`.
+- Morph, Number Shuffle, and Shimmer are attachments. Write `{@attach morph({ key })}`, `{@attach numberShuffle({ value })}`, and `{@attach shimmer}` instead of `use:`.
+- `pressable`, `travelingHighlight`, `dynamicWidth`, and `visualViewportBounds` from `@mielui/svelte/utils` are attachments. Call `travelingHighlight()` and `dynamicWidth()` to create one.
+- `dynamicWidth` no longer takes `enabled`. Attach it only when you need it, as in `{@attach enabled && dynamicWidth()}`.
+- `DrawerRootProps` is renamed `DrawerProps`, and `DrawerRegionProps` is replaced by `DrawerHeaderProps`, `DrawerBodyProps`, and `DrawerFooterProps`.
+- `AlertDialogActionProps` is replaced by `AlertDialogCloseProps` and `AlertDialogConfirmProps`.
+- The Dialog, Alert Dialog, Sheet, Drawer, Popover, Dropdown Menu, and Tooltip triggers no longer take `id`. ui-sdk assigns it for the popup's ARIA references, so a passed `id` never reached the page. Select and Combobox triggers still take `id` for a `<label for>`.
+- Button's `onclick` and `onkeydown` handlers receive an event whose `currentTarget` is the rendered `<button>` or `<a>`. Handlers annotated with a different element type need updating.
+- `ComboboxState`'s `searchPlacement`, `threshold`, and `appearance` are read-only. Set them on `Combobox.Trigger`.

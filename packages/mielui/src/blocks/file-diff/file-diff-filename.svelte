@@ -12,9 +12,9 @@
 </script>
 
 <span
+    {...rest}
     data-ui="file-diff-filename"
     class={cn(className, 'flex min-w-0 flex-1 items-center gap-2')}
-    {...rest}
 >
     <HugeiconsIcon
         icon={FileDiffIcon}

@@ -264,12 +264,17 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Give an Item `callback` to run an action, or `href` to navigate. The palette closes after either, so do not add a second click handler that repeats the action. `onclick` runs right after `callback`, `name` is the text the search matches, and `value` identifies the item when names repeat. `disabled` keeps it visible but unselectable."}
+                text={"Give an Item `callback` to run an action, or `href` to navigate. The palette closes after either, so do not add a second click handler that repeats the action. `onclick` runs right after `callback`. `name` is the text the search matches, and `value`, when set, replaces it as that text. `disabled` keeps it visible but unselectable."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Root, Content, Header, Results, Group, Item, Separator and Trigger render their `children` and accept `class` and `style` like any element."}
+                text={"Group takes a `heading`. It shows above the group's items while the search is empty and stays the group's accessible name while searching. `class` on Group styles the group, not its heading."}
+            />
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            <InlineText
+                text={"Content, Header, Results, Group, Item and Separator render their `children` and accept `class` and `data-*` attributes. Trigger takes Button's props. Root takes no `class` because it renders no element."}
             />
         </Typography.Text>
     </section>

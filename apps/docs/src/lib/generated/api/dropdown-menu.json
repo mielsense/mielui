@@ -494,6 +494,33 @@
         "name": "Content",
         "properties": [
             {
+                "name": "dynamic",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "false",
+                "description": "Sizes the panel to its widest item instead of the trigger.",
+                "inherited": false
+            },
+            {
+                "name": "focusTrap",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "false",
+                "description": "Trap Tab focus inside the menu while open. Defaults to `false`.",
+                "inherited": false
+            },
+            {
+                "name": "lockScroll",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "false",
+                "description": "Lock document scrolling while the menu is open. Defaults to `false`.",
+                "inherited": false
+            },
+            {
                 "name": "children",
                 "type": "Snippet<[]>",
                 "required": true,
@@ -504,20 +531,11 @@
             },
             {
                 "name": "class",
-                "type": "string | undefined",
+                "type": "(string & (ClassValue | null)) | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
-                "inherited": false
-            },
-            {
-                "name": "dynamic",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "false",
-                "description": "Lets the panel grow to fit its content instead of matching the trigger width.",
                 "inherited": false
             },
             0,
@@ -975,24 +993,6 @@
                 "default": null,
                 "description": "Positions the panel against this element, or anything with `getBoundingClientRect()`, instead of the trigger. The panel then opens to the right of it, as a submenu does.",
                 "inherited": false
-            },
-            {
-                "name": "focusTrap",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "false",
-                "description": "Trap Tab focus inside the panel while open. Defaults to `true`.",
-                "inherited": false
-            },
-            {
-                "name": "lockScroll",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "false",
-                "description": "Lock document scrolling while the panel is open. Defaults to `true`.",
-                "inherited": false
             }
         ]
     },
@@ -1195,7 +1195,7 @@
             806,
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
@@ -1284,11 +1284,11 @@
             887,
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             888,
@@ -1536,21 +1536,21 @@
         "name": "Label",
         "properties": [
             {
-                "name": "children",
-                "type": "Snippet<[]>",
-                "required": true,
-                "bindable": false,
-                "default": null,
-                "description": "Content rendered inside.",
-                "inherited": false
-            },
-            {
                 "name": "class",
                 "type": "string | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "children",
+                "type": "Snippet<[]> | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Content rendered inside.",
                 "inherited": false
             }
         ]
@@ -2104,21 +2104,21 @@
         "name": "Separator",
         "properties": [
             {
-                "name": "children",
-                "type": "Snippet<[]> | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Content rendered inside.",
-                "inherited": false
-            },
-            {
                 "name": "class",
                 "type": "string | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "children",
+                "type": "Snippet<[]> | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Content rendered inside.",
                 "inherited": false
             }
         ]
@@ -2150,12 +2150,12 @@
                 "inherited": false
             },
             {
-                "name": "children",
-                "type": "Snippet<[]>",
-                "required": true,
+                "name": "dynamic",
+                "type": "boolean | undefined",
+                "required": false,
                 "bindable": false,
-                "default": null,
-                "description": "Content rendered inside.",
+                "default": "false",
+                "description": "Sizes the panel to its widest item instead of the trigger.",
                 "inherited": false
             },
             {
@@ -2168,12 +2168,12 @@
                 "inherited": false
             },
             {
-                "name": "dynamic",
-                "type": "boolean | undefined",
+                "name": "children",
+                "type": "Snippet<[]> | undefined",
                 "required": false,
                 "bindable": false,
-                "default": "false",
-                "description": "Lets the panel grow to fit its content instead of matching the trigger width.",
+                "default": null,
+                "description": "Content rendered inside.",
                 "inherited": false
             }
         ]
@@ -2235,7 +2235,6 @@
                 "description": "Inline styles for the element.",
                 "inherited": false
             },
-            10,
             73,
             2995
         ]
@@ -2244,9 +2243,36 @@
         "name": "Trigger",
         "properties": [
             {
+                "name": "icon",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "false",
+                "description": "Shows the chevron after the label.",
+                "inherited": false
+            },
+            {
+                "name": "variant",
+                "type": "ButtonVariant | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Button style of the trigger.",
+                "inherited": false
+            },
+            {
+                "name": "size",
+                "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Control height of the trigger.",
+                "inherited": false
+            },
+            {
                 "name": "children",
-                "type": "Snippet<[]>",
-                "required": true,
+                "type": "Snippet<[]> | undefined",
+                "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Content rendered inside.",
@@ -2259,49 +2285,6 @@
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
-                "inherited": false
-            },
-            {
-                "name": "variant",
-                "type": "ButtonVariant | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Button style of the trigger.",
-                "inherited": false
-            },
-            10,
-            {
-                "name": "style",
-                "type": "string | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Inline styles for the element.",
-                "inherited": false
-            },
-            17,
-            73,
-            {
-                "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Called when it is clicked or activated.",
-                "inherited": false
-            },
-            3974,
-            2995,
-            1069,
-            1070,
-            {
-                "name": "size",
-                "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Control height of the trigger.",
                 "inherited": false
             },
             {
@@ -2323,12 +2306,12 @@
                 "inherited": false
             },
             {
-                "name": "icon",
-                "type": "boolean | undefined",
+                "name": "onclick",
+                "type": "((event: MouseEvent) => void) | undefined",
                 "required": false,
                 "bindable": false,
-                "default": "false",
-                "description": "Shows the chevron after the label.",
+                "default": null,
+                "description": "Called when it is clicked or activated.",
                 "inherited": false
             },
             {
@@ -2339,7 +2322,22 @@
                 "default": null,
                 "description": "Called immediately before this trigger opens its popover.",
                 "inherited": false
-            }
+            },
+            {
+                "name": "style",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Inline styles for the element.",
+                "inherited": false
+            },
+            17,
+            73,
+            3974,
+            2995,
+            1069,
+            1070
         ]
     }
 ]

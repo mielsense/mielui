@@ -82,8 +82,8 @@
             {...props}
             data-ui="toggle-group"
             data-size={size}
-            use:travelingHighlight={selection}
-            use:litPill
+            {@attach travelingHighlight(selection)}
+            {@attach litPill}
             class={cn(className, track)}
         >
             {@render children?.()}

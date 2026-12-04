@@ -21,7 +21,7 @@
             {...props}
             bind:this={element}
             type="button"
-            use:pressable
+            {@attach pressable}
             data-ui="toolbar-item"
             class={toolbarActionClass(className, toolbar.variant, state.pressed)}
         >

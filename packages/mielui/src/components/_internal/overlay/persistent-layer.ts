@@ -9,10 +9,8 @@ export function persistentLayer(node: HTMLElement) {
     node.setAttribute('data-persistent-layer', '');
     const release = bindPersistentLayer(node);
 
-    return {
-        destroy() {
-            release();
-            node.removeAttribute('data-persistent-layer');
-        }
+    return () => {
+        release();
+        node.removeAttribute('data-persistent-layer');
     };
 }

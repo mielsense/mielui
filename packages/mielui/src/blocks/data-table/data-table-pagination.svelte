@@ -37,10 +37,10 @@
                 {labels?.()?.page?.(page, pageCount >= 0 ? pageCount : undefined)}
             {:else}
                 {'Page '}
-                <span use:numberShuffle={{ value: page }}>{page}</span>
+                <span {@attach numberShuffle({ value: page })}>{page}</span>
                 {#if pageCount >= 0}
                     {' of '}
-                    <span use:numberShuffle={{ value: pageCount }}>{pageCount}</span>
+                    <span {@attach numberShuffle({ value: pageCount })}>{pageCount}</span>
                 {/if}
             {/if}
         </span>

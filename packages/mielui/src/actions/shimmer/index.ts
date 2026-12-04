@@ -1,6 +1,8 @@
-import type { Action } from 'svelte/action';
-
-export const shimmer: Action<HTMLElement> = (node) => {
+/**
+ * Sweeps a highlight across the element while it waits. Text-only elements shimmer their
+ * glyphs; anything else gets a band clipped to its rounded corners.
+ */
+export function shimmer(node: HTMLElement) {
     const originalPosition = node.style.position;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const overlay = document.createElement('span');
@@ -90,16 +92,15 @@ export const shimmer: Action<HTMLElement> = (node) => {
 
     reduced.addEventListener('change', sync);
     sync();
-    return {
-        destroy() {
-            themeObserver.disconnect();
-            visibility.disconnect();
-            document.removeEventListener('visibilitychange', updateVisibility);
-            observer?.disconnect();
-            animation?.cancel();
-            overlay.remove();
-            node.style.position = originalPosition;
-            reduced.removeEventListener('change', sync);
-        }
+
+    return () => {
+        themeObserver.disconnect();
+        visibility.disconnect();
+        document.removeEventListener('visibilitychange', updateVisibility);
+        observer?.disconnect();
+        animation?.cancel();
+        overlay.remove();
+        node.style.position = originalPosition;
+        reduced.removeEventListener('change', sync);
     };
-};
+}

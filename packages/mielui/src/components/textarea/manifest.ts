@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'textarea',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description: 'Multi-line text input wrapping native <textarea>. Shares variants with input.',
     files: [

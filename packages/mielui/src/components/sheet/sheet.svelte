@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Dialog as DialogPrimitive } from '@ui-sdk/svelte/dialog';
+    import { type DialogOpenChangeDetails, Dialog as DialogPrimitive } from '@ui-sdk/svelte/dialog';
     import type { SheetProps, SheetState } from '.';
     import { type SheetContext, setSheetContext } from './context';
 
@@ -28,11 +28,14 @@
         footer: undefined
     });
     setSheetContext(context);
+
+    function refuseDismissal(next: boolean, details: DialogOpenChangeDetails) {
+        if (!next && details.reason === 'outside-press' && !context.dismissal.allowClickOutside) {
+            details.cancel();
+        }
+    }
 </script>
 
-<DialogPrimitive
-    bind:open={sheetState.open}
-    closeOnOutsidePress={context.dismissal.allowClickOutside}
->
+<DialogPrimitive bind:open={sheetState.open} onOpenChange={refuseDismissal}>
     {@render children?.()}
 </DialogPrimitive>

@@ -18,10 +18,10 @@
         {context.labels?.summaryPending ?? 'Activity'}
     {:else}
         <span
-            use:numberShuffle={{
+            {@attach numberShuffle({
                 value: context.model.total,
                 format: (value) => formatter.format(value)
-            }}
+            })}
         >
             {formatter.format(context.model.total)}
         </span>

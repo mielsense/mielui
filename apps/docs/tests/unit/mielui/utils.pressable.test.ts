@@ -20,14 +20,14 @@ describe('pressable', () => {
             toJSON: () => ({})
         });
 
-        const action = pressable(el);
+        const detach = pressable(el);
         el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
 
         // 2px default → (400-2)/400 = 0.995, (40-2)/40 = 0.95
         expect(el.style.getPropertyValue('--mielui-press-sx')).toBe('0.9950');
         expect(el.style.getPropertyValue('--mielui-press-sy')).toBe('0.9500');
 
-        action.destroy();
+        detach();
         el.remove();
     });
 
@@ -47,13 +47,13 @@ describe('pressable', () => {
             toJSON: () => ({})
         });
 
-        const action = pressable(el);
+        const detach = pressable(el);
         el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
 
         expect(el.style.getPropertyValue('--mielui-press-sx')).toBe('0.9600');
         expect(el.style.getPropertyValue('--mielui-press-sy')).toBe('0.9600');
 
-        action.destroy();
+        detach();
         el.remove();
     });
 
@@ -72,13 +72,13 @@ describe('pressable', () => {
             toJSON: () => ({})
         });
 
-        const action = pressable(el);
+        const detach = pressable(el);
         el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
 
         expect(el.style.getPropertyValue('--mielui-press-sx')).toBe('0.9400');
         expect(el.style.getPropertyValue('--mielui-press-sy')).toBe('0.9400');
 
-        action.destroy();
+        detach();
         el.remove();
     });
 });

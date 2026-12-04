@@ -37,7 +37,7 @@
     <title>Mielui · Morph</title>
     <meta
         name="description"
-        content="A Svelte action that animates an icon or text when its value changes."
+        content="A Svelte attachment that animates an icon or text when its value changes."
     />
 </svelte:head>
 <div data-docs-page class="flex flex-col gap-10">
@@ -49,7 +49,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="Import `morph` from `@mielui/svelte/actions/morph` and attach it to a visual wrapper. Change `key` with the displayed value. Duration defaults to 220 milliseconds."
+                text={"Import `morph` from `@mielui/svelte/actions/morph` and add `{@attach morph({ key })}` to a visual wrapper. Change `key` with the displayed value. Duration defaults to 220 milliseconds."}
             />
         </Typography.Text>
         <CodeBlock copy="overlay" code={Source} lang="svelte" />
@@ -88,7 +88,7 @@
         <Typography.H2 class="docs-section-heading">API reference</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="`morph` attaches to an `HTMLElement` and cleans up when it unmounts. Pass an options object."
+                text="`morph` takes a `MorphOptions` object and returns a Svelte attachment for an `HTMLElement`. A new options object re-attaches it, which morphs from what the element drew last when `key` changed. It cleans up when the element unmounts."
             />
         </Typography.Text>
         <PropTable properties={options} />

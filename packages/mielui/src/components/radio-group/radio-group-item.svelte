@@ -40,7 +40,7 @@
             <button
                 {...props}
                 type="button"
-                use:pressable
+                {@attach pressable}
                 data-ui="radio-group-item"
                 class={cn(
                     'mielui-press mt-px flex size-[calc(var(--size-hairline)*9)] shrink-0 items-center justify-center rounded-full border-[length:var(--border-size)] bg-origin-border outline-none transition-[background-color,border-color,box-shadow,transform,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none aria-invalid:border-[var(--color-error)]',

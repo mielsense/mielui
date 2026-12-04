@@ -131,7 +131,7 @@
                 class="min-w-16 font-mono text-xs tabular-nums"
                 onclick={resetZoom}
             >
-                <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>
+                <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}>
                     {zoom}%
                 </span>
             </Toolbar.Button>
@@ -148,7 +148,9 @@
     <p role="status" class="text-sm text-foreground-muted">
         {activeLabel}
         selected ·
-        <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>{zoom}%</span>
+        <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}
+            >{zoom}%</span
+        >
         zoom
     </p>
 </div>

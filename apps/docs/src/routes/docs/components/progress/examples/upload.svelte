@@ -40,7 +40,7 @@
         <span role="status">{status}</span>
         <span
             class="tabular-nums text-foreground-muted"
-            use:numberShuffle={{ value, format: (next) => `${next}%` }}
+            {@attach numberShuffle({ value, format: (next) => `${next}%` })}
         >
             {`${value}%`}
         </span>

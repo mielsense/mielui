@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'message',
-    version: '1.0.1',
+    version: '1.0.2',
     visibility: 'public',
     description: 'Role-aware conversation messages with readable content and contextual actions.',
     files: [

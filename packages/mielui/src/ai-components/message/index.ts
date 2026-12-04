@@ -14,10 +14,15 @@ import Time from './message-time.svelte';
 export type MessageFrom = 'assistant' | 'user' | 'system';
 export type MessageStatus = 'idle' | 'streaming' | 'error';
 
+/** Built-in message text. Every key is optional and English is the fallback. */
 export type MessageLabels = {
+    /** Status text when the message failed. */
     failed?: string;
+    /** Status text while the message streams. */
     streaming?: string;
+    /** Status text once the message is complete. */
     complete?: string;
+    /** Accessible name of the actions group when it has no `aria-label`. */
     actions?: string;
 };
 

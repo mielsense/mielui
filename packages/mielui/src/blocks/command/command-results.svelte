@@ -20,7 +20,7 @@
     {...rest}
 >
     {#snippet render({ props })}
-        <div {...props} use:travelingHighlight>
+        <div {...props} {@attach travelingHighlight()}>
             {@render children?.()}
             {#if command.searchContent !== '' && command.results.length === 0}
                 <div class="flex w-full items-center justify-center p-3">

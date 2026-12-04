@@ -27,8 +27,8 @@
     )}
 >
     <div
-        use:travelingHighlight
-        use:dynamicWidth={{ enabled: dynamic }}
+        {@attach travelingHighlight()}
+        {@attach dynamic && dynamicWidth()}
         class="mielui-inset-surface min-h-0 flex-1 overflow-auto overscroll-contain p-1"
     >
         {@render children?.()}

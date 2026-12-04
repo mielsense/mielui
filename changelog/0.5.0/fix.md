@@ -6,3 +6,10 @@
 - Command and Combobox load the smaller `fuse.js/basic` build, which ranks results the same way.
 - File Upload's progress bar uses your `aria-label` when you pass one, instead of always announcing the built-in name.
 - Dialog's Close button keeps to the start of the footer in right-to-left layouts.
+- Code Block and File Diff load only the web languages up front (JavaScript, TypeScript, Svelte, HTML, CSS, JSON, and shell). The 31 other languages load the first time a block needs them, so a page that shows only web code downloads about 34 KB gzip less.
+- A bound Context Menu checkbox shows its current value after the value changes while the menu is closed.
+- `class` and `data-*` attributes on `Command.Group` style the group instead of its heading.
+- Command no longer logs `derived_inert` warnings when it closes or unmounts during a search.
+- Combobox applies the trigger's `disabled`, `name`, `appearance`, and `searchPlacement` from the first render.
+- Code Block, File Diff, Folder Card, Tool, Reasoning, and Response Stream keep their own `data-ui` and state attributes when the same attributes are passed as props. Response Stream still takes your `aria-live`.
+- Question and Attachment triggers type their `onclick` event with the button as `currentTarget`.

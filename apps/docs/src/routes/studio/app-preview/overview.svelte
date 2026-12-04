@@ -32,10 +32,10 @@
             <dt class="text-sm text-foreground-muted">Outstanding</dt>
             <dd class="mt-2 text-2xl font-medium tabular-nums">
                 <span
-                    use:numberShuffle={{
+                    {@attach numberShuffle({
                         value: model.outstandingTotal,
                         format: (value) => `$${value.toLocaleString('en-US')}`
-                    }}
+                    })}
                 >
                     {`$${model.outstandingTotal.toLocaleString('en-US')}`}
                 </span>
@@ -44,17 +44,19 @@
         <div>
             <dt class="text-sm text-foreground-muted">Overdue invoices</dt>
             <dd class="mt-2 text-2xl font-medium tabular-nums">
-                <span use:numberShuffle={{ value: model.overdueCount }}>{model.overdueCount}</span>
+                <span {@attach numberShuffle({ value: model.overdueCount })}
+                    >{model.overdueCount}</span
+                >
             </dd>
         </div>
         <div>
             <dt class="text-sm text-foreground-muted">Cash coverage</dt>
             <dd class="mt-2 text-2xl font-medium tabular-nums">
                 <span
-                    use:numberShuffle={{
+                    {@attach numberShuffle({
                         value: model.coverageValue,
                         format: (value) => `${value}%`
-                    }}
+                    })}
                 >
                     {`${model.coverageValue}%`}
                 </span>

@@ -11,7 +11,7 @@
 
 <div class="flex flex-col items-center gap-6">
     <span
-        use:numberShuffle={{ value, format }}
+        {@attach numberShuffle({ value, format })}
         class="inline-block min-w-[10ch] text-center text-3xl tabular-nums"
     >
         {format(value)}

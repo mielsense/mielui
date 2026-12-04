@@ -9,7 +9,7 @@
     <div class="flex items-center justify-between text-[0.78rem]">
         <span class="text-foreground-muted">Volume</span>
         <span class="font-mono text-foreground">
-            <span use:numberShuffle={{ value: volume }}>{volume}</span>
+            <span {@attach numberShuffle({ value: volume })}>{volume}</span>
         </span>
     </div>
     <Slider bind:value={volume} label="Volume" />

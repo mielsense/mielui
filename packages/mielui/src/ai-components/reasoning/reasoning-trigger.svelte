@@ -45,7 +45,7 @@
         <span class="flex items-center gap-1.5">
             <span class="[font-weight:var(--font-weight-label)]">
                 {#if reasoning.streaming}
-                    <span use:shimmer class="inline-block">
+                    <span {@attach shimmer} class="inline-block">
                         {labels?.()?.thinking ?? 'Thinking'}
                     </span>
                 {:else if duration && thoughtFor}

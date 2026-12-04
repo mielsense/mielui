@@ -18,7 +18,7 @@
 <Button
     bind:element
     data-dialog-cancel
-    onclick={(event: MouseEvent) => {
+    onclick={(event) => {
         onclick?.(event);
         if (!event.defaultPrevented) {
             dialog.state.open = false;

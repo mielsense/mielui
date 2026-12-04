@@ -3,3 +3,5 @@
 - The home page header now centers the brand, Docs link, and theme toggle in one compact row.
 - Docs pages open as soon as you press a sidebar link. Visible pages load ahead of time, and a component's API reference fills in after the page appears instead of holding it back.
 - The home page header link uses the same text size as the rest of the page.
+- The Command docs describe `Command.Item`'s `value` correctly: it replaces `name` as the text the search matches.
+- Every key of `FileDiffLabels`, `MarkdownLabels`, `ReorderListLabels`, and `MessageLabels` says what text it controls.

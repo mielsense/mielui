@@ -5,9 +5,10 @@ export const manifest: Manifest = {
     version: '1.1.0',
     visibility: 'internal',
     description:
-        'Private disclosure lifecycle shared by Tool and Reasoning, and the trigger row, chevron, and measured-height slide shared by every disclosure.',
+        'Private disclosure lifecycle and content transition wiring shared by Tool and Reasoning, and the trigger row, chevron, and measured-height slide shared by every disclosure.',
     files: [
         'components/_internal/disclosure/index.ts',
+        'components/_internal/disclosure/content.svelte.ts',
         'components/_internal/disclosure/lifecycle.svelte.ts',
         'components/_internal/disclosure/slide.ts',
         'components/_internal/disclosure/variants.ts',

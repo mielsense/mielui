@@ -1,3 +1,5 @@
+import type { Attachment } from 'svelte/attachments';
+
 function ownedStyles(node: HTMLElement, names: string[]) {
     const original = new Map(
         names.map((name) => [
@@ -53,13 +55,11 @@ export function visualViewportBounds(node: HTMLElement) {
     window.visualViewport?.addEventListener('scroll', update);
     window.addEventListener('resize', update);
 
-    return {
-        destroy() {
-            styles.restore();
-            window.visualViewport?.removeEventListener('resize', update);
-            window.visualViewport?.removeEventListener('scroll', update);
-            window.removeEventListener('resize', update);
-        }
+    return () => {
+        styles.restore();
+        window.visualViewport?.removeEventListener('resize', update);
+        window.visualViewport?.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
     };
 }
 
@@ -94,18 +94,19 @@ export function pressable(node: HTMLElement) {
 
     node.addEventListener('pointerdown', measure, true);
     node.addEventListener('keydown', onKeyDown);
-    return {
-        destroy() {
-            styles.restore();
-            node.removeEventListener('pointerdown', measure, true);
-            node.removeEventListener('keydown', onKeyDown);
-        }
+
+    return () => {
+        styles.restore();
+        node.removeEventListener('pointerdown', measure, true);
+        node.removeEventListener('keydown', onKeyDown);
     };
 }
 
-type TravelingHighlightOptions = {
-    itemSelector?: string;
-    restingSelector?: string;
+export type TravelingHighlightOptions = {
+    /** Items the highlight can land on. Defaults to `[data-collection-item]`. */
+    readonly itemSelector?: string;
+    /** Items the highlight rests on when no item is pointed at or focused. */
+    readonly restingSelector?: string;
 };
 
 /**
@@ -130,14 +131,19 @@ function renderedScale(rendered: number, layout: number) {
  *
  * Touch pointers never move the highlight -- `onPointerMove` / `onPointerOver`
  * ignore them -- so on a coarse-pointer device it follows keyboard focus only.
- * The action still mounts everywhere: skipping it on touch would drop the
+ * The attachment still mounts everywhere: skipping it on touch would drop the
  * highlight entirely on hybrid machines that have both a touchscreen and a
  * keyboard.
  */
-export function travelingHighlight(node: HTMLElement, options: TravelingHighlightOptions = {}) {
-    if (typeof window === 'undefined') {
-        return {};
-    }
+export function travelingHighlight(
+    options: TravelingHighlightOptions = {}
+): Attachment<HTMLElement> {
+    return (node) => {
+        return attachTravelingHighlight(node, options);
+    };
+}
+
+function attachTravelingHighlight(node: HTMLElement, options: TravelingHighlightOptions) {
     const itemSelector = options.itemSelector ?? '[data-collection-item]';
     const restingSelector =
         options.restingSelector ??
@@ -318,29 +324,28 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
     document.addEventListener('keydown', onKeyDown, true);
     queueMicrotask(() => schedule(restingTarget(), false));
 
-    return {
-        destroy() {
-            disposed = true;
-            cancelAnimationFrame(frame);
-            cancelAnimationFrame(readyFrame);
-            resizeObserver.disconnect();
-            mutationObserver.disconnect();
-            node.removeEventListener('pointermove', onPointerMove);
-            node.removeEventListener('pointerover', onPointerOver);
-            node.removeEventListener('pointerleave', onPointerLeave);
-            node.removeEventListener('focusin', onFocusIn);
-            node.removeEventListener('focusout', onFocusOut);
-            document.removeEventListener('keydown', onKeyDown, true);
-            highlight.remove();
-            node.classList.remove('mielui-collection-surface');
-        }
+    return () => {
+        disposed = true;
+        cancelAnimationFrame(frame);
+        cancelAnimationFrame(readyFrame);
+        resizeObserver.disconnect();
+        mutationObserver.disconnect();
+        node.removeEventListener('pointermove', onPointerMove);
+        node.removeEventListener('pointerover', onPointerOver);
+        node.removeEventListener('pointerleave', onPointerLeave);
+        node.removeEventListener('focusin', onFocusIn);
+        node.removeEventListener('focusout', onFocusOut);
+        document.removeEventListener('keydown', onKeyDown, true);
+        highlight.remove();
+        node.classList.remove('mielui-collection-surface');
     };
 }
 
-type DynamicWidthOptions = {
-    enabled?: boolean;
-    itemSelector?: string;
-    buffer?: number;
+export type DynamicWidthOptions = {
+    /** Items to measure. Defaults to `[data-collection-item]`. */
+    readonly itemSelector?: string;
+    /** Pixels added to the widest item. Defaults to 16. */
+    readonly buffer?: number;
 };
 
 /**
@@ -350,13 +355,15 @@ type DynamicWidthOptions = {
  * plus `buffer` pixels to the closest popover panel, re-measuring as items
  * mount, change, or resize. Writes are skipped when the width is unchanged.
  */
-export function dynamicWidth(node: HTMLElement, options: DynamicWidthOptions = {}) {
-    if (typeof window === 'undefined') {
-        return {};
-    }
-    let enabled = options.enabled ?? true;
-    let itemSelector = options.itemSelector ?? '[data-collection-item]';
-    let buffer = options.buffer ?? 16;
+export function dynamicWidth(options: DynamicWidthOptions = {}): Attachment<HTMLElement> {
+    return (node) => {
+        return attachDynamicWidth(node, options);
+    };
+}
+
+function attachDynamicWidth(node: HTMLElement, options: DynamicWidthOptions) {
+    const itemSelector = options.itemSelector ?? '[data-collection-item]';
+    const buffer = options.buffer ?? 16;
 
     let frame = 0;
     let applied = '';
@@ -412,7 +419,7 @@ export function dynamicWidth(node: HTMLElement, options: DynamicWidthOptions = {
         if (disposed) {
             return;
         }
-        const items = enabled ? collect() : [];
+        const items = collect();
         syncItemObservers(items);
         if (items.length === 0) {
             if (applied) {
@@ -486,34 +493,21 @@ export function dynamicWidth(node: HTMLElement, options: DynamicWidthOptions = {
     });
     settle();
 
-    return {
-        update(next: DynamicWidthOptions = {}) {
-            const wasEnabled = enabled;
-            enabled = next.enabled ?? true;
-            itemSelector = next.itemSelector ?? '[data-collection-item]';
-            buffer = next.buffer ?? 16;
-            if (enabled && !wasEnabled) {
-                settle();
-            } else {
-                schedule();
+    return () => {
+        disposed = true;
+        cancelAnimationFrame(frame);
+        for (const id of settleFrames) {
+            cancelAnimationFrame(id);
+        }
+        settleFrames.clear();
+        mutationObserver?.disconnect();
+        resizeObserver?.disconnect();
+        observed.clear();
+        if (applied) {
+            if (target.style.width === applied) {
+                target.style.width = originalWidth;
             }
-        },
-        destroy() {
-            disposed = true;
-            cancelAnimationFrame(frame);
-            for (const id of settleFrames) {
-                cancelAnimationFrame(id);
-            }
-            settleFrames.clear();
-            mutationObserver?.disconnect();
-            resizeObserver?.disconnect();
-            observed.clear();
-            if (applied) {
-                if (target.style.width === applied) {
-                    target.style.width = originalWidth;
-                }
-                applied = '';
-            }
+            applied = '';
         }
     };
 }

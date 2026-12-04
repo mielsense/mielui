@@ -136,7 +136,7 @@
             </g>
         {/if}
     {/if}
-    {#each segments as points}
+    {#each segments as points, index (index)}
         {#if points.length === 1}
             <circle cx={points[0].x} cy={points[0].y} r="3" fill={chart.color(key)} />
         {/if}

@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'kbd',
-    version: '1.2.0',
+    version: '1.2.1',
     visibility: 'public',
     description:
         'Keyboard shortcut indicator. Activates its nearest interactive owner or an explicit ontrigger callback.',

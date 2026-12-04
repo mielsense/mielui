@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'tool',
-    version: '1.2.0',
+    version: '1.2.1',
     visibility: 'public',
     description:
         'Compact, expandable AI tool calls for chat transcripts. Use variant="quiet" for a content-width task summary inside a response.',

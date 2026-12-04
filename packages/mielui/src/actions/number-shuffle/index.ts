@@ -1,12 +1,23 @@
 import { tick } from 'svelte';
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 import { createRollRenderer } from './render';
 
 export type NumberShuffleOptions = {
-    value: number;
-    format?: (value: number) => string;
-    duration?: number;
+    /** Number to show. A new value rolls from the one the element showed last. */
+    readonly value: number;
+    /** Formats each frame of the roll. Defaults to `String(value)`. */
+    readonly format?: (value: number) => string;
+    /** Milliseconds the roll runs. Defaults to twice the theme's panel duration. */
+    readonly duration?: number;
 };
+
+type ShownNumber = {
+    readonly value: number;
+    readonly width: number;
+    readonly font: string;
+};
+
+const shownNumbers = new WeakMap<HTMLElement, ShownNumber>();
 
 function decimalPlaces(value: number) {
     const [coefficient, exponent = '0'] = String(value).split('e');
@@ -14,13 +25,25 @@ function decimalPlaces(value: number) {
     return Math.min(10, Math.max(0, fraction - Number(exponent)));
 }
 
-export const numberShuffle: Action<HTMLElement, NumberShuffleOptions> = (node, initial) => {
-    let options = initial;
-    let current = 0;
+/**
+ * Rolls a number's digits to its new value. Options are read when the attachment runs, so
+ * `{@attach numberShuffle({ value })}` re-attaches on every change and continues from the
+ * number the element showed last.
+ */
+export function numberShuffle(options: NumberShuffleOptions): Attachment<HTMLElement> {
+    return (node) => {
+        return attachNumberShuffle(node, options);
+    };
+}
+
+function attachNumberShuffle(node: HTMLElement, options: NumberShuffleOptions) {
+    const { value, format: formatValue, duration } = options;
+    const shown = shownNumbers.get(node);
+    let current = shown?.value ?? 0;
     let frame = 0;
     let revision = 0;
     let disposed = false;
-    let reservedWidth = node.getBoundingClientRect().width;
+    let reservedWidth = shown?.width ?? node.getBoundingClientRect().width;
     const original = {
         position: node.style.position,
         display: node.style.display,
@@ -29,7 +52,7 @@ export const numberShuffle: Action<HTMLElement, NumberShuffleOptions> = (node, i
     };
     const sourceFill = node.style.getPropertyValue('-webkit-text-fill-color');
     const sourceFillPriority = node.style.getPropertyPriority('-webkit-text-fill-color');
-    let fontSignature = '';
+    let fontSignature = shown?.font ?? '';
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const visual = document.createElement('span');
     visual.className =
@@ -40,12 +63,12 @@ export const numberShuffle: Action<HTMLElement, NumberShuffleOptions> = (node, i
     visual.style.setProperty('-webkit-text-fill-color', 'currentColor');
     const renderer = createRollRenderer(visual);
 
-    function format(value: number) {
-        return options.format ? options.format(value) : String(value);
+    function format(shownValue: number) {
+        return formatValue ? formatValue(shownValue) : String(shownValue);
     }
 
     function target() {
-        return Number.isFinite(options.value) ? options.value : 0;
+        return Number.isFinite(value) ? value : 0;
     }
 
     function readDuration() {
@@ -54,8 +77,8 @@ export const numberShuffle: Action<HTMLElement, NumberShuffleOptions> = (node, i
         if (reduced.matches || amount === 0) {
             return 0;
         }
-        if (options.duration !== undefined && Number.isFinite(options.duration)) {
-            return Math.max(0, options.duration);
+        if (duration !== undefined && Number.isFinite(duration)) {
+            return Math.max(0, duration);
         }
         const milliseconds = token.endsWith('ms') ? amount : amount * 1000;
         return Number.isFinite(milliseconds) ? milliseconds * 2 : 480;
@@ -158,28 +181,22 @@ export const numberShuffle: Action<HTMLElement, NumberShuffleOptions> = (node, i
     reduced.addEventListener('change', settle);
     void animate();
 
-    return {
-        update(next) {
-            const changed = next.value !== options.value || next.format !== options.format;
-            options = next;
-            if (changed) {
-                void animate();
-            } else if (readDuration() === 0) {
-                settle();
-            }
-        },
-        destroy() {
-            disposed = true;
-            revision += 1;
-            cancelAnimationFrame(frame);
-            observer.disconnect();
-            resize.disconnect();
-            reduced.removeEventListener('change', settle);
-            visual.remove();
-            Object.assign(node.style, original);
-            if (node.style.getPropertyValue('-webkit-text-fill-color') === 'transparent') {
-                node.style.setProperty('-webkit-text-fill-color', sourceFill, sourceFillPriority);
-            }
+    return () => {
+        shownNumbers.set(node, {
+            value: current,
+            width: reservedWidth,
+            font: fontSignature
+        });
+        disposed = true;
+        revision += 1;
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        resize.disconnect();
+        reduced.removeEventListener('change', settle);
+        visual.remove();
+        Object.assign(node.style, original);
+        if (node.style.getPropertyValue('-webkit-text-fill-color') === 'transparent') {
+            node.style.setProperty('-webkit-text-fill-color', sourceFill, sourceFillPriority);
         }
     };
-};
+}

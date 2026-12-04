@@ -1,4 +1,5 @@
 import { tv } from 'tailwind-variants/lite';
+import type { ButtonVariant } from '.';
 
 export const button = tv({
     base: 'mielui-press inline-flex h-[calc(var(--size-control-md)-var(--size-hairline))] hover:cursor-[var(--ui-cursor-interactive)] items-center justify-center gap-2 whitespace-nowrap select-none rounded-[var(--radius-control)] px-[calc(var(--spacing)*3.5+var(--size-hairline))] [font-size:var(--font-size-button)] [font-weight:var(--font-weight-button)] [letter-spacing:var(--tracking-button)] leading-none antialiased transition-[transform,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--opacity-disabled)] aria-disabled:cursor-default [&_svg]:pointer-events-none [&_svg:not([class*="size-"])]:size-4 [&_svg]:shrink-0 [&_.truncate]:leading-normal',
@@ -47,3 +48,11 @@ export const button = tv({
         size: 'md'
     }
 });
+
+/**
+ * Whether a variant's fill sets its own text color. Text and icons inside a trigger drawn with
+ * it inherit that color instead of the muted foreground.
+ */
+export function inheritsVariantText(variant: ButtonVariant | undefined) {
+    return variant === 'primary' || variant === 'destructive' || variant === 'glow';
+}

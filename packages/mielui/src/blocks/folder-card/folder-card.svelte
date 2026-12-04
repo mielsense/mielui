@@ -64,21 +64,21 @@
 
 {#if href !== undefined}
     <a
+        {...rest as HTMLAnchorAttributes}
         data-ui="folder-card"
         data-tone={tone}
         {href}
         {onclick}
-        {...rest as HTMLAnchorAttributes}
         class={cn(className, frameClasses, linkClasses)}
     >
         {@render surface()}
     </a>
 {:else if onclick}
     <article
+        {...rest as HTMLAttributes<HTMLElement>}
         data-ui="folder-card"
         data-tone={tone}
         data-disabled={disabled || undefined}
-        {...rest as HTMLAttributes<HTMLElement>}
         class={cn(
             className,
             frameClasses,
@@ -97,9 +97,9 @@
     </article>
 {:else}
     <article
+        {...rest as HTMLAttributes<HTMLElement>}
         data-ui="folder-card"
         data-tone={tone}
-        {...rest as HTMLAttributes<HTMLElement>}
         class={cn(className, frameClasses)}
     >
         {@render surface()}

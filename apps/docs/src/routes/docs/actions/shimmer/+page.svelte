@@ -16,7 +16,7 @@
     <title>Mielui · Shimmer</title>
     <meta
         name="description"
-        content="A Svelte action that sweeps a highlight across loading text or a placeholder."
+        content="A Svelte attachment that sweeps a highlight across loading text or a placeholder."
     />
 </svelte:head>
 <div data-docs-page class="flex flex-col gap-10">
@@ -28,7 +28,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="Import `shimmer` from `@mielui/svelte/actions/shimmer` and add `use:shimmer` to a container. The action takes no options. It clips the highlight to the container's rounded corners without moving its content."
+                text={"Import `shimmer` from `@mielui/svelte/actions/shimmer` and add `{@attach shimmer}` to a container. It takes no options. It clips the highlight to the container's rounded corners without moving its content."}
             />
         </Typography.Text>
         <CodeBlock copy="overlay" code={Source} lang="svelte" />
@@ -61,7 +61,7 @@
     <section id="additional-example" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Finish loading</Typography.H2>
         <Typography.Text>
-            Remove the action when the work finishes. Replace the pending message with a useful
+            Remove the attachment when the work finishes. Replace the pending message with a useful
             result instead of leaving an indefinite loading effect.
         </Typography.Text>
         <ComponentPreview code={AdditionalSource}><Additional /></ComponentPreview>
@@ -70,7 +70,7 @@
         <Typography.H2 class="docs-section-heading">API reference</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="`shimmer` attaches to an `HTMLElement` and accepts no options. Removing the element destroys the animation and restores its original positioning. Text-only nodes shimmer through their glyphs; containers receive a clipped highlight."
+                text="`shimmer` is a Svelte attachment for an `HTMLElement` and accepts no options. Removing the element destroys the animation and restores its original positioning. Text-only nodes shimmer through their glyphs; containers receive a clipped highlight."
             />
         </Typography.Text>
     </section>

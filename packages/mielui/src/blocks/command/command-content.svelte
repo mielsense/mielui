@@ -2,8 +2,8 @@
     import * as Dialog from '@mielui/svelte/components/dialog';
     import { cn } from '@mielui/svelte/utils';
     import { Command } from '@ui-sdk/svelte/command';
-    import type { Snippet } from 'svelte';
     import { getDialogContext } from '../../components/dialog/context';
+    import type { CommandContentProps } from '.';
     import { findCommandLabels, getCommandContext } from './context';
 
     const dialog = getDialogContext();
@@ -12,14 +12,12 @@
     const controller = getCommandContext();
     const { state: command } = controller;
 
-    type Props = {
-        surface?: 'solid' | 'glass';
-        children?: Snippet;
-        class?: string;
-        allowClickOutside?: boolean;
-    };
-
-    let { children, class: className, allowClickOutside = true, ...rest }: Props = $props();
+    let {
+        children,
+        class: className,
+        allowClickOutside = true,
+        ...rest
+    }: CommandContentProps = $props();
 </script>
 
 <Dialog.Content

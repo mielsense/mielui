@@ -27,7 +27,7 @@ export function createNotchSatellite(options: SatelliteOptions) {
      */
     function observe(node: HTMLElement, measure: () => void, action = false) {
         const unregister = context.register(node, action);
-        const layer = persistentLayer(node);
+        const releaseLayer = persistentLayer(node);
 
         measure();
         const stopThemeChanges = observeThemeChanges(node.parentElement, measure);
@@ -38,7 +38,7 @@ export function createNotchSatellite(options: SatelliteOptions) {
                 context.returnFocus?.focus({ preventScroll: true });
             }
             unregister();
-            layer.destroy();
+            releaseLayer();
             stopThemeChanges();
         };
     }

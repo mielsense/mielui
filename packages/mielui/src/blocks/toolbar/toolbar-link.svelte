@@ -18,7 +18,13 @@
 
 <ToolbarLink {...rest}>
     {#snippet render({ props })}
-        <a {...props} bind:this={element} use:pressable data-ui="toolbar-link" class={controlClass}>
+        <a
+            {...props}
+            bind:this={element}
+            {@attach pressable}
+            data-ui="toolbar-link"
+            class={controlClass}
+        >
             {@render children?.()}
         </a>
     {/snippet}

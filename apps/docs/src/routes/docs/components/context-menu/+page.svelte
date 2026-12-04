@@ -176,7 +176,7 @@
         <Typography.H2 class="docs-section-heading">Checkbox items</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"CheckboxItem toggles an option in place. Give each one a `value` that is unique within the menu, bind `checked` to read or set the state, and use `callback` to react when the person toggles it. `inset` adds the leading space that lines a plain Item up with the checkbox rows."}
+                text={"CheckboxItem toggles an option and closes the menu, like any other item. Give each one a `value` that is unique within the menu, bind `checked` to read or set the state, and use `callback` to react when the person toggles it. A bound `checked` always shows its current value, even if it changed while the menu was closed. Leave `checked` unset and the menu remembers each item's state by `value`. `inset` adds the leading space that lines a plain Item up with the checkbox rows."}
             />
         </Typography.Text>
         <ComponentPreview code={CheckboxItemsExampleSrc}>

@@ -75,6 +75,8 @@ export type DataTableLabels = {
     filter?: string;
     /** Heading of the add-filter menu. */
     filterBy?: string;
+    /** Text of the button that clears every filter. */
+    reset?: string;
     /** Operator option that matches text containing the value. */
     contains?: string;
     /** Operator option that matches the exact value. */

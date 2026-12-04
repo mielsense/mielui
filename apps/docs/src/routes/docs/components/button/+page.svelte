@@ -174,7 +174,7 @@
         <Typography.H2 class="docs-section-heading">Element, handlers and unstyled</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Button renders its `children`. Bind `element` to reach the DOM node, a button or a link depending on `href`. `onkeydown` runs on key down before the button handles the key itself."}
+                text={"Button renders its `children`. Bind `element` to reach the DOM node, a button or a link depending on `href`. `onclick` and `onkeydown` receive the event with `currentTarget` typed as the rendered button or link, and `onkeydown` runs on key down before the button handles the key itself. Loading and disabled buttons do not call `onclick`."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

@@ -98,6 +98,49 @@ describe('Combobox -- open and close', () => {
     });
 });
 
+describe('Combobox -- trigger settings', () => {
+    it('submits the value under the trigger name and runs onopen before opening', async () => {
+        const onopen = vi.fn();
+        render(ComboboxFixture, {
+            name: 'fruit',
+            onopen
+        });
+        await flush();
+
+        expect(document.querySelector('[name="fruit"]')).toBeInTheDocument();
+        await openCombobox();
+        expect(onopen).toHaveBeenCalledTimes(1);
+
+        await page.getByText('Banana').click();
+        await flush();
+        expect(document.querySelector<HTMLTextAreaElement>('[name="fruit"]')?.value).toBe('banana');
+    });
+
+    it('opens on focus with the input appearance', async () => {
+        render(ComboboxFixture, {
+            appearance: 'input'
+        });
+        await flush();
+
+        page.getByPlaceholder('Search fruits').element().focus();
+        await flush();
+        await expect.element(page.getByText('Apple')).toBeVisible();
+    });
+
+    it('stays closed while the trigger is disabled', async () => {
+        render(ComboboxFixture, {
+            disabled: true
+        });
+        await flush();
+
+        await page.getByPlaceholder('Search fruits').click({
+            force: true
+        });
+        await flush();
+        await expect.element(page.getByText('Apple')).not.toBeVisible();
+    });
+});
+
 describe('Combobox -- item activation', () => {
     it('fires the item callback on click', async () => {
         const onBanana = vi.fn();

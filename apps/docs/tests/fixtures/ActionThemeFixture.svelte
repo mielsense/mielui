@@ -3,5 +3,5 @@
 </script>
 
 <div data-testid="action-theme" style="--motion-duration-panel: 180ms">
-    <span use:shimmer>Preparing report</span>
+    <span {@attach shimmer}>Preparing report</span>
 </div>

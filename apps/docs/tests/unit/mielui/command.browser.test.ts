@@ -180,6 +180,22 @@ describe('Command -- item activation', () => {
     });
 });
 
+describe('Command -- group', () => {
+    it('puts class and data attributes on the group, not its heading', async () => {
+        render(CommandFixture, {
+            open: true,
+            groupClass: 'custom-group'
+        });
+        await flush();
+
+        const group = page.getByRole('group', { name: 'Account' }).element();
+        const heading = page.getByText('Account', { exact: true }).element();
+        expect(group).toHaveClass('custom-group');
+        expect(group).toHaveAttribute('data-testid', 'account-group');
+        expect(heading).not.toHaveClass('custom-group');
+    });
+});
+
 describe('Command -- search input', () => {
     it('focuses the search input when open', async () => {
         render(CommandFixture, {});
@@ -283,6 +299,37 @@ describe('Command -- search input', () => {
         await flush();
         await expect.element(page.getByTestId('cmd-profile')).toBeVisible();
         await expect.element(page.getByTestId('cmd-logout')).not.toBeVisible();
+    });
+
+    it('matches an item by value instead of name when both are set', async () => {
+        render(CommandFixture, {
+            open: true,
+            profileValue: 'account'
+        });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('account');
+        await flush();
+        await expect.element(page.getByTestId('cmd-profile')).toBeVisible();
+
+        await page.getByPlaceholder('Search commands').fill('profile');
+        await flush();
+        await expect.element(page.getByTestId('cmd-profile')).not.toBeVisible();
+    });
+
+    it('does not read destroyed state when unmounted during a search', async () => {
+        const warn = vi.spyOn(console, 'warn');
+        const view = render(CommandFixture, { open: true });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('p');
+        await flush();
+        view.unmount();
+        await flush();
+
+        const inert = warn.mock.calls.filter((call) => String(call[0]).includes('derived_inert'));
+        warn.mockRestore();
+        expect(inert).toHaveLength(0);
     });
 
     it('keeps short unrelated queries from matching every item', async () => {

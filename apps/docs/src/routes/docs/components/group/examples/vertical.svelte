@@ -29,6 +29,6 @@
         </Button>
     </Group.Root>
     <output class="min-w-14 text-sm text-foreground-muted tabular-nums" aria-label="Zoom level">
-        <span use:numberShuffle={{ value: zoom }}>{zoom}</span>%
+        <span {@attach numberShuffle({ value: zoom })}>{zoom}</span>%
     </output>
 </div>

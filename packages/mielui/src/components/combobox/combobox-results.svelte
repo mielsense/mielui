@@ -2,16 +2,16 @@
     import { ScrollArea } from '@mielui/svelte/components/scroll-area';
     import { travelingHighlight } from '@mielui/svelte/utils';
     import { ComboboxEmpty, ComboboxList } from '@ui-sdk/svelte/combobox';
-    import type { Snippet } from 'svelte';
+    import type { ComboboxResultsProps } from '.';
     import { findComboboxLabels, getComboboxContext } from './context';
 
-    let { children }: { children?: Snippet } = $props();
+    let { children }: ComboboxResultsProps = $props();
     const labels = findComboboxLabels();
     const context = getComboboxContext();
 </script>
 
 <ScrollArea class="min-h-0 min-w-0 max-h-[inherit] flex-1">
-    <div use:travelingHighlight class="mielui-collection-surface flex flex-col gap-0 p-1">
+    <div {@attach travelingHighlight()} class="mielui-collection-surface flex flex-col gap-0 p-1">
         <ComboboxList
             aria-labelledby={context.trigger?.id || undefined}
             aria-label={context.trigger?.id ? undefined : (labels?.()?.options ?? 'Options')}

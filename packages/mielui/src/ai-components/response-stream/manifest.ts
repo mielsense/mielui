@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'response-stream',
-    version: '2.0.0',
+    version: '2.0.1',
     visibility: 'public',
     description:
         'Streaming AI response text with bounded arrival motion and natural line wrapping.',

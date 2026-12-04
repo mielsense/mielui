@@ -1,9 +1,9 @@
 <script lang="ts">
     import { MenuSub } from '@ui-sdk/svelte/menu';
-    import type { Snippet } from 'svelte';
+    import type { DropdownMenuSubProps } from '.';
     import { type DropdownMenuSubContext, setDropdownMenuSubContext } from './context';
 
-    let { children }: { children?: Snippet } = $props();
+    let { children }: DropdownMenuSubProps = $props();
     const menu = $state<DropdownMenuSubContext>({});
     setDropdownMenuSubContext(menu);
 </script>

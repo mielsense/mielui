@@ -136,6 +136,11 @@
             channel have accessible names, and the channel sliders are a keyboard alternative to the
             plane. Hue changes keep zero saturation, so raise saturation to see the hue.
         </Typography.Text>
+        <Typography.Text variant="supporting">
+            <InlineText
+                text={"Trigger takes the Popover.Trigger props, such as `size`, `disabled`, `name`, `onclick` and `data-*` attributes, and `bind:element` reaches its button. `variant` is `outline`, `secondary` or `ghost`. The swatch, the value text and the accessible name come from Root, so Trigger takes no children or `aria-label`."}
+            />
+        </Typography.Text>
     </section>
 
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">

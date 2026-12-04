@@ -44,7 +44,7 @@
     {...rest}
     type="button"
     data-ui="tool-trigger"
-    use:pressable
+    {@attach pressable}
     aria-expanded={tool.open}
     aria-controls={`tool-${tool.id}`}
     onclick={(event) => {
@@ -104,7 +104,9 @@
         {#if tool.duration}
             <span class="shrink-0 font-mono text-xs tabular-nums text-foreground-muted">
                 {#if canAnimateDuration}
-                    <span use:numberShuffle={{ value: numericDuration, format: formatDuration }}>
+                    <span
+                        {@attach numberShuffle({ value: numericDuration, format: formatDuration })}
+                    >
                         {tool.duration}
                     </span>
                 {:else}

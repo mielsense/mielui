@@ -1,13 +1,8 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import type { Snippet } from 'svelte';
+    import type { DropdownMenuLabelProps } from '.';
 
-    type Props = {
-        children: Snippet;
-        class?: string;
-    };
-
-    let { children, class: className, ...rest }: Props = $props();
+    let { children, class: className, ...rest }: DropdownMenuLabelProps = $props();
 </script>
 
 <p {...rest} data-ui="menu-label" class={cn(className, 'mielui-menu-label')}>

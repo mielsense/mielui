@@ -1,8 +1,9 @@
 <script lang="ts">
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
+    import type { MouseEventHandler } from 'svelte/elements';
     import { getDialogContext } from '../dialog/context';
-    import type { AlertDialogActionProps } from '.';
+    import type { AlertDialogConfirmProps } from '.';
 
     let {
         class: className,
@@ -12,17 +13,17 @@
         element = $bindable<HTMLButtonElement | HTMLAnchorElement>(),
         variant,
         ...rest
-    }: AlertDialogActionProps = $props();
+    }: AlertDialogConfirmProps = $props();
 
     const dialog = getDialogContext();
     const confirmVariant = $derived(variant ?? (dialog.state.error ? 'destructive' : 'primary'));
 
-    function handleClick(event: MouseEvent) {
+    const handleClick: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> = (event) => {
         onclick?.(event);
         if (closeOnClick && !event.defaultPrevented) {
             dialog.state.open = false;
         }
-    }
+    };
 </script>
 
 <Button

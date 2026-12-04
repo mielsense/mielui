@@ -23,7 +23,7 @@
     >
         <div class="flex items-center justify-between gap-3 px-3 pb-3">
             <span class="text-xs text-foreground-muted tabular-nums">
-                <span use:numberShuffle={{ value: message.length }}>
+                <span {@attach numberShuffle({ value: message.length })}>
                     {message.length}
                 </span>
                 characters

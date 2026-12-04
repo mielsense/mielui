@@ -24,7 +24,7 @@
     const context = getAttachmentContext();
     const isDisabled = $derived(context.disabled || !!disabled);
 
-    function handleClick(event: MouseEvent) {
+    function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
         onclick?.(event);
         if (!event.defaultPrevented) {
             context.open();

@@ -94,7 +94,7 @@
                         expanded = !expanded;
                     }}
                 >
-                    <span class="inline-block w-24 text-center" use:morph={{ key: expanded }}>
+                    <span class="inline-block w-24 text-center" {@attach morph({ key: expanded })}>
                         {expanded ? 'Collapse code' : 'Expand code'}
                     </span>
                     <HugeiconsIcon

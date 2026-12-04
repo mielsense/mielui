@@ -262,10 +262,10 @@
                             <span id={`${uid}-volume`}>Volume</span>
                             <span
                                 class="tabular-nums text-foreground-muted"
-                                use:numberShuffle={{
+                                {@attach numberShuffle({
                                     value: volume,
                                     format: (value) => `${value}%`
-                                }}
+                                })}
                             >
                                 {`${volume}%`}
                             </span>

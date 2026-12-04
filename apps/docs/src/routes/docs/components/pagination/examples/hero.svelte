@@ -28,9 +28,9 @@
     <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <p class="m-0 text-xs text-foreground-muted tabular-nums">
             {'Page '}
-            <span use:numberShuffle={{ value: page }}>{page}</span>
+            <span {@attach numberShuffle({ value: page })}>{page}</span>
             {' of '}
-            <span use:numberShuffle={{ value: totalPages }}>{totalPages}</span>
+            <span {@attach numberShuffle({ value: totalPages })}>{totalPages}</span>
         </p>
         <Pagination bind:page total={totalPages} />
     </div>

@@ -30,7 +30,7 @@
             {...props}
             type="button"
             {value}
-            use:pressable
+            {@attach pressable}
             data-ui="toggle"
             class={cn(className, toggle({ variant, pressed: state.pressed, size }))}
         >

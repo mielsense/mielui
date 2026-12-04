@@ -129,7 +129,7 @@
             'Chart categories. Use arrow keys to inspect values.'}
         class="sr-only focus-within:not-sr-only focus-within:mt-2 focus-within:flex focus-within:flex-wrap focus-within:gap-1"
     >
-        {#each chart.data as _, index}
+        {#each chart.data as _, index (index)}
             <button
                 type="button"
                 tabindex={index === currentTabStop ? 0 : -1}
@@ -168,10 +168,10 @@
                         <span class="flex-1 text-foreground-muted">{item.label}</span>
                         <span
                             class="ml-4 font-medium tabular-nums"
-                            use:numberShuffle={{
+                            {@attach numberShuffle({
                                 value: item.value,
                                 format: (value) => chart.format(item.key, value)
-                            }}
+                            })}
                         >
                             {item.formatted}
                         </span>

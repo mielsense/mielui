@@ -47,7 +47,7 @@
     <title>Mielui · Number shuffle</title>
     <meta
         name="description"
-        content="A Svelte action that rolls digits as a numeric value changes."
+        content="A Svelte attachment that rolls digits as a numeric value changes."
     />
 </svelte:head>
 <div data-docs-page class="flex flex-col gap-10">
@@ -59,7 +59,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="Import `numberShuffle` from `@mielui/svelte/actions/number-shuffle`. Attach it to a text-only element and pass `value`. Render the final value as its text so it is available before JavaScript loads. Use tabular numerals and reserve enough width for the expected values."
+                text={"Import `numberShuffle` from `@mielui/svelte/actions/number-shuffle` and add `{@attach numberShuffle({ value })}` to a text-only element. Render the final value as its text so it is available before JavaScript loads. Use tabular numerals and reserve enough width for the expected values."}
             />
         </Typography.Text>
         <CodeBlock code={Source} lang="svelte" copy="overlay" />
@@ -76,17 +76,17 @@
     <section id="motion-and-accessibility" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Motion and accessibility</Typography.H2>
         <Typography.Text>
-            Entry starts at zero. Updates continue from the current value when interrupted. The
-            visual digits are hidden from assistive technology, which reads the final text. Reduced
-            motion and disabled theme motion show the final value immediately. Removing the element
-            cleans up the animation.
+            Entry starts at zero. Each new value rolls from the number the element showed last,
+            including partway through a roll. The visual digits are hidden from assistive
+            technology, which reads the final text. Reduced motion and disabled theme motion show
+            the final value immediately. Removing the element cleans up the animation.
         </Typography.Text>
     </section>
     <section id="api-reference" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">API reference</Typography.H2>
         <Typography.Text>
             <InlineText
-                text="`numberShuffle` is a Svelte action for a text-only `HTMLElement`. Pass a `NumberShuffleOptions` object."
+                text="`numberShuffle` takes a `NumberShuffleOptions` object and returns a Svelte attachment for a text-only `HTMLElement`. A new options object re-attaches it, which keeps rolling from the value it showed last."
             />
         </Typography.Text>
         <PropTable properties={options} />

@@ -125,10 +125,10 @@
                 <span class="flex-1 text-foreground-muted">{context.label(item.key)}</span>
                 <span
                     class="ml-4 font-medium tabular-nums"
-                    use:numberShuffle={{
+                    {@attach numberShuffle({
                         value: item.value,
                         format: (value) => context.format({ ...item, value })
-                    }}
+                    })}
                 >
                     {context.format(item)}
                 </span>

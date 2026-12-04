@@ -31,14 +31,16 @@
 
     let element = $state<HTMLElement | null>(null);
     const reduced = useReducedMotion();
-    let duration = $state(0);
-    $effect.pre(() => {
-        void toast.title;
-        void toast.description;
-        if (element) {
-            duration =
-                Math.min(50, getCssDuration(element, '--motion-duration-toast-in', 50)) / 1000;
-        }
+    const layout = $derived.by(() => {
+        const dependency = `${toast.type}:${toast.title}:${toast.description}`;
+        const duration = element
+            ? Math.min(50, getCssDuration(element, '--motion-duration-toast-in', 50)) / 1000
+            : 0;
+
+        return {
+            dependency,
+            duration
+        };
     });
     let hovered = false;
     let focused = false;
@@ -72,9 +74,9 @@
     style={rest.style ?? undefined}
     bind:ref={element}
     layout
-    layoutDependency={`${toast.type}:${toast.title}:${toast.description}`}
+    layoutDependency={layout.dependency}
     initial={false}
-    transition={{ duration: reduced.current ? 0 : duration, ease: [0.22, 1, 0.36, 1] }}
+    transition={{ duration: reduced.current ? 0 : layout.duration, ease: [0.22, 1, 0.36, 1] }}
     data-ui="toast"
     data-surface={surface}
     data-type={toast.type ?? 'default'}

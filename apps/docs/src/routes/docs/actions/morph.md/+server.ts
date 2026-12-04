@@ -7,7 +7,7 @@ export function GET() {
         [
             '# Morph',
             '',
-            'Animate SVG geometry and text changes with the morph Svelte action.',
+            'Animate SVG geometry and text changes with the morph Svelte attachment.',
             '',
             '## API',
             '',
@@ -16,7 +16,7 @@ export function GET() {
             '| key | unknown | Required |',
             '| duration | number | 220 milliseconds |',
             '',
-            'Import from @mielui/svelte/actions/morph. Attach to a visual wrapper inside a button, keeping the accessible name on the button. Change key when its visual content changes. Use a stable wrapper size.',
+            'Import from @mielui/svelte/actions/morph. Add {@attach morph({ key })} to a visual wrapper inside a button, keeping the accessible name on the button. Change key when its visual content changes. Use a stable wrapper size.',
             '',
             'Closed shapes with matching viewBox values interpolate. Open strokes and incompatible geometry crossfade. Reduced motion skips animation. Interrupted or unmounted animations remove temporary visual copies.',
             '',

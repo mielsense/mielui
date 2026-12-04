@@ -47,11 +47,11 @@
 </script>
 
 <section
+    {...rest}
     data-ui="reasoning"
     data-streaming={streaming || undefined}
     aria-busy={streaming}
     class={cn(className, 'w-full max-w-full text-sm text-foreground')}
-    {...rest}
 >
     {@render children?.()}
 </section>

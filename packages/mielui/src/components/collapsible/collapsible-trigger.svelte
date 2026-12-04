@@ -13,7 +13,7 @@
             {...props}
             type="button"
             disabled={state.disabled}
-            use:pressable
+            {@attach pressable}
             data-ui="collapsible-trigger"
             class={cn(
                 className,

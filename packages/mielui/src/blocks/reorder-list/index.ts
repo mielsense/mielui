@@ -5,12 +5,22 @@ import Content from './reorder-list-content.svelte';
 import Handle from './reorder-list-handle.svelte';
 import Item from './reorder-list-item.svelte';
 
+/**
+ * Screen reader instructions and announcements. Every key is optional and English is the fallback.
+ * `item` is the name from `getLabel`, and `position` starts at 1.
+ */
 export type ReorderListLabels = {
+    /** Description of each handle, explaining pointer and keyboard reordering. */
     hint?: string;
+    /** Announced when the keyboard grabs a row. */
     grabbed?: (item: string, position: number, total: number) => string;
+    /** Announced after each move while a row is grabbed. */
     moved?: (item: string, position: number, total: number) => string;
+    /** Announced when a row is dropped. */
     dropped?: (item: string, position: number) => string;
+    /** Announced when Escape restores the original order. */
     cancelled?: string;
+    /** Announced when the items change during a move and the move is cancelled. */
     cancelledByChange?: string;
 };
 

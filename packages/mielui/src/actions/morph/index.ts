@@ -1,13 +1,36 @@
 import { tick } from 'svelte';
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 import { type MorphDraw, svgDraw, textDraw } from './draw';
 
-type Options = {
-    key: unknown;
-    duration?: number;
+export type MorphOptions = {
+    /** Changing it morphs what the element drew last into its new content. */
+    readonly key: unknown;
+    /** Milliseconds the morph runs. Defaults to 220. */
+    readonly duration?: number;
 };
-export const morph: Action<HTMLElement, Options> = (node, initial) => {
-    let options = initial;
+
+type DrawnMorph = {
+    readonly key: unknown;
+    readonly nodes: ChildNode[];
+};
+
+const drawnMorphs = new WeakMap<HTMLElement, DrawnMorph>();
+
+/**
+ * Morphs an element's icon or text into its new content when `key` changes. Options are read
+ * when the attachment runs, so `{@attach morph({ key })}` re-attaches on every change and morphs
+ * from what the element drew last.
+ */
+export function morph(options: MorphOptions): Attachment<HTMLElement> {
+    return (node) => {
+        return attachMorph(node, options);
+    };
+}
+
+function attachMorph(node: HTMLElement, options: MorphOptions) {
+    const { key, duration = 220 } = options;
+    const drawn = drawnMorphs.get(node);
+    const keyChanged = drawn !== undefined && !Object.is(drawn.key, key);
     let frame = 0;
     let revision = 0;
     let disposed = false;
@@ -73,7 +96,12 @@ export const morph: Action<HTMLElement, Options> = (node, initial) => {
     }
 
     syncColor();
-    render(read());
+    const content = read();
+    if (keyChanged) {
+        visual.replaceChildren(...drawn.nodes);
+    } else {
+        render(content);
+    }
     node.append(visual);
 
     async function animate() {
@@ -85,7 +113,6 @@ export const morph: Action<HTMLElement, Options> = (node, initial) => {
         }
         syncColor();
         const target = read();
-        const duration = options.duration ?? 220;
         const themeDuration = getComputedStyle(node).getPropertyValue('--motion-duration-panel');
         if (
             reduced.matches ||
@@ -152,27 +179,26 @@ export const morph: Action<HTMLElement, Options> = (node, initial) => {
     }
 
     reduced.addEventListener('change', settle);
-    return {
-        update(next) {
-            const changed = !Object.is(options.key, next.key);
-            options = next;
-            if (changed) {
-                void animate();
-            }
-        },
-        destroy() {
-            themeObserver.disconnect();
-            disposed = true;
-            revision += 1;
-            cancelAnimationFrame(frame);
-            visual.remove();
-            node.style.position = originalPosition;
-            node.style.color = originalColor;
-            for (const [svg, opacity] of hiddenSvgs) {
-                svg.style.opacity = opacity;
-            }
-            hiddenSvgs.clear();
-            reduced.removeEventListener('change', settle);
+    if (keyChanged) {
+        void animate();
+    }
+
+    return () => {
+        drawnMorphs.set(node, {
+            key,
+            nodes: [...visual.childNodes]
+        });
+        themeObserver.disconnect();
+        disposed = true;
+        revision += 1;
+        cancelAnimationFrame(frame);
+        visual.remove();
+        node.style.position = originalPosition;
+        node.style.color = originalColor;
+        for (const [svg, opacity] of hiddenSvgs) {
+            svg.style.opacity = opacity;
         }
+        hiddenSvgs.clear();
+        reduced.removeEventListener('change', settle);
     };
-};
+}

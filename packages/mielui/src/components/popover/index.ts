@@ -77,10 +77,7 @@ export type PopoverTriggerProps = {
     onopen?: () => void;
     /** Inline styles for the element. */
     style?: string;
-} & Pick<
-    HTMLButtonAttributes,
-    'disabled' | 'type' | 'name' | 'value' | 'id' | 'tabindex' | 'aria-label'
-> &
+} & Pick<HTMLButtonAttributes, 'disabled' | 'type' | 'name' | 'value' | 'tabindex' | 'aria-label'> &
     Partial<Record<`data-${string}`, string | boolean | null>>;
 export type PopoverTitleProps = DefaultProps;
 

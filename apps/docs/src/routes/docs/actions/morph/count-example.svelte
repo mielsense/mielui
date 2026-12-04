@@ -12,7 +12,7 @@
 <div class="flex items-center gap-4">
     <Button variant="secondary" onclick={addSeat}>Add seat</Button>
     <span class="inline-flex items-baseline gap-2" aria-live="polite">
-        <span class="inline-block w-8 text-center tabular-nums" use:morph={{ key: count }}>
+        <span class="inline-block w-8 text-center tabular-nums" {@attach morph({ key: count })}>
             {count}
         </span>
         <span class="text-sm text-foreground-muted">seats selected</span>

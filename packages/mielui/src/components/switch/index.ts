@@ -10,6 +10,8 @@ export type SwitchProps = {
     description?: string;
     /** Bindable reference to the DOM element. */
     element?: HTMLButtonElement | undefined;
+    /** Called with the new state when a user or a form reset changes it. */
+    onCheckedChange?: (checked: boolean) => void;
 } & Partial<HTMLButtonAttributes>;
 
 export default Switch;

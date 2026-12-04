@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'task-steps',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Ordered task progress with pending, active, completed, and failed states plus settled screen-reader announcements.',

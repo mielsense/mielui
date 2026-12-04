@@ -38,6 +38,15 @@
                 "description": "Bindable reference to the DOM element.",
                 "inherited": false
             },
+            {
+                "name": "onCheckedChange",
+                "type": "((checked: boolean) => void) | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Called with the new state when a user or a form reset changes it.",
+                "inherited": false
+            },
             1063,
             1062,
             1064,

@@ -18,10 +18,11 @@
 
         return context.labels?.grid ?? 'Daily contributions. Use arrow keys to explore dates.';
     });
+    const live = $derived(context.ready && context.animation === 'live');
 </script>
 
 <div
-    use:liveCalendar={context.ready && context.animation === 'live'}
+    {@attach liveCalendar(live)}
     role="group"
     aria-label={label}
     {...rest}

@@ -5,7 +5,6 @@
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
     import { cn } from '@mielui/svelte/utils';
     import { mode, toggleMode } from 'mode-watcher';
-    import { fromAction } from 'svelte/attachments';
 
     let {
         placement,
@@ -28,11 +27,7 @@
         class={cn('size-8 shrink-0 text-foreground-muted hover:text-foreground', className)}
         onclick={toggleMode}
     >
-        <span
-            class="inline-flex size-4"
-            aria-hidden="true"
-            {@attach fromAction(morph, () => ({ key: mode.current }))}
-        >
+        <span class="inline-flex size-4" aria-hidden="true" {@attach morph({ key: mode.current })}>
             <HugeiconsIcon icon={mode.current === 'dark' ? Moon : Sun} size={16} />
         </span>
     </Tooltip.Trigger>

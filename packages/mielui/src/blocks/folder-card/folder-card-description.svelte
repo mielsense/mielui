@@ -6,8 +6,8 @@
 </script>
 
 <p
-    data-ui="folder-card-description"
     {...rest}
+    data-ui="folder-card-description"
     class={cn(
         className,
         'text-[length:var(--font-size-label)] leading-[var(--leading-label)] text-pretty break-words text-[var(--folder-card-ink-muted)]'

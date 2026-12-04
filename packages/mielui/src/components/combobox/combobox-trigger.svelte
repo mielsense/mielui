@@ -3,7 +3,7 @@
     import { cn } from '@mielui/svelte/utils';
     import { ComboboxClear, ComboboxInput, ComboboxTrigger } from '@ui-sdk/svelte/combobox';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
-    import { button } from '../button/variants';
+    import { button, inheritsVariantText } from '../button/variants';
     import { input } from '../input/variants';
     import type { ComboboxTriggerProps } from '.';
     import { findComboboxLabels, getComboboxContext } from './context';
@@ -38,9 +38,7 @@
             variant === 'destructive' ||
             variant === 'glow'
     );
-    const inheritsText = $derived(
-        variant === 'primary' || variant === 'destructive' || variant === 'glow'
-    );
+    const inheritsText = $derived(inheritsVariantText(variant));
     const frameClasses = $derived.by(() => {
         if (isInputAppearance) {
             return 'items-center gap-2 has-[input:focus-visible]:border-primary has-[input:focus-visible]:shadow-[var(--focus-ring)]';
@@ -74,14 +72,26 @@
         )
     );
 
-    $effect(() => {
-        combobox.searchPlacement = searchPlacement;
-        combobox.threshold = threshold;
-        combobox.appearance = appearance;
-        context.disabled = !!disabled;
-        context.name = name ?? undefined;
-        context.beforeOpen = onopen;
-    });
+    context.triggerSettings = {
+        get searchPlacement() {
+            return searchPlacement;
+        },
+        get threshold() {
+            return threshold;
+        },
+        get appearance() {
+            return appearance;
+        },
+        get disabled() {
+            return !!disabled;
+        },
+        get name() {
+            return name ?? undefined;
+        },
+        get onopen() {
+            return onopen;
+        }
+    };
 
     let inputRef = $state<HTMLInputElement | null>(null);
     let triggerRef = $state<HTMLButtonElement | null>(null);

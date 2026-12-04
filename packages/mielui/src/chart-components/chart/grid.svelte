@@ -13,7 +13,7 @@
 </script>
 
 <g data-ui="chart-grid" class={cn(className, 'stroke-border/65')}>
-    {#each values as value}
+    {#each values as value (value)}
         <line
             x1={chart.orientation === 'horizontal' ? layer.xScale(value) : 0}
             x2={chart.orientation === 'horizontal' ? layer.xScale(value) : layer.width}

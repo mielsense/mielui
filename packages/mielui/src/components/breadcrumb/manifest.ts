@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'breadcrumb',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Router-independent navigation trail with explicit current-page items and decorative separators.',

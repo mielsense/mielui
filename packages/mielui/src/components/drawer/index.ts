@@ -13,7 +13,7 @@ export { default as Root } from './drawer-root.svelte';
 export { default as Title } from './drawer-title.svelte';
 export { default as Trigger } from './drawer-trigger.svelte';
 
-export type DrawerRootProps = {
+export type DrawerProps = {
     /** Content rendered inside. */
     children?: Snippet;
     /** Whether it is open. Bind it to control the state from outside. */
@@ -28,7 +28,7 @@ export type DrawerRootProps = {
      */
     dismissible?: boolean;
 };
-export type DrawerTriggerProps = Omit<HTMLButtonAttributes, 'children'> & {
+export type DrawerTriggerProps = Omit<HTMLButtonAttributes, 'children' | 'id'> & {
     /** Content rendered inside. */
     children?: Snippet;
     /** Bindable reference to the DOM element. */
@@ -72,9 +72,12 @@ export type DrawerHandleProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>
     /** Bindable reference to the DOM element. */
     element?: HTMLDivElement | null;
 };
-export type DrawerRegionProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+type DrawerRegionProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     /** Content rendered inside. */
     children?: Snippet;
     /** Bindable reference to the DOM element. */
     element?: HTMLDivElement | null;
 };
+export type DrawerHeaderProps = DrawerRegionProps;
+export type DrawerBodyProps = DrawerRegionProps;
+export type DrawerFooterProps = DrawerRegionProps;

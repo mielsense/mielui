@@ -24,7 +24,7 @@
     <button
         {...rest}
         type="button"
-        use:pressable
+        {@attach pressable}
         data-ui="conversation-scroll-button"
         data-state={visible ? 'visible' : 'hidden'}
         aria-label={labels?.()?.scrollToBottom ?? 'Scroll to latest message'}

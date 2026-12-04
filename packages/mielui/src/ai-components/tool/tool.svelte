@@ -60,6 +60,7 @@
 </script>
 
 <section
+    {...rest}
     data-ui="tool"
     data-state={state}
     data-variant={variant}
@@ -69,7 +70,6 @@
         'max-w-full text-sm text-foreground',
         variant === 'quiet' ? 'inline-block' : 'w-full'
     )}
-    {...rest}
 >
     {#if composed}
         {@render children?.()}

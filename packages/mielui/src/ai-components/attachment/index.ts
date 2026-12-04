@@ -1,6 +1,6 @@
 import type { ButtonProps } from '@mielui/svelte/components/button';
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLButtonAttributes, MouseEventHandler } from 'svelte/elements';
 import Root from './attachment.svelte';
 import Item from './attachment-item.svelte';
 import List from './attachment-list.svelte';
@@ -64,8 +64,8 @@ export type AttachmentTriggerProps = {
     children?: Snippet;
     /** Bindable reference to the DOM element. */
     element?: HTMLButtonElement | HTMLAnchorElement;
-    /** Called when it is clicked or activated. */
-    onclick?: (event: MouseEvent) => void;
+    /** Called when it is clicked or activated, before the file picker opens. */
+    onclick?: MouseEventHandler<HTMLButtonElement>;
     /** Button style of the attach button. */
     variant?: ButtonProps['variant'];
     /**

@@ -127,6 +127,12 @@
             button follows it.
         </Typography.Text>
         <Typography.Text variant="supporting">
+            JavaScript, TypeScript, Svelte, HTML, CSS, JSON, and shell commands highlight at once.
+            Other languages, such as Python or SQL, load the first time a block in the browser needs
+            them and show as plain text until then. Server-rendered pages already include their
+            colors.
+        </Typography.Text>
+        <Typography.Text variant="supporting">
             <InlineText
                 text={"The built-in palette is GitHub light in light mode and GitHub dark in dark mode. For any other `highlight.js` theme, set `theme=\"custom\"` and load its stylesheet; the component then skips its own token colors."}
             />

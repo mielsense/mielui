@@ -15,6 +15,7 @@
         name,
         value,
         form,
+        onCheckedChange,
         ...rest
     }: SwitchProps = $props();
 
@@ -48,6 +49,9 @@
         name={name ?? undefined}
         value={value === undefined || value === null ? undefined : String(value)}
         form={form ?? undefined}
+        onCheckedChange={(next) => {
+            onCheckedChange?.(next);
+        }}
     >
         {#snippet render({ props, state })}
             <button

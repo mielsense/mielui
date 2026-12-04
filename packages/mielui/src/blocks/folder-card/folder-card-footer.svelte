@@ -6,8 +6,8 @@
 </script>
 
 <footer
-    data-ui="folder-card-footer"
     {...rest}
+    data-ui="folder-card-footer"
     class={cn(
         className,
         'relative z-1 col-start-1 row-start-3 flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 self-end px-5 pt-3 pb-4'

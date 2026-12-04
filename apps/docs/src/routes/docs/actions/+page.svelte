@@ -1,5 +1,6 @@
 <script lang="ts">
     import * as Typography from '@mielui/svelte/components/typography';
+    import InlineText from '#lib/components/docs/inline-text.svelte';
     import PageIntro from '#lib/components/docs/page-intro.svelte';
     import Rows from '#lib/components/docs/rows.svelte';
     import { resolve } from '$app/paths';
@@ -27,18 +28,21 @@
     <title>Mielui · Actions</title>
     <meta
         name="description"
-        content="Svelte actions that add motion to existing elements without replacing them."
+        content="Svelte attachments that add motion to existing elements without replacing them."
     />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <PageIntro title="Actions">Add animation to existing elements with Svelte actions.</PageIntro>
+    <PageIntro title="Actions"
+        >Add animation to existing elements with Svelte attachments.</PageIntro
+    >
 
     <section id="available-actions" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Available actions</Typography.H2>
         <Typography.Text variant="body" class="m-0">
-            Actions attach to an element you already render. They respect reduced motion and the
-            theme's motion settings, and they clean up when the element unmounts.
+            <InlineText
+                text={"Each one is a Svelte attachment for an element you already render, added with `{@attach}`. They respect reduced motion and the theme's motion settings, and they clean up when the element unmounts."}
+            />
         </Typography.Text>
         <Rows items={actions} label="Available actions" />
     </section>

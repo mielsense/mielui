@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Drawer as Primitive } from '@ui-sdk/svelte/drawer';
-    import type { DrawerRootProps } from '.';
+    import type { DrawerProps } from '.';
     import { type DrawerContext, setDrawerContext } from './context';
 
     let {
@@ -9,7 +9,7 @@
         dismissible = true,
         onOpenChange,
         children
-    }: DrawerRootProps = $props();
+    }: DrawerProps = $props();
     const context = $state<DrawerContext>({
         footer: undefined
     });

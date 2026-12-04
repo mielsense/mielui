@@ -104,7 +104,7 @@ export function createNotchFrame(options: FrameOptions) {
     /** Tracks the frame's size and the theme's motion speed. Call once the host has mounted. */
     function observe(host: HTMLElement, body: HTMLElement) {
         const unregister = context.register(host);
-        const layer = persistentLayer(host);
+        const releaseLayer = persistentLayer(host);
         let frame = 0;
 
         function updateMotion() {
@@ -130,7 +130,7 @@ export function createNotchFrame(options: FrameOptions) {
         return () => {
             cancelAnimationFrame(frame);
             unregister();
-            layer.destroy();
+            releaseLayer();
             resize.disconnect();
             stopThemeChanges();
         };

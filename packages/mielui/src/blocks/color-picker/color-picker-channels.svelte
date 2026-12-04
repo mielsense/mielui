@@ -75,7 +75,7 @@
                 aria-hidden="true"
                 class="w-10 shrink-0 text-end font-mono text-xs tabular-nums text-foreground"
             >
-                <span use:numberShuffle={{ value: Math.round(channel.value) }}>
+                <span {@attach numberShuffle({ value: Math.round(channel.value) })}>
                     {Math.round(channel.value)}
                 </span>{channel.unit}
             </span>

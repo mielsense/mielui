@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'group',
-    version: '1.0.1',
+    version: '1.0.2',
     visibility: 'public',
     description: 'Connected controls with separators, text, and horizontal or vertical layouts.',
     files: [

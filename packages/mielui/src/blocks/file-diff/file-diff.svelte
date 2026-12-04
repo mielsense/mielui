@@ -55,6 +55,7 @@
 </script>
 
 <div
+    {...rest}
     data-ui="file-diff"
     class={cn(
         className,
@@ -62,7 +63,6 @@
         // token-lint-disable-next-line no-literal-length: file-diff geometry contract
         '[--file-diff-line-height:1.7] [--file-diff-max-height:min(32rem,70vh)]'
     )}
-    {...rest}
 >
     {#if isHighLevel}
         <TopBar />

@@ -5,15 +5,7 @@
 
     let { children, open = $bindable(false), onOpenChange }: ContextMenuProps = $props();
     setContextMenuContext({
-        state: {
-            get open() {
-                return open;
-            },
-            set open(next) {
-                open = next;
-            },
-            checkboxItems: new Map()
-        }
+        checkedItems: new Map()
     });
 </script>
 

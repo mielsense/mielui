@@ -14,7 +14,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  */
 export const manifest: Manifest = {
     name: 'color-picker',
-    version: '3.1.1',
+    version: '3.2.0',
     visibility: 'public',
     description:
         'Popover-based color picker with a saturation and brightness plane, hue strip, hex input with eyedropper, and HSL, RGB, or HSV channel sliders. Optional preset swatches. Composable Root, Trigger, Content, Plane, Hue, Preview, HexInput, Channels, and Presets.',

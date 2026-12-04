@@ -135,7 +135,7 @@
                 class="h-8 min-w-16 bg-none bg-background font-mono text-xs tabular-nums shadow-[var(--mielui-toolbar-pressed)]"
                 onclick={resetZoom}
             >
-                <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>
+                <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}>
                     {zoom}%
                 </span>
             </Toolbar.Button>
@@ -152,7 +152,9 @@
     <p role="status" class="text-sm text-foreground-muted">
         {activeLabel}
         selected ·
-        <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>{zoom}%</span>
+        <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}
+            >{zoom}%</span
+        >
         zoom
     </p>
 </div>

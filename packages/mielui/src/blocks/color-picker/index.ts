@@ -1,4 +1,4 @@
-import type { PopoverContentProps } from '@mielui/svelte/components/popover';
+import type { PopoverContentProps, PopoverTriggerProps } from '@mielui/svelte/components/popover';
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
@@ -61,6 +61,14 @@ export type ColorPickerProps = {
     /** Content rendered inside. */
     children?: Snippet;
 } & DefaultProps;
+
+export type ColorPickerTriggerProps = Omit<
+    PopoverTriggerProps,
+    'children' | 'icon' | 'variant' | 'aria-label'
+> & {
+    /** Trigger style, matching the Button variant of the same name. Defaults to `outline`. */
+    variant?: 'outline' | 'secondary' | 'ghost';
+};
 
 export type ColorPickerContentProps = Omit<PopoverContentProps, 'children'> & {
     /** Content rendered inside. */

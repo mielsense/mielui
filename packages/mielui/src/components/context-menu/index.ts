@@ -37,7 +37,10 @@ export type ContextMenuCheckboxItemProps = {
     value: string;
     /** Indents the item so it lines up with items that have an indicator. */
     inset?: boolean;
-    /** Whether the item is checked. Bindable. */
+    /**
+     * Whether the item is checked. Bind it to control the state from outside; a change from
+     * outside always wins. Leave it unset and the menu remembers the state by `value`.
+     */
     checked?: boolean;
 } & MenuRowButtonProps;
 
@@ -51,10 +54,5 @@ export type ContextMenuSubTriggerProps = {
 
 export type ContextMenuSubProps = { children?: Snippet };
 export type ContextMenuTriggerProps = DefaultProps;
-
-export type ContextMenuState = {
-    open: boolean;
-    checkboxItems: Map<string, boolean>;
-};
 
 export { CheckboxItem, Content, Item, Root, Separator, Sub, SubContent, SubTrigger, Trigger };

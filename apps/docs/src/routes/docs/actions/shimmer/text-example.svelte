@@ -3,5 +3,5 @@
 </script>
 
 <p role="status" class="text-base text-foreground-muted">
-    <span use:shimmer class="inline-block">Thinking…</span>
+    <span {@attach shimmer} class="inline-block">Thinking…</span>
 </p>

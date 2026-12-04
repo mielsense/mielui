@@ -29,19 +29,9 @@
     const depth =
         'gap-2 border-[length:var(--border-size)] border-border bg-card shadow-[var(--elevation-float)]';
 
-    $effect(() => {
-        if (!element || variant === 'depth') {
-            return;
-        }
-        const highlight = travelingHighlight(element, {
-            itemSelector:
-                '[data-ui=toolbar-item], [data-ui=toolbar-button], [data-ui=toolbar-link]',
-            restingSelector: '[data-toolbar-highlight-rest]'
-        });
-
-        return () => {
-            highlight.destroy?.();
-        };
+    const highlight = travelingHighlight({
+        itemSelector: '[data-ui=toolbar-item], [data-ui=toolbar-button], [data-ui=toolbar-link]',
+        restingSelector: '[data-toolbar-highlight-rest]'
     });
 </script>
 
@@ -50,6 +40,7 @@
         <div
             {...props}
             bind:this={element}
+            {@attach variant !== 'depth' && highlight}
             data-ui="toolbar"
             data-variant={variant}
             class={cn(

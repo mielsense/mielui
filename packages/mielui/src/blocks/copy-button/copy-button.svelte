@@ -15,9 +15,10 @@
         class: className,
         children,
         oncopy,
-        onclick,
         ...rest
     }: CopyButtonProps = $props();
+
+    const attributes = $derived(buttonAttributes(rest));
 
     let copied = $state(false);
     const label = $derived(copied ? (labels?.copied ?? 'Copied') : (labels?.copy ?? 'Copy'));
@@ -51,7 +52,7 @@
     }
 
     async function copy(event: MouseEvent) {
-        onclick?.(event as MouseEvent & { currentTarget: EventTarget & HTMLButtonElement });
+        attributes.onclick?.(event);
         if (event.defaultPrevented) {
             return;
         }
@@ -93,7 +94,7 @@
 <Tooltip.Root placement="top" delay={125} closeDelay={80}>
     <Tooltip.Trigger
         showOnClick
-        {...buttonAttributes(rest)}
+        {...attributes}
         class={className}
         type="button"
         {variant}

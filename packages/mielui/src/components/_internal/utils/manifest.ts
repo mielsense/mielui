@@ -3,7 +3,7 @@ export const manifest: Manifest = {
     name: '_internal/utils',
     version: '2.0.0',
     visibility: 'internal',
-    files: ['components/_internal/utils/actions.ts'],
+    files: ['components/_internal/utils/attachments.ts'],
     components: [],
     shared: [],
     peerDependencies: {}

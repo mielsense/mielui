@@ -333,8 +333,8 @@
     <span class="text-4xl tabular-nums">1,284</span>
 {:else if slug === 'shimmer'}
     <div class="flex w-56 flex-col gap-3">
-        <div use:shimmer class="size-10 rounded-full bg-secondary"></div>
-        <div use:shimmer class="h-3 rounded-[var(--radius-md)] bg-secondary"></div>
-        <div use:shimmer class="h-3 w-2/3 rounded-[var(--radius-md)] bg-secondary"></div>
+        <div {@attach shimmer} class="size-10 rounded-full bg-secondary"></div>
+        <div {@attach shimmer} class="h-3 rounded-[var(--radius-md)] bg-secondary"></div>
+        <div {@attach shimmer} class="h-3 w-2/3 rounded-[var(--radius-md)] bg-secondary"></div>
     </div>
 {/if}

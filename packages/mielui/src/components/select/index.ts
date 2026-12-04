@@ -52,6 +52,8 @@ export type SelectTriggerProps = {
     class?: string;
     /** Button style of the trigger. */
     variant?: ButtonVariant;
+    /** Id of the trigger, so a `<label for>` can name it. */
+    id?: string;
     /** Id of the element that labels the trigger. */
     'aria-labelledby'?: string;
     /** Marks the trigger as invalid for assistive technology and error styling. */

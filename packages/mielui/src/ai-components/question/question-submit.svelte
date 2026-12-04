@@ -12,7 +12,6 @@
         disabled = false,
         class: className,
         element = $bindable(),
-        onclick,
         'aria-disabled': ariaDisabled,
         ...rest
     }: QuestionSubmitProps = $props();
@@ -20,11 +19,12 @@
     const labels = findQuestionLabels();
     const context = getQuestionContext();
     const submitting = $derived(context.status === 'submitting');
+    const attributes = $derived(buttonAttributes(rest));
 </script>
 
 <Button
     bind:element
-    {...buttonAttributes(rest)}
+    {...attributes}
     type="submit"
     variant="primary"
     size="md"
@@ -33,13 +33,13 @@
     class={className}
     aria-busy={submitting || undefined}
     aria-disabled={submitting || ariaDisabled}
-    onclick={(event: MouseEvent) => {
+    onclick={(event) => {
         if (submitting) {
             event.preventDefault();
             event.stopPropagation();
             return;
         }
-        onclick?.(event as Parameters<NonNullable<typeof onclick>>[0]);
+        attributes.onclick?.(event);
     }}
 >
     {#if submitting}

@@ -13,6 +13,46 @@ beforeEach(() => {
     vi.restoreAllMocks();
 });
 
+describe('CopyButton onclick', () => {
+    it('calls onclick with the button as currentTarget before copying', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        const targets: EventTarget[] = [];
+        setClipboard(writeText);
+
+        render(CopyButton, {
+            props: {
+                text: 'value',
+                onclick: (event) => {
+                    targets.push(event.currentTarget);
+                }
+            }
+        });
+        const button = screen.getByRole('button', { name: 'Copy' });
+        await fireEvent.click(button);
+
+        expect(targets).toEqual([button]);
+        await waitFor(() => expect(writeText).toHaveBeenCalledWith('value'));
+    });
+
+    it('skips copying when onclick prevents the default', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        setClipboard(writeText);
+
+        render(CopyButton, {
+            props: {
+                text: 'value',
+                onclick: (event) => {
+                    event.preventDefault();
+                }
+            }
+        });
+        await fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+
+        expect(writeText).not.toHaveBeenCalled();
+        expect(screen.getByRole('button')).toHaveAccessibleName('Copy');
+    });
+});
+
 describe('CopyButton clipboard behavior', () => {
     it('writes the exact text, updates its label, and calls oncopy', async () => {
         const writeText = vi.fn().mockResolvedValue(undefined);

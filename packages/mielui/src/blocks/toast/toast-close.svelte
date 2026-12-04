@@ -14,7 +14,7 @@
     aria-label={labels?.()?.dismiss ?? 'Dismiss notification'}
     {...rest}
     type="button"
-    use:pressable
+    {@attach pressable}
     data-ui="toast-close"
     class={cn(
         className,

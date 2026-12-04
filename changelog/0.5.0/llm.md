@@ -54,7 +54,7 @@ Popups (Popover, menus, Select, Combobox, Tooltip, Hover Card, date picker panel
 - A `<form>` inside a Dialog that sits inside another form is nested HTML. Move the dialog outside the outer form.
 - Popup content is a sibling of its trigger. Closed Select, Combobox and Tooltip content stays mounted, hidden, and an open popup carries `popover`. A parent's `:last-child`, `space-y-*`, `divide-*` or `& > *` rule matches it, so a hand-made joined-control wrapper loses its trailing edge. Skip `[popover]` and `[data-ui$=-content]` in those selectors, as `Group` does.
 
-ui-sdk owns focus, dismissal, inert, and scroll lock. Do not add `inert`, focus traps, `clickOutside`, or body scroll locks around a ui-sdk overlay; the old helpers are gone from `@mielui/svelte/utils`. To cancel a close, handle `onOpenChange` and call `details.cancel()` for the reasons you want to block (Dialog's `allowEscape` and `allowClickOutside` do this for you). Anything outside a modal that must stay usable while it is open, like a toast host, needs ui-sdk's `bindPersistentLayer`; in Mielui use the internal `persistentLayer` action, as Toaster and Notch do.
+ui-sdk owns focus, dismissal, inert, and scroll lock. Do not add `inert`, focus traps, `clickOutside`, or body scroll locks around a ui-sdk overlay; the old helpers are gone from `@mielui/svelte/utils`. To cancel a close, handle `onOpenChange` and call `details.cancel()` for the reasons you want to block (Dialog's `allowEscape` and `allowClickOutside` do this for you). Anything outside a modal that must stay usable while it is open, like a toast host, needs ui-sdk's `bindPersistentLayer`; in Mielui use the internal `persistentLayer` attachment, as Toaster and Notch do.
 
 Overlay motion is CSS. Put the shared class on the panel (`mielui-popup` with `mielui-motion-panel`, or `mielui-motion-modal`, `mielui-motion-scrim`, `mielui-motion-sheet`) and let ui-sdk add `data-starting-style` and `data-ending-style`. Do not wrap a ui-sdk panel in a Svelte `transition:`; `panelMotion`, `dialogIn`, `dialogOut`, `overlayIn`, `overlayOut`, `sheetIn`, and `sheetOut` were removed for that reason. A panel reopened during its exit restarts its entrance; that is expected.
 
@@ -91,3 +91,22 @@ Accordion headers no longer handle arrow keys. Enter on a Switch submits its for
 ### Variant classes merge through `cn`
 
 Component `variants.ts` files import `tv` from `tailwind-variants/lite`, and `tailwind-merge` is no longer installed with components. A `tv` result is a plain class string with no conflict resolution, so wrap every call in `cn(...)` and pass the consumer's `class` to `cn`, not to the variant function: `cn(className, button({ variant, size }))`. Do not add `tailwind-merge` back or import the full `tailwind-variants` entry when editing an installed component; `cn` already resolves conflicts.
+
+### Highlight languages load on demand
+
+Code Block and File Diff register JavaScript, TypeScript, Svelte, HTML, CSS, JSON, and shell at once. Every other language (Python, SQL, Go, YAML, and the rest) lives in a separate chunk. The browser loads it on first use, and `highlight()` returns escaped plain text until it arrives. The server starts loading it as soon as the highlighter module loads, so server-rendered pages include the colors. The components call `highlight()` inside `$derived`, so they recolor on their own. Code that calls `highlight()` outside a reactive context gets plain text for those languages on the first call. Call it from `$derived` instead of caching the first result. Do not register the extra languages up front again to work around the plain-text first render.
+### Attachments replace actions
+
+Morph, Number Shuffle, and Shimmer, plus the `pressable`, `travelingHighlight`, `dynamicWidth`, and `visualViewportBounds` helpers from `@mielui/svelte/utils`, are Svelte attachments. A leftover `use:numberShuffle={{ value }}` no longer type-checks; write `{@attach numberShuffle({ value })}` with the same object, and do not wrap these in `fromAction`. Svelte recreates an attachment when a value inside its argument changes. Number Shuffle and Morph remember what each element last showed, so a plain object is enough and the roll still starts from the previous value. `travelingHighlight` and `dynamicWidth` must be called even without options. There is no `enabled` flag: attach conditionally with `{@attach condition && dynamicWidth()}`.
+
+### Trigger ids, Button events, and spread order
+
+ui-sdk assigns the `id` of every popup trigger (Dialog, Alert Dialog, Sheet, Drawer, Popover, Dropdown Menu, Tooltip), so those trigger types no longer accept `id`. To point at a trigger, use a `data-*` attribute or `bind:element`. Select and Combobox triggers still take `id` so a `<label for>` can name them.
+
+Button's `onclick` is `MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>`, and `onkeydown` is the keyboard equivalent. Leave the parameter of a handler passed to Button unannotated instead of typing it as `MouseEvent` and forwarding it. A part that always renders a `<button>` keeps `onclick` in its rest props, builds `const attributes = $derived(buttonAttributes(rest))`, spreads `attributes`, and calls `attributes.onclick?.(event)` before its own default action. Never cast the event.
+
+Put `{...rest}` first on an element, so the component's `data-ui`, state attributes, and ARIA state win. Button is the exception: its rest props stay last so wrapper parts can set their own `data-ui`. When a consumer should be able to replace a default ARIA value, read it from `rest` with a fallback, as Response Stream does with `aria-live`.
+
+### Command and Context Menu details
+
+`Command.Group` puts `class` and rest props on the group element, not the heading. Code that styled the heading through Group's `class` still type-checks but now styles the whole group, so target the heading from the group, for example `[&_.mielui-menu-label]:…`. `Command.Item`'s `value` is not an identifier: it replaces `name` as the text the search matches, so do not set it to an id. For Context Menu's `CheckboxItem`, bind `checked` or leave it unset; a one-way `checked={x}` resets to `x` when the menu opens again.

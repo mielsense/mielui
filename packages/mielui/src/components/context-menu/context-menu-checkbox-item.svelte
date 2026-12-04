@@ -3,7 +3,6 @@
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { MenuCheckboxItem } from '@ui-sdk/svelte/menu';
-    import { untrack } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { ContextMenuCheckboxItemProps } from '.';
@@ -18,27 +17,17 @@
         onkeydown,
         inset = false,
         callback,
-        checked = $bindable(false),
+        checked = $bindable(),
         value,
         ...rest
     }: ContextMenuCheckboxItemProps = $props();
 
-    const { state: menuState } = getContextMenuContext();
-    const storedChecked = untrack(() => menuState.checkboxItems.get(value));
-
-    let internalChecked = $derived(checked);
-    if (storedChecked !== undefined) {
-        internalChecked = storedChecked;
-    }
-
-    $effect(() => {
-        menuState.checkboxItems.set(value, internalChecked);
-    });
+    const menu = getContextMenuContext();
+    const resolvedChecked = $derived(checked ?? menu.checkedItems.get(value) ?? false);
 
     function updateChecked(next: boolean) {
-        internalChecked = next;
+        menu.checkedItems.set(value, next);
         checked = next;
-        menuState.checkboxItems.set(value, next);
     }
 
     const handlers = $derived(
@@ -52,7 +41,7 @@
 <MenuCheckboxItem
     onclick={handlers.onclick}
     onkeydown={handlers.onkeydown}
-    checked={internalChecked}
+    checked={resolvedChecked}
     closeOnSelect
     onCheckedChange={(next) => {
         updateChecked(next);
@@ -71,7 +60,7 @@
             unstyled
         >
             <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
-                {#if internalChecked}
+                {#if resolvedChecked}
                     <HugeiconsIcon icon={Check} size={13} strokeWidth={2.25} />
                 {/if}
             </span>

@@ -11,10 +11,10 @@
     }
 </script>
 <Button variant="outline" onclick={toggleAppearance} aria-label="Switch appearance preview">
-    <span class="inline-flex size-5" aria-hidden="true" use:morph={{ key: night }}>
+    <span class="inline-flex size-5" aria-hidden="true" {@attach morph({ key: night })}>
         <HugeiconsIcon icon={night ? Moon : Sun} size={20} />
     </span>
-    <span class="inline-block w-12 text-left" use:morph={{ key: night }}>
+    <span class="inline-block w-12 text-left" {@attach morph({ key: night })}>
         {night ? 'Night' : 'Day'}
     </span>
 </Button>

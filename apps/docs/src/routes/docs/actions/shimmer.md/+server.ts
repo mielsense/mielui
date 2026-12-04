@@ -8,7 +8,7 @@ export function GET() {
     return markdownResponse(
         [
             '# Shimmer',
-            'Import shimmer from @mielui/svelte/actions/shimmer. Apply use:shimmer to a container. No options are required.',
+            'Import shimmer from @mielui/svelte/actions/shimmer. Add {@attach shimmer} to a container. No options are required.',
             'The decorative highlight respects rounded corners and reduced motion. Unmounting cancels the animation and restores positioning. Add an accessible loading label to the region.',
             'Skeleton supports variant="default" | "shimmer". The default is still.',
             '```svelte',

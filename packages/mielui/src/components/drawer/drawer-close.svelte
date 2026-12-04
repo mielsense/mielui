@@ -20,7 +20,7 @@
             {...rest}
             {...props}
             bind:this={element}
-            use:pressable
+            {@attach pressable}
             data-ui="drawer-close"
             class={cn(className, button({ variant: 'ghost', size: 'md' }))}
         >

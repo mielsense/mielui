@@ -102,7 +102,7 @@
             stroke-dasharray="3 4"
         />
     {/if}
-    {#each chart.data as _, index}
+    {#each chart.data as _, index (index)}
         {const hit = $derived(region(index))}
         <rect
             x={horizontal ? 0 : hit.start}

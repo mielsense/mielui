@@ -21,7 +21,7 @@
             {...rest}
             {...props}
             bind:this={element}
-            use:pressable
+            {@attach pressable}
             data-ui="drawer-trigger"
             class={cn(className, button({ variant: 'primary', size: 'md' }))}
         >

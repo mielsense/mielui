@@ -7,10 +7,12 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *        tags + draft state, List renders the tokens, Tag renders one token
  *        with its remove control, Input handles entry, delimiters, paste
  *        splitting, and Backspace removal.
+ * 1.1.1 -- splitting pasted text moves into `split-tags.ts`; behavior is
+ *        unchanged.
  */
 export const manifest: Manifest = {
     name: 'tag-input',
-    version: '1.1.0',
+    version: '1.1.1',
     visibility: 'public',
     description:
         'Tokenized tag entry field with keyboard, paste, and validation support. Compound: Root / List / Tag / Input.',

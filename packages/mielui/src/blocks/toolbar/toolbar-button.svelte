@@ -32,7 +32,7 @@
             {...props}
             bind:this={element}
             type="button"
-            use:pressable
+            {@attach pressable}
             data-ui="toolbar-button"
             class={controlClass}
         >

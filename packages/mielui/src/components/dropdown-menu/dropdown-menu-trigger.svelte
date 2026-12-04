@@ -1,19 +1,11 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
-    import type { ButtonVariant } from '@mielui/svelte/components/button';
     import { Button } from '@mielui/svelte/components/button';
-    import type * as Popover from '@mielui/svelte/components/popover';
     import { cn } from '@mielui/svelte/utils';
     import { MenuTrigger } from '@ui-sdk/svelte/menu';
-    import type { Snippet } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
+    import type { DropdownMenuTriggerProps } from '.';
     import { getDropdownMenuContext } from './context';
-
-    type Props = {
-        children: Snippet;
-        class?: string;
-        variant?: ButtonVariant;
-    } & Omit<Popover.PopoverTriggerProps, 'children' | 'class' | 'variant'>;
 
     let {
         children,
@@ -26,7 +18,7 @@
         onopen,
         disabled,
         ...rest
-    }: Props = $props();
+    }: DropdownMenuTriggerProps = $props();
 
     const menu = getDropdownMenuContext();
 

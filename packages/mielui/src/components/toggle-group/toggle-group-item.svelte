@@ -20,7 +20,7 @@
         <button
             {...props}
             type="button"
-            use:pressable
+            {@attach pressable}
             data-ui="toggle-group-item"
             data-collection-item
             data-collection-active={context.type === 'single' && state.pressed}

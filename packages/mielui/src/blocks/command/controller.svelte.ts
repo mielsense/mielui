@@ -3,6 +3,10 @@ import { untrack } from 'svelte';
 import type { CommandItem, CommandState } from '.';
 import { DEFAULT_COMMAND_SEARCH_THRESHOLD, rankCommandItems, scoreCommandMatches } from './search';
 
+type SearchOptions = {
+    readonly threshold: number;
+};
+
 export function createCommandController(id: string) {
     const state: CommandState = $state({
         id,
@@ -11,12 +15,12 @@ export function createCommandController(id: string) {
             return results;
         },
         searchContent: '',
-        activeId: undefined,
-        itemsVersion: 0
+        activeId: undefined
     });
-    let threshold = $state(DEFAULT_COMMAND_SEARCH_THRESHOLD);
+    let search = $state.raw<SearchOptions | undefined>();
     let previousQuery = '';
 
+    const threshold = $derived(search?.threshold ?? DEFAULT_COMMAND_SEARCH_THRESHOLD);
     const query = $derived(state.searchContent.trim());
     const ranked = $derived(rankCommandItems(state.items, query, threshold));
     const results: CommandItem[] = $derived(ranked.map((match) => match.item));
@@ -37,12 +41,16 @@ export function createCommandController(id: string) {
             };
         });
         const limit = threshold;
+        const current = {
+            query,
+            scores
+        };
         let other: { query: string; scores: Map<string, number> } | undefined;
 
         return (item, text) => {
             const trimmed = text.trim();
-            if (trimmed === query) {
-                return scores.get(item.value) ?? 0;
+            if (trimmed === current.query) {
+                return current.scores.get(item.value) ?? 0;
             }
             if (other?.query !== trimmed) {
                 other = {
@@ -77,11 +85,13 @@ export function createCommandController(id: string) {
         get filter() {
             return filter;
         },
-        get threshold() {
-            return threshold;
-        },
-        set threshold(value: number) {
-            threshold = value;
+        attachSearch(options: SearchOptions) {
+            search = options;
+            return () => {
+                if (search === options) {
+                    search = undefined;
+                }
+            };
         },
         /** Items eligible for keyboard navigation, in rendered order: the active result set minus disabled rows. */
         get navigable() {

@@ -28,7 +28,7 @@
         <button
             {...props}
             type="button"
-            use:pressable
+            {@attach pressable}
             class={cn(
                 className,
                 checkboxBox({

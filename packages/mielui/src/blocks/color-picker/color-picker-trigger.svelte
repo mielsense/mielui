@@ -2,16 +2,16 @@
 <script lang="ts">
     import * as Popover from '@mielui/svelte/components/popover';
     import { cn } from '@mielui/svelte/utils';
+    import type { ColorPickerTriggerProps } from '.';
     import { getColorPickerContext } from './context';
     import { isValidHex } from './conversions';
 
-    type Props = {
-        /** Trigger style -- matches Button variants. Defaults to outlined. */
-        variant?: 'outline' | 'secondary' | 'ghost';
-        class?: string;
-    };
-
-    let { variant = 'outline', class: className }: Props = $props();
+    let {
+        variant = 'outline',
+        class: className,
+        element = $bindable(),
+        ...rest
+    }: ColorPickerTriggerProps = $props();
 
     const context = getColorPickerContext();
     const selectedLabel = $derived.by(() => {
@@ -33,6 +33,8 @@
 </script>
 
 <Popover.Trigger
+    {...rest}
+    bind:element
     aria-label={triggerLabel}
     {variant}
     class={cn(

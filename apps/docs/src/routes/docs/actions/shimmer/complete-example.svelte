@@ -12,7 +12,7 @@
 <div class="flex flex-col items-start gap-4">
     {#if loading}
         <p role="status" class="text-sm text-foreground-muted">
-            <span class="inline-block" use:shimmer>Preparing your export…</span>
+            <span class="inline-block" {@attach shimmer}>Preparing your export…</span>
         </p>
     {:else}
         <p role="status" class="text-sm">Export ready. 128 records included.</p>

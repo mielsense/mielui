@@ -24,8 +24,8 @@
 </script>
 
 <div
-    data-ui="folder-card-cover"
     {...rest}
+    data-ui="folder-card-cover"
     class={cn(
         className,
         shapeClasses,

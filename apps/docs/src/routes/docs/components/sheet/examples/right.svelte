@@ -51,7 +51,7 @@
         Filters
         {#if activeCount > 0}
             <Badge variant="secondary">
-                <span use:numberShuffle={{ value: activeCount }}>{activeCount}</span>
+                <span {@attach numberShuffle({ value: activeCount })}>{activeCount}</span>
             </Badge>
         {/if}
     </Sheet.Trigger>
@@ -100,7 +100,7 @@
                 Apply filters
                 {#if activeCount > 0}
                     <Badge variant="secondary">
-                        <span use:numberShuffle={{ value: activeCount }}>{activeCount}</span>
+                        <span {@attach numberShuffle({ value: activeCount })}>{activeCount}</span>
                     </Badge>
                 {/if}
                 <Kbd shortcut="enter" />

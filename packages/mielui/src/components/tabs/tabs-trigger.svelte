@@ -51,7 +51,7 @@
             {...props}
             type="button"
             id={tabTriggerId(context.id, value)}
-            use:pressable
+            {@attach pressable}
             data-ui="tabs-trigger"
             data-value={value}
             class={cn(

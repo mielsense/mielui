@@ -34,7 +34,7 @@
     {#snippet children({ total })}
         <DataTable.Toolbar>
             <p class="text-sm font-medium">
-                <span use:numberShuffle={{ value: total }}>{total}</span>
+                <span {@attach numberShuffle({ value: total })}>{total}</span>
                 team members
             </p>
             <Button

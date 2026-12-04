@@ -17,6 +17,7 @@
 </script>
 
 <span
+    {...rest}
     data-ui="file-diff-line-number"
     data-tone={tone}
     aria-hidden="true"
@@ -25,7 +26,6 @@
         'w-full shrink-0 truncate pe-2 text-end tabular-nums select-none',
         toneClass
     )}
-    {...rest}
 >
     {value ?? ''}
 </span>

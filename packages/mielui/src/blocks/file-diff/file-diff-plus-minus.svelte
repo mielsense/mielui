@@ -12,17 +12,17 @@
 </script>
 
 <span
+    {...rest}
     data-ui="file-diff-plus-minus"
     class={cn(
         className,
         'flex shrink-0 items-center gap-2 font-mono text-[length:var(--font-size-label)] font-medium tabular-nums'
     )}
-    {...rest}
 >
     {#if resolvedAdditions > 0}
         <span
             class="text-[var(--mielui-success-text)]"
-            use:numberShuffle={{ value: resolvedAdditions, format: (value) => `+${Math.round(value)}` }}
+            {@attach numberShuffle({ value: resolvedAdditions, format: (value) => `+${Math.round(value)}` })}
         >
             +{resolvedAdditions}
         </span>
@@ -30,7 +30,7 @@
     {#if resolvedDeletions > 0}
         <span
             class="text-[var(--mielui-error-text)]"
-            use:numberShuffle={{ value: resolvedDeletions, format: (value) => `−${Math.round(value)}` }}
+            {@attach numberShuffle({ value: resolvedDeletions, format: (value) => `−${Math.round(value)}` })}
         >
             −{resolvedDeletions}
         </span>

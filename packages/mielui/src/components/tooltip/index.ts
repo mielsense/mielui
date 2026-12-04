@@ -26,7 +26,7 @@ export type TooltipProps = {
     children?: Snippet;
 };
 
-export type TooltipTriggerProps = ButtonOnlyProps & {
+export type TooltipTriggerProps = Omit<ButtonOnlyProps, 'id'> & {
     /**
      * Pressing the trigger also opens and closes the tooltip, for touch screens. The tooltip
      * stays its own, even inside a `Tooltip.Provider`.

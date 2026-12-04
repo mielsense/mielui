@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'markdown',
-    version: '1.1.2',
+    version: '1.1.3',
     visibility: 'public',
     description:
         'Safe GFM markdown renderer for dense agent output, with token-based rendering and Mielui code blocks.',

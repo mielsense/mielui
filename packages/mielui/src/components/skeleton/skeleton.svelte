@@ -1,6 +1,5 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { fromAction } from 'svelte/attachments';
     import { shimmer } from '../../actions/shimmer';
     import type { SkeletonProps } from '.';
 
@@ -17,7 +16,7 @@
 
 <!-- token-lint-disable-next-line -->
 <div
-    {@attach variant === 'shimmer' && fromAction(shimmer, () => undefined)}
+    {@attach variant === 'shimmer' && shimmer}
     data-ui="skeleton"
     data-variant={variant}
     {...rest}

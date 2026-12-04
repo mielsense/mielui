@@ -5,18 +5,30 @@
         onApple = () => {},
         onBanana = () => {},
         onCherry = () => {},
-        searchPlacement = 'trigger'
+        searchPlacement = 'trigger',
+        appearance = 'button',
+        disabled = false,
+        name,
+        onopen
     }: {
         onApple?: () => void;
         onBanana?: () => void;
         onCherry?: () => void;
         searchPlacement?: 'trigger' | 'menu';
+        appearance?: 'button' | 'input';
+        disabled?: boolean;
+        name?: string;
+        onopen?: () => void;
     } = $props();
 </script>
 
 <Combobox.Root>
     <Combobox.Trigger
         {searchPlacement}
+        {appearance}
+        {disabled}
+        {name}
+        {onopen}
         placeholder="Search fruits"
         data-testid="combobox-trigger"
     />

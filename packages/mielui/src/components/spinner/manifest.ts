@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'spinner',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description: 'An animated loading indicator that can resolve to a checkmark.',
     files: [

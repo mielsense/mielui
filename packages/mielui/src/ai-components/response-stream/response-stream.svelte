@@ -116,16 +116,16 @@
 
 <svelte:element
     this={as}
+    {...rest}
     bind:this={box}
     data-ui="response-stream"
     data-state={stream.state}
-    aria-live="polite"
+    aria-live={rest['aria-live'] ?? 'polite'}
     aria-busy={streaming || !stream.complete}
     class={cn(
         className,
         'block [font-weight:var(--font-weight-body)] whitespace-pre-wrap text-[length:var(--font-size-body)] leading-relaxed text-foreground'
     )}
-    {...rest}
 >
     {#if Scritto && !instant && !settled && stream.text.length <= 4000}
         <span aria-hidden="true" class="whitespace-normal">

@@ -49,7 +49,9 @@
                         <span aria-hidden="true">…</span>
                     {:else}
                         <span aria-hidden="true" class="tabular-nums">
-                            <span use:numberShuffle={{ value: Math.round(item().progress ?? 0) }}>
+                            <span
+                                {@attach numberShuffle({ value: Math.round(item().progress ?? 0) })}
+                            >
                                 {Math.round(item().progress ?? 0)}
                             </span>%
                         </span>

@@ -1,3 +1,5 @@
+import type { Attachment } from 'svelte/attachments';
+
 type RadioBinding = {
     readonly checked: boolean | undefined;
     readonly update: (checked: boolean) => void;
@@ -23,7 +25,13 @@ function syncGroup(node: HTMLInputElement) {
     }
 }
 
-export function radioChecked(node: HTMLInputElement, binding: RadioBinding) {
+export function radioChecked(binding: RadioBinding): Attachment<HTMLInputElement> {
+    return (node) => {
+        return attachRadioChecked(node, binding);
+    };
+}
+
+function attachRadioChecked(node: HTMLInputElement, binding: RadioBinding) {
     const root = node.getRootNode();
     let alive = true;
     let resetTimer: ReturnType<typeof setTimeout> | undefined;
@@ -68,20 +76,14 @@ export function radioChecked(node: HTMLInputElement, binding: RadioBinding) {
     root.addEventListener('reset', handleReset, true);
     syncAfterRender();
 
-    return {
-        update(next: RadioBinding) {
-            bindings.set(node, next);
-            syncAfterRender();
-        },
-        destroy() {
-            alive = false;
-            if (resetTimer !== undefined) {
-                clearTimeout(resetTimer);
-            }
-            bindings.delete(node);
-            root.removeEventListener('input', handleChange, true);
-            root.removeEventListener('change', handleChange, true);
-            root.removeEventListener('reset', handleReset, true);
+    return () => {
+        alive = false;
+        if (resetTimer !== undefined) {
+            clearTimeout(resetTimer);
         }
+        bindings.delete(node);
+        root.removeEventListener('input', handleChange, true);
+        root.removeEventListener('change', handleChange, true);
+        root.removeEventListener('reset', handleReset, true);
     };
 }

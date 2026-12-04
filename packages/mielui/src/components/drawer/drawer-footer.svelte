@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import type { DrawerRegionProps } from '.';
+    import type { DrawerFooterProps } from '.';
     import { getDrawerContext } from './context';
 
     let {
@@ -8,7 +8,7 @@
         children,
         class: className,
         ...rest
-    }: DrawerRegionProps = $props();
+    }: DrawerFooterProps = $props();
     const drawer = getDrawerContext();
 
     $effect(() => {

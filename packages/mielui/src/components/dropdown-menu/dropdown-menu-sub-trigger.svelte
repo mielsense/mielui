@@ -3,26 +3,9 @@
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { MenuSubTrigger } from '@ui-sdk/svelte/menu';
-    import type { Snippet } from 'svelte';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
+    import type { DropdownMenuSubTriggerProps } from '.';
     import { getDropdownMenuSubContext } from './context';
-
-    type SubTriggerProps = {
-        /** Additional classes for the element. */
-        class?: string;
-        /** Content rendered inside. */
-        children?: Snippet;
-        /** Bindable reference to the DOM element. */
-        element?: HTMLButtonElement | HTMLAnchorElement | undefined;
-        /** Called when it is clicked or activated. */
-        onclick?: (event: MouseEvent) => void;
-        /** Called immediately before this trigger opens its submenu. */
-        onopen?: () => void;
-        /** Inline styles for the element. */
-        style?: string;
-    } & Pick<HTMLButtonAttributes, 'disabled' | 'id' | 'aria-label'> &
-        Partial<Record<`data-${string}`, string | boolean | null>>;
 
     let {
         class: className,
@@ -31,7 +14,7 @@
         onopen,
         disabled,
         ...rest
-    }: SubTriggerProps = $props();
+    }: DropdownMenuSubTriggerProps = $props();
 
     const menu = getDropdownMenuSubContext();
 

@@ -56,8 +56,8 @@
     <div
         bind:this={viewport}
         popover="manual"
-        use:visualViewportBounds
-        use:persistentLayer
+        {@attach visualViewportBounds}
+        {@attach persistentLayer}
         class={viewportClass}
     >
         <div

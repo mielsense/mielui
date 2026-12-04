@@ -29,7 +29,7 @@
         {#if text?.rows}
             {text.rows(state.total)}
         {:else}
-            <span use:numberShuffle={{ value: state.total }}>{state.total}</span>
+            <span {@attach numberShuffle({ value: state.total })}>{state.total}</span>
             {state.total === 1 ? 'row' : 'rows'}
         {/if}
         {#if state.selected > 0}
@@ -37,7 +37,7 @@
             {#if text?.selected}
                 {text.selected(state.selected, state.total)}
             {:else}
-                <span use:numberShuffle={{ value: state.selected }}>{state.selected}</span>
+                <span {@attach numberShuffle({ value: state.selected })}>{state.selected}</span>
                 selected
             {/if}
         {/if}

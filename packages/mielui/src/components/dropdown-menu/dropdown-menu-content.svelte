@@ -1,16 +1,9 @@
 <script lang="ts">
     import { cn, dynamicWidth, travelingHighlight } from '@mielui/svelte/utils';
     import { MenuContent } from '@ui-sdk/svelte/menu';
-    import type { Snippet } from 'svelte';
-    import { overlaySurface } from '../_internal/surface';
-    import type { PopoverContentProps } from '../popover';
+    import { menuListClasses, menuPanelClasses, overlaySurface } from '../_internal/surface';
+    import type { DropdownMenuContentProps } from '.';
     import { getDropdownMenuContext } from './context';
-
-    type Props = {
-        children: Snippet;
-        class?: string;
-        dynamic?: boolean;
-    } & Omit<PopoverContentProps, 'children' | 'class' | 'surfaceClass'>;
 
     let {
         children,
@@ -22,7 +15,7 @@
         lockScroll = false,
         refElement,
         ...rest
-    }: Props = $props();
+    }: DropdownMenuContentProps = $props();
 
     const menu = getDropdownMenuContext();
     menu.content = {
@@ -50,16 +43,11 @@
     class={cn(
         className,
         overlaySurface(surface),
-        'mielui-popup mielui-motion-panel mielui-float-frame flex flex-col overflow-hidden text-sm text-foreground outline-none shadow-[var(--elevation-float)]',
-        'max-w-[min(var(--available-width,100vw),calc(100vw-calc(var(--spacing)*4)))] max-h-[min(var(--available-height,100vh),calc(100vh-calc(var(--spacing)*4)))]',
-        'min-w-[max(calc(var(--spacing)*48),var(--anchor-width,0px))]'
+        'min-w-[max(calc(var(--spacing)*48),var(--anchor-width,0px))]',
+        menuPanelClasses
     )}
 >
-    <div
-        use:travelingHighlight
-        use:dynamicWidth={{ enabled: dynamic }}
-        class="mielui-inset-surface flex min-h-0 flex-col overflow-auto overscroll-contain p-1 [&>*]:shrink-0 [&:has([data-destructive]:is(:hover,:focus-visible,[data-highlighted]))>.mielui-item-highlight]:bg-[var(--color-error-soft)]"
-    >
+    <div {@attach travelingHighlight()} {@attach dynamic && dynamicWidth()} class={menuListClasses}>
         {@render children?.()}
     </div>
 </MenuContent>

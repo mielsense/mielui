@@ -93,6 +93,7 @@
 </script>
 
 <div
+    {...rest}
     role={isTabbed ? 'tabpanel' : 'region'}
     aria-label={isTabbed ? undefined : (labels?.()?.code ?? 'Code')}
     id={panelId}
@@ -115,7 +116,6 @@
     )}
     style:transform={`translateX(calc(${shift} * var(--code-block-slide)))`}
     style:opacity={isActive ? '1' : '0'}
-    {...rest}
 >
     <div class="relative w-full overflow-x-auto">
         {#if copyPlacement === 'inline'}

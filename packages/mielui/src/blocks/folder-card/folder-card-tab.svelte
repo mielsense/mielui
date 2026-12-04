@@ -15,8 +15,8 @@
 </script>
 
 <div
-    data-ui="folder-card-tab"
     {...rest}
+    data-ui="folder-card-tab"
     class={cn(className, shapeClasses, 'flex flex-col gap-0.5 pt-3 pr-4 pb-2 pl-5')}
 >
     {@render children()}

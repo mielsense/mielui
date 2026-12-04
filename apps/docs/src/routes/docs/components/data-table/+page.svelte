@@ -44,6 +44,7 @@
         selectPage: 'Sélectionner les lignes de la page',
         summarySelected: (count) => \`\${count} choisies\`,
         sort: 'Trier',
+        reset: 'Réinitialiser',
         previous: 'Précédent',
         next: 'Suivant'
     };
@@ -305,11 +306,12 @@
         <Typography.H2 class="docs-section-heading">Labels</Typography.H2>
         <Typography.Text>
             Built-in text is English. Pass a DataTableLabels object to labels on Root to translate
-            or reword the empty and loading rows, the summary, pagination, sorting and the filter
-            editors and the filter button summaries. Text that depends on a count or a name is a
-            function that returns the whole phrase, so a translation can place the number anywhere:
-            rows receives the row count and selected receives the selected and total counts. Every
-            key is optional, and an omitted key keeps its English default.
+            or reword the empty and loading rows, the summary, pagination, sorting, the filter
+            editors, the filter button summaries and the reset button that clears every filter. Text
+            that depends on a count or a name is a function that returns the whole phrase, so a
+            translation can place the number anywhere: rows receives the row count and selected
+            receives the selected and total counts. Every key is optional, and an omitted key keeps
+            its English default.
         </Typography.Text>
         <CodeBlock code={labelsCode} lang="svelte" copy="overlay" />
     </section>

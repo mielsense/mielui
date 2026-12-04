@@ -1,6 +1,9 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { disclosureSlide } from '../../components/_internal/disclosure/slide';
+    import {
+        connectDisclosureContent,
+        disclosureSlide
+    } from '../../components/_internal/disclosure';
     import type { ReasoningContentProps } from '.';
     import { getReasoningContext } from './context';
 
@@ -14,36 +17,21 @@
         ...rest
     }: ReasoningContentProps = $props();
     const reasoning = getReasoningContext();
-    const unregister = reasoning.registerContent();
-    let transitionRevision = 0;
-
-    $effect(() => {
-        return unregister;
+    const transitions = connectDisclosureContent({
+        disclosure: reasoning,
+        get onintrostart() {
+            return onintrostart;
+        },
+        get onintroend() {
+            return onintroend;
+        },
+        get onoutrostart() {
+            return onoutrostart;
+        },
+        get onoutroend() {
+            return onoutroend;
+        }
     });
-
-    type TransitionEvent = CustomEvent<null> & {
-        currentTarget: EventTarget & HTMLDivElement;
-    };
-
-    function handleIntroStart(event: TransitionEvent) {
-        transitionRevision = reasoning.transitionStart(true);
-        onintrostart?.(event);
-    }
-
-    function handleIntroEnd(event: TransitionEvent) {
-        reasoning.transitionComplete(true, transitionRevision);
-        onintroend?.(event);
-    }
-
-    function handleOutroStart(event: TransitionEvent) {
-        transitionRevision = reasoning.transitionStart(false);
-        onoutrostart?.(event);
-    }
-
-    function handleOutroEnd(event: TransitionEvent) {
-        reasoning.transitionComplete(false, transitionRevision);
-        onoutroend?.(event);
-    }
 </script>
 
 {#if reasoning.open}
@@ -54,10 +42,10 @@
         inert={!reasoning.open}
         aria-hidden={!reasoning.open}
         transition:disclosureSlide
-        onintrostart={handleIntroStart}
-        onintroend={handleIntroEnd}
-        onoutrostart={handleOutroStart}
-        onoutroend={handleOutroEnd}
+        onintrostart={transitions.onintrostart}
+        onintroend={transitions.onintroend}
+        onoutrostart={transitions.onoutrostart}
+        onoutroend={transitions.onoutroend}
         class={cn(
             className,
             'mt-1 overflow-hidden border-s-[length:var(--border-size)] border-border ps-3 [font-size:var(--font-size-body)] leading-relaxed text-foreground-muted'

@@ -5,7 +5,8 @@ import type {
     HTMLFieldsetAttributes,
     HTMLFormAttributes,
     HTMLInputAttributes,
-    HTMLTextareaAttributes
+    HTMLTextareaAttributes,
+    MouseEventHandler
 } from 'svelte/elements';
 import Root from './question.svelte';
 import Actions from './question-actions.svelte';
@@ -178,8 +179,8 @@ export type QuestionActionsProps = {
 export type QuestionActionProps = {
     /** Content rendered inside. */
     children?: Snippet;
-    /** Called when it is clicked or activated. */
-    onclick?: (event: MouseEvent) => void;
+    /** Called when it is clicked or activated, before the question cancels. */
+    onclick?: MouseEventHandler<HTMLButtonElement>;
 } & Omit<HTMLButtonAttributes, 'children' | 'onclick' | 'type'>;
 
 export type QuestionSubmitProps = {

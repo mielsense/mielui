@@ -1,8 +1,7 @@
 import { createContext } from '@mielui/svelte/utils';
-import type { ContextMenuState } from '.';
 
 export type ContextMenuContext = {
-    state: ContextMenuState;
+    readonly checkedItems: Map<string, boolean>;
 };
 
 const { set: setContextMenuContext, get: getContextMenuContext } =

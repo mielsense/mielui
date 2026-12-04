@@ -5,6 +5,7 @@
     import { SelectTrigger } from '@ui-sdk/svelte/select';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
+    import { inheritsVariantText } from '../button/variants';
     import type { SelectTriggerProps } from '.';
     import { getSelectContext } from './context';
     import SelectValue from './select-value.svelte';
@@ -21,9 +22,7 @@
         disabled,
         ...rest
     }: SelectTriggerProps = $props();
-    const inheritsText = $derived(
-        variant === 'primary' || variant === 'destructive' || variant === 'glow'
-    );
+    const inheritsText = $derived(inheritsVariantText(variant));
     const labelledBy = $derived(
         rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : `${context.id}-value`)
     );

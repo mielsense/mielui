@@ -1,5 +1,5 @@
 import { tick } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SelectFixture from '../../fixtures/SelectFixture.svelte';
@@ -189,5 +189,34 @@ describe('Select -- trigger text', () => {
         await page.getByRole('option', { name: 'Europe' }).click();
 
         await expect.element(trigger).toHaveTextContent('United States, Europe');
+    });
+});
+
+describe('Select -- value changes', () => {
+    it('reports the chosen value in a single select', async () => {
+        const onSingleChange = vi.fn();
+        render(SelectTextLabelFixture, { onSingleChange });
+        await flush();
+
+        await page.getByRole('combobox', { name: 'Region' }).click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        expect(onSingleChange).toHaveBeenCalledTimes(1);
+        expect(onSingleChange).toHaveBeenCalledWith('eu');
+    });
+
+    it('reports every chosen value in a multiple select', async () => {
+        const onMultipleChange = vi.fn();
+        render(SelectTextLabelFixture, {
+            type: 'multiple',
+            onMultipleChange
+        });
+        await flush();
+
+        await page.getByRole('combobox', { name: 'Region' }).click();
+        await page.getByRole('option', { name: 'United States' }).click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        expect(onMultipleChange).toHaveBeenLastCalledWith(['us', 'eu']);
     });
 });

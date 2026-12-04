@@ -5,10 +5,11 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *
  * 2.0.1 -- the SkeletonSwap sweep pauses while hidden, offscreen, or in a background tab.
  * 2.1.0 -- SkeletonSwap takes `labels` for its arrival announcement.
+ * 2.1.1 -- the sweep runs through an attachment instead of `fromAction`.
  */
 export const manifest: Manifest = {
     name: 'skeleton',
-    version: '2.1.0',
+    version: '2.1.1',
     visibility: 'public',
     description:
         'Static loading placeholder and a delayed, minimum-visible swap into real content.',

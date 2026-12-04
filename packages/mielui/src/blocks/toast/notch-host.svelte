@@ -204,8 +204,8 @@
                 {#if labels?.count}
                     {labels.count(index + 1, toasts.length)}
                 {:else}
-                    <span use:numberShuffle={{ value: index + 1 }}>{index + 1}</span>
-                    of<span use:numberShuffle={{ value: toasts.length }}>
+                    <span {@attach numberShuffle({ value: index + 1 })}>{index + 1}</span>
+                    of<span {@attach numberShuffle({ value: toasts.length })}>
                         {toasts.length}
                     </span>
                 {/if}

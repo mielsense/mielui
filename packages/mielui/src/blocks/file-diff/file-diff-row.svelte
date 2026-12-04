@@ -58,6 +58,7 @@
 </script>
 
 <div
+    {...rest}
     data-ui="file-diff-row"
     data-type={type}
     class={cn(
@@ -67,7 +68,6 @@
         type === 'add' && 'bg-success-soft',
         type === 'remove' && 'bg-error-soft'
     )}
-    {...rest}
 >
     {#if showLineNumbers}
         <span class="flex min-w-0 items-stretch py-0.5 ps-3">

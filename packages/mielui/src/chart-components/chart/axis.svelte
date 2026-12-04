@@ -59,7 +59,7 @@
     data-ui={`chart-${axis}-axis`}
     class={cn(className, 'fill-foreground-muted text-xs tabular-nums')}
 >
-    {#each values as value, index}
+    {#each values as value, index (value)}
         {#if index % stride === 0}
             <text
                 x={axis === 'x' ? offset(value) : -10}

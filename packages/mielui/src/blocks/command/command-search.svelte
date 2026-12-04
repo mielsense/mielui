@@ -2,6 +2,7 @@
     import { Search01Icon as Search } from '@hugeicons/core-free-icons';
     import { cn } from '@mielui/svelte/utils';
     import { CommandInput } from '@ui-sdk/svelte/command';
+    import { onDestroy } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { CommandSearchProps } from '.';
     import { findCommandLabels, getCommandContext } from './context';
@@ -18,14 +19,17 @@
 
     const controller = getCommandContext();
     const labels = findCommandLabels();
+    const detachSearch = controller.attachSearch({
+        get threshold() {
+            return threshold;
+        }
+    });
 
     let spoken = $state('');
 
     const resultCount = $derived(controller.navigable.length);
 
-    $effect(() => {
-        controller.threshold = threshold;
-    });
+    onDestroy(detachSearch);
 
     function defaultAvailable(count: number) {
         if (count === 0) {

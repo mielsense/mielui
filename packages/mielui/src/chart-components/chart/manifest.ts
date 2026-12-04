@@ -1,7 +1,7 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 export const manifest: Manifest = {
     name: 'chart',
-    version: '1.1.0',
+    version: '1.1.1',
     visibility: 'public',
     description: 'Composable animated bar, line, and area charts built on LayerChart.',
     files: [

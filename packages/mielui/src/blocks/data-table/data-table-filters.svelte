@@ -122,7 +122,7 @@
     {/each}
     {#if visible.length > 0}
         <Button variant="ghost" size="md" onclick={reset}>
-            Reset<HugeiconsIcon icon={Cancel01Icon} size={14} />
+            {labels?.()?.reset ?? 'Reset'}<HugeiconsIcon icon={Cancel01Icon} size={14} />
         </Button>
     {/if}
 </div>

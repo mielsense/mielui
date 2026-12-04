@@ -5,14 +5,13 @@
 
     let {
         children,
-        type = 'single',
-        value = $bindable(type === 'multiple' ? [] : ''),
+        value = $bindable(),
         name,
         disabled = false,
         required = false,
         open = $bindable(false),
-        onValueChange,
-        onOpenChange
+        onOpenChange,
+        ...selection
     }: SelectProps = $props();
     const singleValue = $derived(typeof value === 'string' ? value : '');
     const multipleValue = $derived(Array.isArray(value) ? value : []);
@@ -39,20 +38,20 @@
     function updateSingle(next: string | null) {
         const nextValue = next ?? '';
         value = nextValue;
-        if (type === 'single') {
-            (onValueChange as ((value: string) => void) | undefined)?.(nextValue);
+        if (selection.type !== 'multiple') {
+            selection.onValueChange?.(nextValue);
         }
     }
 
     function updateMultiple(next: string[]) {
         value = next;
-        if (type === 'multiple') {
-            (onValueChange as ((value: string[]) => void) | undefined)?.(next);
+        if (selection.type === 'multiple') {
+            selection.onValueChange?.(next);
         }
     }
 </script>
 
-{#if type === 'multiple'}
+{#if selection.type === 'multiple'}
     <SelectPrimitive
         multiple
         value={multipleValue}

@@ -15,7 +15,7 @@
         aria-hidden="true"
         class="absolute inset-x-8 inset-y-7 -z-10 flex items-end gap-3 border-b border-border/50 pb-3 opacity-45"
     >
-        {#each heights as height}
+        {#each heights as height, index (index)}
             <div class="flex-1" style:height={`${height}%`}>
                 <Skeleton
                     variant={loading && chart.motion && chart.animation !== 'none' ? 'shimmer' : 'default'}

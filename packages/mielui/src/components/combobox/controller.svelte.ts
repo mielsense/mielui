@@ -21,6 +21,15 @@ type ComboboxContentSettings = {
     readonly lockScroll: boolean;
 };
 
+type ComboboxTriggerSettings = {
+    readonly searchPlacement: 'trigger' | 'menu';
+    readonly threshold: number;
+    readonly appearance: 'button' | 'input';
+    readonly disabled: boolean;
+    readonly name: string | undefined;
+    readonly onopen: (() => void) | undefined;
+};
+
 type ControllerOptions = {
     value: string | string[] | undefined;
     readonly multiple: boolean;
@@ -32,12 +41,7 @@ type ControllerOptions = {
 export function createComboboxController(options: ControllerOptions) {
     const items = new SvelteSet<RegisteredComboboxItem>();
     let query = $state('');
-    let searchPlacement = $state<'trigger' | 'menu'>('trigger');
-    let appearance = $state<'button' | 'input'>('button');
-    let threshold = $state(0.28);
     let activeValue = $state<string | undefined>();
-    let disabled = $state(false);
-    let name = $state<string | undefined>();
     let anchor = $state<HTMLElement | null>(null);
     let trigger = $state<HTMLElement | null>(null);
     let input = $state<HTMLInputElement | null>(null);
@@ -45,7 +49,14 @@ export function createComboboxController(options: ControllerOptions) {
         allowClickOutside: true,
         lockScroll: true
     });
-    let beforeOpen: (() => void) | undefined;
+    let triggerSettings = $state.raw<ComboboxTriggerSettings>({
+        searchPlacement: 'trigger',
+        threshold: 0.28,
+        appearance: 'button',
+        disabled: false,
+        name: undefined,
+        onopen: undefined
+    });
     let lastFilter:
         | {
               index: Fuse<ComboboxEntry>;
@@ -55,6 +66,9 @@ export function createComboboxController(options: ControllerOptions) {
         | undefined;
     let returnFocus = true;
 
+    const searchPlacement = $derived(triggerSettings.searchPlacement);
+    const appearance = $derived(triggerSettings.appearance);
+    const threshold = $derived(triggerSettings.threshold);
     const entries = $derived(
         Array.from(items).map(
             (item): ComboboxEntry => ({
@@ -148,7 +162,7 @@ export function createComboboxController(options: ControllerOptions) {
     }
 
     function prepareOpen(byTyping: boolean) {
-        beforeOpen?.();
+        triggerSettings.onopen?.();
         returnFocus = true;
         if (byTyping) {
             return;
@@ -212,20 +226,11 @@ export function createComboboxController(options: ControllerOptions) {
         get searchPlacement() {
             return searchPlacement;
         },
-        set searchPlacement(value) {
-            searchPlacement = value;
-        },
         get threshold() {
             return threshold;
         },
-        set threshold(value) {
-            threshold = value;
-        },
         get appearance() {
             return appearance;
-        },
-        set appearance(value) {
-            appearance = value;
         },
         get activeValue() {
             return activeValue;
@@ -256,16 +261,10 @@ export function createComboboxController(options: ControllerOptions) {
             return bestMatch;
         },
         get disabled() {
-            return disabled;
-        },
-        set disabled(value: boolean) {
-            disabled = value;
+            return triggerSettings.disabled;
         },
         get name() {
-            return name;
-        },
-        set name(value: string | undefined) {
-            name = value;
+            return triggerSettings.name;
         },
         get anchor() {
             return anchor;
@@ -294,8 +293,8 @@ export function createComboboxController(options: ControllerOptions) {
         get placement() {
             return options.placement;
         },
-        set beforeOpen(value: (() => void) | undefined) {
-            beforeOpen = value;
+        set triggerSettings(value: ComboboxTriggerSettings) {
+            triggerSettings = value;
         },
         matches(value: string) {
             return !ranking || ranking.scores.has(value);

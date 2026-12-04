@@ -7,12 +7,12 @@
 </script>
 
 <div
+    {...rest}
     data-ui="code-block-actions"
     class={cn(
         className,
         'ms-auto flex items-center gap-0.5 text-[var(--color-foreground-muted)]'
     )}
-    {...rest}
 >
     {@render children?.()}
     {#if copy}

@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'conversation',
-    version: '1.1.1',
+    version: '1.1.2',
     visibility: 'public',
     description: 'Auto-following conversation transcript with empty and jump-to-latest states.',
     files: [

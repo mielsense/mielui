@@ -113,6 +113,7 @@
 </script>
 
 <div
+    {...rest}
     bind:this={element}
     data-ui="code-block"
     class={cn(
@@ -121,7 +122,6 @@
         // token-lint-disable-next-line no-literal-length: code-block geometry contract
         '[--mielui-plate-radius:calc(min(var(--radius-xl),var(--radius-control)+var(--spacing)+var(--border-size))*var(--mielui-squircle,1))] [--code-block-gutter:var(--color-foreground-muted)] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] [--code-block-line-height:1.7] [--code-block-max-height:min(32rem,70vh)] [--code-block-slide:1.25rem]'
     )}
-    {...rest}
 >
     <Tabs.Root bind:value variant="ghost" class="contents">
         {#if isHighLevel}

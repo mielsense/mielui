@@ -1,3 +1,4 @@
+import { useReducedMotion } from '@humanspeak/svelte-motion';
 import { onDestroy, tick, untrack } from 'svelte';
 import type { ReorderListLabels } from '.';
 
@@ -24,7 +25,7 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
     let grabbed = $state<string>();
     let dragging = $state<string>();
     let spoken = $state('');
-    let reduced = $state(false);
+    const reducedMotion = useReducedMotion();
     let snapshot: T[] | undefined;
     let gestureOrder: string[] | undefined;
     let pointerSession:
@@ -43,22 +44,6 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
 
     onDestroy(() => {
         clearPointerSession();
-    });
-
-    $effect(() => {
-        if (typeof window.matchMedia !== 'function') {
-            return;
-        }
-        const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const update = () => {
-            reduced = query.matches;
-        };
-        update();
-        query.addEventListener('change', update);
-
-        return () => {
-            query.removeEventListener('change', update);
-        };
     });
 
     $effect(() => {
@@ -160,7 +145,7 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
         if (listElement?.hasPointerCapture?.(session.pointerId)) {
             listElement.releasePointerCapture?.(session.pointerId);
         }
-        if (settle && !reduced) {
+        if (settle && !reducedMotion.current) {
             session.node.style.removeProperty('transition-property');
             void session.node.offsetWidth;
         }
@@ -389,7 +374,7 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
         pointerdown: startPointer,
         cancel,
         get reduced() {
-            return reduced;
+            return reducedMotion.current;
         },
         get spoken() {
             return spoken;
