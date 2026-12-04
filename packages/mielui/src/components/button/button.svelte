@@ -1,12 +1,10 @@
 <script lang="ts">
     import { cn, pressable } from '@mielui/svelte/utils';
     import type { Snippet } from 'svelte';
-    import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
     import type { ButtonProps, ButtonStatus } from '.';
     import { button } from './variants';
 
     let {
-        href,
         variant = 'primary',
         children,
         class: className,
@@ -22,7 +20,6 @@
         onclick,
         onkeydown,
         tabindex,
-        type,
         ...rest
     }: ButtonProps = $props();
 
@@ -61,7 +58,11 @@
         return pending ? (tabindex ?? 0) : tabindex;
     });
 
-    function activate(event: MouseEvent) {
+    function activate(
+        event: MouseEvent & {
+            currentTarget: EventTarget & (HTMLButtonElement | HTMLAnchorElement);
+        }
+    ) {
         if (pending || unavailable) {
             event.preventDefault();
             event.stopPropagation();
@@ -134,14 +135,15 @@
     {/if}
 {/snippet}
 
-{#if href !== undefined}
+{#if rest.href !== undefined}
+    {@const { href, type, ...anchorRest } = rest}
     <a
-        bind:this={element as HTMLAnchorElement}
-        use:pressable
+        bind:this={element}
+        {@attach pressable}
         href={pending || unavailable ? undefined : href}
         role={pending || unavailable ? 'link' : undefined}
         tabindex={anchorTabindex}
-        type={type as HTMLAnchorAttributes['type']}
+        {type}
         data-ui="button"
         data-variant={unstyled ? undefined : variant}
         data-size={size}
@@ -150,32 +152,33 @@
         aria-busy={pending || undefined}
         aria-disabled={pending || unavailable || undefined}
         onclick={activate}
-        onkeydown={(e) => {
-            onkeydown?.(e);
-            if (e.defaultPrevented) {
+        onkeydown={(event) => {
+            onkeydown?.(event);
+            if (event.defaultPrevented) {
                 return;
             }
-            if ((pending || unavailable) && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
+            if ((pending || unavailable) && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
                 return;
             }
             if (
-                (e.code === 'Space' || e.key === ' ') &&
-                e.currentTarget.matches(':focus-visible')
+                (event.code === 'Space' || event.key === ' ') &&
+                event.currentTarget.matches(':focus-visible')
             ) {
-                e.preventDefault();
-                e.currentTarget.click();
+                event.preventDefault();
+                event.currentTarget.click();
             }
         }}
-        {...rest as HTMLAnchorAttributes}
+        {...anchorRest}
     >
         {@render content()}
     </a>
 {:else}
+    {@const { type, ...buttonRest } = rest}
     <button
-        bind:this={element as HTMLButtonElement}
-        use:pressable
-        type={(type as HTMLButtonAttributes['type']) ?? 'button'}
+        bind:this={element}
+        {@attach pressable}
+        type={type ?? 'button'}
         data-ui="button"
         data-variant={unstyled ? undefined : variant}
         data-size={size}
@@ -187,7 +190,7 @@
         {onkeydown}
         {tabindex}
         {disabled}
-        {...rest as HTMLButtonAttributes}
+        {...buttonRest}
     >
         {@render content()}
     </button>

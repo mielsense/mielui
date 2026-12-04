@@ -6,9 +6,9 @@
 </script>
 
 <div
+    {...rest}
     data-ui="code-block-header"
     class={cn(className, 'flex w-full flex-row items-center gap-2 p-1')}
-    {...rest}
 >
     {@render children?.()}
 </div>

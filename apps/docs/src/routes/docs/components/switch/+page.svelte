@@ -53,7 +53,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Bind `checked` to read or set the state. `label` names the switch and toggles it when clicked, and `description` is announced with it. Without a visible label, pass `aria-label`. Set `name` and `value` to include the switch in a form submission while it is on."}
+                text={"Bind `checked` to read or set the state, or pass `onCheckedChange` to hear about each change. `label` names the switch and toggles it when clicked, and `description` is announced with it. Without a visible label, pass `aria-label`. Set `name` and `value` to include the switch in a form submission while it is on."}
             />
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />

@@ -66,16 +66,11 @@ describe('ColorPicker -- channel formats', () => {
         render(ColorPickerFixture, { value: '#ff0000' });
         await flush();
         await openPicker();
-        expect(
-            document.querySelectorAll('[data-ui="color-picker-channels"] [role="slider"]')
-        ).toHaveLength(3);
-        expect(
-            document
-                .querySelector<HTMLInputElement>(
-                    '[data-ui="color-picker-channels"] [role="slider"]'
-                )
-                ?.getAttribute('aria-valuemax')
-        ).toBe('360');
+        const channels = document.querySelectorAll<HTMLInputElement>(
+            '[data-ui="color-picker-channels"] input[type="range"]'
+        );
+        expect(channels).toHaveLength(3);
+        expect(channels[0]?.max).toBe('360');
     });
 
     it('renders RGB channels when format="rgb"', async () => {
@@ -83,10 +78,10 @@ describe('ColorPicker -- channel formats', () => {
         await flush();
         await openPicker();
         const channels = document.querySelectorAll<HTMLInputElement>(
-            '[data-ui="color-picker-channels"] [role="slider"]'
+            '[data-ui="color-picker-channels"] input[type="range"]'
         );
         expect(channels).toHaveLength(3);
-        expect(channels[0]?.getAttribute('aria-valuemax')).toBe('255');
+        expect(channels[0]?.max).toBe('255');
     });
 });
 

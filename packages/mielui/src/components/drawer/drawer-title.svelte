@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Drawer as Primitive } from 'vaul-svelte';
+    import { DrawerTitle } from '@ui-sdk/svelte/drawer';
     import { titleClasses } from '../typography/variants';
     import type { DrawerTitleProps } from '.';
 
@@ -12,11 +12,15 @@
     }: DrawerTitleProps = $props();
 </script>
 
-<Primitive.Title
-    {...rest}
-    bind:ref={element}
-    data-ui="drawer-title"
-    class={cn(className, titleClasses)}
->
-    {@render children?.()}
-</Primitive.Title>
+<DrawerTitle {...rest}>
+    {#snippet render({ props })}
+        <h2
+            {...props}
+            bind:this={element}
+            data-ui="drawer-title"
+            class={cn(className, titleClasses)}
+        >
+            {@render children?.()}
+        </h2>
+    {/snippet}
+</DrawerTitle>

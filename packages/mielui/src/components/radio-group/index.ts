@@ -1,6 +1,6 @@
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
-import type { HTMLInputAttributes } from 'svelte/elements';
+import type { HTMLButtonAttributes } from 'svelte/elements';
 import Root from './radio-group.svelte';
 import Item from './radio-group-item.svelte';
 
@@ -33,13 +33,10 @@ export type RadioGroupItemProps = {
     /** Id of the element. */
     id?: string;
 } & DefaultProps &
-    Omit<HTMLInputAttributes, 'type' | 'value' | 'name' | 'checked'>;
+    Omit<HTMLButtonAttributes, 'type' | 'value' | 'name' | 'children'>;
 
 export type RadioGroupContext = {
-    readonly name: string | undefined;
     readonly disabled: boolean;
-    isSelected: (value: string) => boolean;
-    setValue: (value: string) => void;
 };
 
 export { Item, Root };

@@ -1,18 +1,8 @@
 <script lang="ts">
-    import { cn, type WithElement } from '@mielui/svelte/utils';
-    import { DateRangePicker as DatePickerPrimitive } from 'bits-ui';
-    import { dateLabelClasses } from '../date-picker/variants';
+    import type { ComponentProps } from 'svelte';
+    import Label from '../date-picker/date-picker-label.svelte';
 
-    let {
-        class: className,
-        element = $bindable(null),
-        ...rest
-    }: WithElement<DatePickerPrimitive.LabelProps> = $props();
+    let { element = $bindable(null), ...rest }: ComponentProps<typeof Label> = $props();
 </script>
 
-<DatePickerPrimitive.Label
-    {...rest}
-    bind:ref={element}
-    data-ui="date-range-picker-label"
-    class={cn(className, dateLabelClasses)}
-/>
+<Label {...rest} bind:element data-ui="date-range-picker-label" />

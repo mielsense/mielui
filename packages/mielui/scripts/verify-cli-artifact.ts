@@ -64,12 +64,12 @@ async function writeCliConsumer(cwd: string, tarball: string) {
                     '@mielui/svelte': `file:${tarball}`,
                     svelte: versions.svelte,
                     tailwindcss: versions.tailwindcss,
-                    '@floating-ui/dom': '^1.7.6',
+                    '@ui-sdk/core': '0.1.0-beta.24',
+                    '@ui-sdk/svelte': '0.1.0-beta.24',
                     '@hugeicons/core-free-icons': '^4.3.0',
                     cnfast: '^0.0.8',
                     'fuse.js': '^7.1.0',
                     'highlight.js': '^11.11.1',
-                    'tailwind-merge': '^3.6.0',
                     'tailwind-variants': '^3.2.2'
                 },
                 devDependencies: {

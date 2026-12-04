@@ -8,12 +8,12 @@
 </script>
 
 <div
+    {...rest}
     data-ui="tool-input"
     class={cn(
         className,
         'flex flex-col gap-1 rounded-[var(--radius-md)] bg-secondary/50 px-2.5 py-2 [&:has(+[data-ui=tool-output])]:rounded-b-none'
     )}
-    {...rest}
 >
     <span class="text-xs [font-weight:var(--font-weight-label)] text-foreground-muted">
         {label ?? labels?.()?.input ?? 'Input'}

@@ -1,3 +1,5 @@
+import type { ButtonProps } from '@mielui/svelte/components/button';
+import type { DialogContentProps } from '@mielui/svelte/components/dialog';
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
@@ -14,8 +16,6 @@ import Trigger from './command-trigger.svelte';
 export type CommandItem = {
     id: string;
     name: string;
-    callback: (() => void) | undefined;
-    ref: HTMLButtonElement | HTMLAnchorElement | undefined;
     disabled: boolean;
 };
 
@@ -48,10 +48,25 @@ export type CommandProps = {
     children?: Snippet;
 };
 
+export type CommandTriggerProps = ButtonProps;
+
+export type CommandContentProps = Pick<DialogContentProps, 'surface' | 'allowClickOutside'> &
+    DefaultProps;
+
+export type CommandGroupProps = DefaultProps & {
+    /**
+     * Names the group. Shown above its items while the search is empty, and always its accessible
+     * name.
+     */
+    heading: string;
+};
+
+export type CommandSeparatorProps = DefaultProps;
+
 export type CommandItemProps = {
     /** Text the search matches. */
     name?: string;
-    /** Identifier for the item when names repeat. */
+    /** Text the search matches instead of `name`, when both are set. */
     value?: string;
     /** Called when the item is chosen. */
     callback?: () => void;
@@ -87,7 +102,6 @@ export type CommandState = {
     results: CommandItem[];
     searchContent: string;
     activeId: string | undefined;
-    itemsVersion: number;
 };
 
 export { Content, Group, Header, Item, Results, Root, Search, Separator, Trigger };

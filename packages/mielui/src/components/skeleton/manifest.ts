@@ -5,10 +5,11 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *
  * 2.0.1 -- the SkeletonSwap sweep pauses while hidden, offscreen, or in a background tab.
  * 2.1.0 -- SkeletonSwap takes `labels` for its arrival announcement.
+ * 2.1.1 -- the sweep runs through an attachment instead of `fromAction`.
  */
 export const manifest: Manifest = {
     name: 'skeleton',
-    version: '2.1.0',
+    version: '2.1.1',
     visibility: 'public',
     description:
         'Static loading placeholder and a delayed, minimum-visible swap into real content.',
@@ -18,7 +19,7 @@ export const manifest: Manifest = {
         'components/skeleton/delayed-presence.svelte.ts',
         'components/skeleton/index.ts',
         'components/skeleton/manifest.ts',
-        'actions/shimmer/index.ts'
+        'attachments/shimmer/index.ts'
     ],
     components: ['_internal/utils'],
     shared: [
@@ -28,7 +29,6 @@ export const manifest: Manifest = {
         'transition'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

@@ -1,7 +1,7 @@
 import * as FileDiff from '@mielui/svelte/components/file-diff';
 import { highlight } from '@mielui/svelte/components/file-diff/highlight';
 import { render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import FileDiffTopBarFixture from '../../fixtures/FileDiffTopBarFixture.svelte';
 
 describe('FileDiff highlighting', () => {
@@ -31,16 +31,20 @@ describe('FileDiff highlighting', () => {
         expect(highlight('const t = 1;', 'ts')).toContain('hljs-keyword');
     });
 
-    it('scopes Python call names and operators like code-block', () => {
-        const html = highlight('total = compute(items) + 1', 'python');
+    it('scopes Python call names and operators like code-block', async () => {
+        await vi.waitFor(() => {
+            const html = highlight('total = compute(items) + 1', 'python');
 
-        expect(html).toContain('hljs-title function_');
-        expect(html).toContain('hljs-operator');
+            expect(html).toContain('hljs-title function_');
+            expect(html).toContain('hljs-operator');
+        });
     });
 
-    it('highlights newly supported languages', () => {
-        expect(highlight('FROM node:22', 'dockerfile')).toContain('hljs-keyword');
-        expect(highlight('+ added', 'diff')).toContain('hljs-addition');
+    it('highlights newly supported languages', async () => {
+        await vi.waitFor(() => {
+            expect(highlight('FROM node:22', 'dockerfile')).toContain('hljs-keyword');
+            expect(highlight('+ added', 'diff')).toContain('hljs-addition');
+        });
     });
 });
 

@@ -39,16 +39,16 @@ describe('travelingHighlight', () => {
         Object.defineProperty(active, 'getBoundingClientRect', { value: () => rect(0, 40) });
         surface.append(selected, active);
         document.body.append(surface);
-        const action = travelingHighlight(surface);
+        const detach = travelingHighlight()(surface);
         await settle();
         expect(
             surface.querySelector<HTMLElement>('.mielui-item-highlight')?.style.transform
         ).toContain('40px');
-        action.destroy?.();
+        detach?.();
     });
 
     it('still mounts on a coarse-pointer device', async () => {
-        // Skipping the action on touch would drop the highlight entirely on a
+        // Skipping the attachment on touch would drop the highlight entirely on a
         // hybrid machine, including for keyboard focus.
         vi.stubGlobal(
             'matchMedia',
@@ -63,12 +63,12 @@ describe('travelingHighlight', () => {
         surface.append(active);
         document.body.append(surface);
 
-        const action = travelingHighlight(surface);
+        const detach = travelingHighlight()(surface);
         await settle();
 
         expect(surface.querySelector('.mielui-item-highlight')).not.toBeNull();
         expect(surface.classList.contains('mielui-collection-surface')).toBe(true);
-        action.destroy?.();
+        detach?.();
     });
 
     it('follows keyboard focus but not touch pointers', async () => {
@@ -84,7 +84,7 @@ describe('travelingHighlight', () => {
         surface.append(first, second);
         document.body.append(surface);
 
-        const action = travelingHighlight(surface);
+        const detach = travelingHighlight()(surface);
         await settle();
 
         second.dispatchEvent(
@@ -100,7 +100,7 @@ describe('travelingHighlight', () => {
         expect(
             surface.querySelector<HTMLElement>('.mielui-item-highlight')?.style.transform
         ).toContain('60px');
-        action.destroy?.();
+        detach?.();
     });
 
     it('keeps a nested collection from moving its parent highlight', async () => {
@@ -118,16 +118,16 @@ describe('travelingHighlight', () => {
         nested.append(nestedItem);
         parent.append(parentItem, nested);
         document.body.append(parent);
-        const parentAction = travelingHighlight(parent);
-        const nestedAction = travelingHighlight(nested);
+        const detachParent = travelingHighlight()(parent);
+        const detachNested = travelingHighlight()(nested);
         await settle();
         nestedItem.dispatchEvent(new Event('pointermove', { bubbles: true }));
         await settle();
         expect(
             parent.querySelector<HTMLElement>(':scope > .mielui-item-highlight')?.style.transform
         ).toContain('10px');
-        parentAction.destroy?.();
-        nestedAction.destroy?.();
+        detachParent?.();
+        detachNested?.();
     });
 
     it('does not re-observe elements after each resize notification', async () => {
@@ -156,11 +156,11 @@ describe('travelingHighlight', () => {
         surface.append(active);
         document.body.append(surface);
 
-        const action = travelingHighlight(surface);
+        const detach = travelingHighlight()(surface);
         await settle();
 
         expect(observeCalls).toBe(2);
-        action.destroy?.();
+        detach?.();
     });
 
     it('still highlights the active item when traveling is off', async () => {
@@ -177,14 +177,14 @@ describe('travelingHighlight', () => {
         Object.defineProperty(active, 'getBoundingClientRect', { value: () => rect(0, 40) });
         surface.append(selected, active);
         document.body.append(surface);
-        const action = travelingHighlight(surface);
+        const detach = travelingHighlight()(surface);
         await settle();
         const highlight = surface.querySelector<HTMLElement>('.mielui-item-highlight');
         expect(highlight).toBeTruthy();
         expect(highlight?.style.opacity).toBe('1');
         expect(highlight?.style.transform).toContain('40px');
         expect(highlight?.getAttribute('data-ready')).toBeNull();
-        action.destroy?.();
+        detach?.();
         document.documentElement.style.removeProperty('--mielui-traveling-highlight');
     });
 });

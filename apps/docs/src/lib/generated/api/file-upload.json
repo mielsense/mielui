@@ -2813,7 +2813,7 @@
             806,
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
@@ -2902,11 +2902,11 @@
             887,
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             888,
@@ -3357,7 +3357,7 @@
             806,
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
@@ -3446,11 +3446,11 @@
             887,
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             888,
@@ -4835,7 +4835,7 @@
             806,
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
@@ -4924,11 +4924,11 @@
             887,
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             888,

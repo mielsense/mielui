@@ -1,10 +1,20 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { OTPInputGroup } from '@ui-sdk/svelte/otp-input';
     import type { OTPFieldGroupProps } from '.';
 
-    let { children, class: className, ...rest }: OTPFieldGroupProps = $props();
+    let { children: content, class: className, ...rest }: OTPFieldGroupProps = $props();
 </script>
 
-<div {...rest} data-ui="otp-field-group" class={cn(className, 'flex items-center gap-1')}>
-    {@render children?.()}
-</div>
+<OTPInputGroup>
+    {#snippet render({ props })}
+        <div
+            {...props}
+            {...rest}
+            data-ui="otp-field-group"
+            class={cn(className, 'flex items-center gap-1')}
+        >
+            {@render content?.()}
+        </div>
+    {/snippet}
+</OTPInputGroup>

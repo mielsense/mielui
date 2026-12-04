@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import { getPieChartContext } from './context';
     import type { PieChartLegendProps } from './index';
@@ -29,14 +29,6 @@
         context.active = undefined;
     }
 
-    function leaveItem() {
-        context.active = context.focused;
-        context.pointer = undefined;
-        if (context.focused) {
-            context.anchor = document.activeElement ?? undefined;
-        }
-    }
-
     function handleKeydown(event: KeyboardEvent) {
         if (event.key === 'Escape') {
             context.active = undefined;
@@ -58,7 +50,7 @@
                 onfocus={(event) => focusItem(item.key, event)}
                 onblur={clearFocus}
                 onpointerenter={(event) => activate(item.key, event.currentTarget)}
-                onpointerleave={leaveItem}
+                onpointerleave={context.releasePointer}
                 onkeydown={handleKeydown}
                 onclick={() => selectItem(item.key)}
             >
@@ -77,10 +69,10 @@
                     <span>{context.label(item.key)}</span>
                     <span
                         class="text-foreground tabular-nums"
-                        use:numberShuffle={{
+                        {@attach numberShuffle({
                             value: item.value,
                             format: (value) => context.format({ ...item, value })
-                        }}
+                        })}
                     >
                         {context.format(item)}
                     </span>

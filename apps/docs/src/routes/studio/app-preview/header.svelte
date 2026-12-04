@@ -35,15 +35,18 @@
             <DropdownMenu.Root>
                 <Tooltip.Root>
                     <Tooltip.Trigger>
-                        <DropdownMenu.Trigger
-                            variant="quiet"
-                            size="icon"
-                            aria-label="Open profile menu"
-                        >
-                            <Avatar.Root size="sm">
-                                <Avatar.Fallback>AN</Avatar.Fallback>
-                            </Avatar.Root>
-                        </DropdownMenu.Trigger>
+                        {#snippet render({ props })}
+                            <DropdownMenu.Trigger
+                                {...props}
+                                variant="quiet"
+                                size="icon"
+                                aria-label="Open profile menu"
+                            >
+                                <Avatar.Root size="sm">
+                                    <Avatar.Fallback>AN</Avatar.Fallback>
+                                </Avatar.Root>
+                            </DropdownMenu.Trigger>
+                        {/snippet}
                     </Tooltip.Trigger>
                     <Tooltip.Content>Profile menu</Tooltip.Content>
                 </Tooltip.Root>

@@ -1,5 +1,8 @@
 <script lang="ts">
-    import { Combobox as ComboboxPrimitive } from 'bits-ui';
+    import {
+        Combobox as ComboboxPrimitive,
+        createComboboxController as createPrimitiveController
+    } from '@ui-sdk/svelte/combobox';
     import type { ComboboxRootProps } from '.';
     import { setComboboxContext, setComboboxLabels } from './context';
     import { createComboboxController } from './controller.svelte';
@@ -11,96 +14,121 @@
         onOpenChange,
         placement = 'bottom',
         inert = true,
-        hoverable = false,
-        delay = 0,
-        closeDelay = 150,
         labels,
-        ...selection
+        ...rest
     }: ComboboxRootProps = $props();
 
     setComboboxLabels(() => labels);
 
     const id = $props.id();
+    const primitive = createPrimitiveController<string, boolean>();
     const controller = createComboboxController({
         get value() {
             return value;
         },
-        get multiple() {
-            return selection.type === 'multiple';
-        },
         set value(next) {
-            if (selection.type === 'multiple' && Array.isArray(next)) {
+            if (rest.type === 'multiple' && Array.isArray(next)) {
                 value = next;
-                selection.onValueChange?.(next);
-            } else if (selection.type !== 'multiple' && typeof next === 'string') {
+                rest.onValueChange?.(next);
+            } else if (rest.type !== 'multiple' && typeof next === 'string') {
                 value = next;
-                selection.onValueChange?.(next);
+                rest.onValueChange?.(next);
             }
+        },
+        get multiple() {
+            return rest.type === 'multiple';
         },
         get open() {
             return open;
         },
-        set open(next) {
-            open = next;
-            onOpenChange?.(next);
-        },
         get placement() {
             return placement;
         },
-        get inert() {
-            return inert;
-        },
-        get hoverable() {
-            return hoverable;
-        },
-        get delay() {
-            return Math.max(0, delay);
-        },
-        get closeDelay() {
-            return Math.max(0, closeDelay);
-        }
+        primitive
     });
-    const context = Object.assign(controller, { id });
+    const context = Object.assign(controller, {
+        id
+    });
     setComboboxContext(context);
 
-    function getValue() {
-        return typeof value === 'string' ? value : '';
+    const singleValue = $derived(typeof value === 'string' && value !== '' ? value : null);
+    const multipleValue = $derived(Array.isArray(value) ? value : []);
+    const modal = $derived.by(() => {
+        if (controller.state.appearance === 'input') {
+            return false;
+        }
+
+        return inert && controller.content.lockScroll ? true : 'pointer';
+    });
+
+    $effect(() => {
+        const best = controller.bestMatch;
+        if (!open || best === undefined) {
+            return;
+        }
+        primitive.highlight(best);
+    });
+
+    function changeValue(next: string | string[] | null) {
+        if (Array.isArray(next)) {
+            controller.commitValues(next);
+            return;
+        }
+        controller.commitValue(next ?? '');
     }
 
-    function getValues() {
-        return Array.isArray(value) ? value : [];
-    }
-
-    function getOpen() {
-        return open;
+    function changeOpen(
+        next: boolean,
+        details: {
+            reason: string;
+            event?: Event;
+            cancel: () => void;
+        }
+    ) {
+        if (!next && details.reason === 'outside-press') {
+            const target = details.event?.target;
+            const insideAnchor = target instanceof Node && controller.anchor?.contains(target);
+            if (!controller.content.allowClickOutside || insideAnchor) {
+                details.cancel();
+                return;
+            }
+        }
+        if (next) {
+            controller.prepareOpen(details.reason === 'input-change');
+        } else if (details.reason === 'outside-press' || details.reason === 'focus-out') {
+            controller.keepFocus();
+        }
+        open = next;
+        onOpenChange?.(next);
     }
 </script>
 
-{#if selection.type === 'multiple'}
-    <ComboboxPrimitive.Root
-        type="multiple"
-        bind:value={getValues, controller.commitValues}
-        bind:open={getOpen, controller.setOpen}
-        inputValue={controller.inputValue}
-        items={controller.items}
-        disabled={controller.disabled}
-        name={controller.name}
-        loop
-    >
-        {@render children?.()}
-    </ComboboxPrimitive.Root>
-{:else}
-    <ComboboxPrimitive.Root
-        type="single"
-        bind:value={getValue, controller.commitValue}
-        bind:open={getOpen, controller.setOpen}
-        inputValue={controller.inputValue}
-        items={controller.items}
-        disabled={controller.disabled}
-        name={controller.name}
-        allowDeselect={false}
-        loop
-    >
-        {@render children?.()}
-    </ComboboxPrimitive.Root>
-{/if}
+<ComboboxPrimitive
+    controller={primitive}
+    multiple={rest.type === 'multiple'}
+    value={rest.type === 'multiple' ? multipleValue : singleValue}
+    onValueChange={changeValue}
+    {open}
+    onOpenChange={changeOpen}
+    onOpenChangeComplete={(next: boolean) => {
+        if (!next) {
+            controller.finishClose();
+        }
+    }}
+    query={controller.displayQuery}
+    onQueryChange={(next: string) => {
+        controller.query = next;
+    }}
+    onHighlight={(next: string | null) => {
+        controller.state.activeValue = next ?? undefined;
+    }}
+    filter={controller.filter}
+    itemToLabel={controller.labelOf}
+    autoHighlight={controller.query ? false : 'always'}
+    disabled={controller.disabled}
+    name={controller.name}
+    {modal}
+    loop
+>
+    {@render children?.()}
+</ComboboxPrimitive>

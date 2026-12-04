@@ -3,25 +3,26 @@
     import { getCssDuration } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
     import { onMount } from 'svelte';
-    import { observeThemeChanges } from '../../components/_internal/theme-changes';
     import type { NotchAccessoryProps } from '.';
-    import {
-        closePopover,
-        getNotchContext,
-        notchSatelliteHandlers,
-        openPopover,
-        spacingInPixels
-    } from './context';
+    import { getNotchContext, notchSatelliteHandlers, spacingInPixels } from './context';
+    import { createNotchSatellite } from './satellite.svelte';
 
     let { children, class: className, ...rest }: NotchAccessoryProps = $props();
     const context = getNotchContext();
     const handlers = notchSatelliteHandlers(context);
     const reduced = useReducedMotion();
     let host = $state<HTMLElement | null>(null);
-    let ready = $state(false);
-    let shown = $state(false);
     let duration = $state(0);
     let gap = $state(8);
+    const satellite = createNotchSatellite({
+        context,
+        get host() {
+            return host;
+        },
+        get instant() {
+            return reduced.current || duration === 0;
+        }
+    });
     const horizontal = $derived(context.side === 'top' || context.side === 'bottom');
     const position = $derived(
         horizontal
@@ -42,40 +43,8 @@
     }
 
     onMount(() => {
-        if (!host) {
-            return;
-        }
-        const node = host;
-        const unregister = context.register(node);
-        updateMotion();
-        const stopThemeChanges = observeThemeChanges(node.parentElement, updateMotion);
-        ready = true;
-        return () => {
-            if (node.contains(document.activeElement)) {
-                context.returnFocus?.focus({ preventScroll: true });
-            }
-            unregister();
-            stopThemeChanges();
-        };
-    });
-
-    function finishExit() {
-        if (!context.open && host) {
-            closePopover(host);
-            shown = false;
-        }
-    }
-
-    $effect(() => {
-        if (!ready || !host) {
-            return;
-        }
-        if (context.open) {
-            host.hidden = false;
-            openPopover(host);
-            shown = true;
-        } else if (reduced.current || duration === 0) {
-            finishExit();
+        if (host) {
+            return satellite.observe(host, updateMotion);
         }
     });
 </script>
@@ -84,7 +53,7 @@
     bind:ref={host}
     popover="manual"
     data-ui="notch-accessory"
-    hidden={!shown}
+    hidden={!satellite.shown}
     inert={!context.open}
     aria-hidden={!context.open}
     initial={false}
@@ -94,7 +63,7 @@
         y: horizontal ? offset : 0
     }}
     transition={{ duration: reduced.current ? 0 : Math.min(duration, 0.18) }}
-    onAnimationComplete={finishExit}
+    onAnimationComplete={satellite.finishExit}
     onfocusin={handlers.focusin}
     onfocusout={handlers.focusout}
     onpointerenter={handlers.pointerenter}

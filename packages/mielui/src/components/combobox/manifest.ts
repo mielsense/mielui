@@ -15,10 +15,16 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *        built-in clear button while a query or selection is present,
  *        preserves the selection as the editable query on open, and skips
  *        the popover dismiss layer so the trigger stays clickable.
+ * 3.0.0: built on ui-sdk's Combobox. The list opens in the top layer and
+ *        Results renders the ui-sdk list. Root dropped `hoverable`, `delay`
+ *        and `closeDelay`; Content dropped `portal` and `dismissLayer`.
+ *        Fuse ranking filters the items in their written order and
+ *        highlights the best match. The trigger frame styles its open
+ *        state with `data-open`.
  */
 export const manifest: Manifest = {
     name: 'combobox',
-    version: '2.4.0',
+    version: '3.0.0',
     visibility: 'public',
     description: 'Searchable popover-based picker with fuzzy results via fuse.js.',
     files: [
@@ -41,14 +47,13 @@ export const manifest: Manifest = {
         'hugeicons-icon',
         'utils.cn',
         'utils.createContext',
-        'utils.inertOutside',
         'utils.travelingHighlight'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         '@hugeicons/core-free-icons': '^4.3.0',
         'fuse.js': '^7.0.0',
-        'bits-ui': '^2.19.2',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

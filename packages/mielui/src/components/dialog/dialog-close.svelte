@@ -18,7 +18,7 @@
 <Button
     bind:element
     data-dialog-cancel
-    onclick={(event: MouseEvent) => {
+    onclick={(event) => {
         onclick?.(event);
         if (!event.defaultPrevented) {
             dialog.state.open = false;
@@ -26,7 +26,7 @@
     }}
     variant="ghost"
     {...rest}
-    class={cn(className, 'mr-auto flex flex-row items-center justify-center gap-2')}
+    class={cn(className, 'me-auto flex flex-row items-center justify-center gap-2')}
 >
     {@render children?.()}
 </Button>

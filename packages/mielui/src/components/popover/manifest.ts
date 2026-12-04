@@ -39,13 +39,18 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *          scales from its trigger's side. PopoverState dropped the unused
  *          `trigger`, `focusedElement`, `onclick`, `hovering`, and
  *          `focusedInside` fields.
+ * 4.0.0 -- Built on ui-sdk's Popover. The panel opens in the top layer, so
+ *          Content dropped `portal` and `dismissLayer`, and Root dropped the
+ *          exported `PopoverState`. `refElement` takes an element or any
+ *          object with `getBoundingClientRect()`. Motion reads ui-sdk's
+ *          `data-starting-style` and `data-ending-style`.
  */
 export const manifest: Manifest = {
     name: 'popover',
-    version: '3.3.0',
+    version: '4.0.0',
     visibility: 'public',
     description:
-        'Floating content positioned by @floating-ui. Click or hover triggers, Title/Content subparts, inert outside content, click-outside + Escape dismiss, optional portal.',
+        'Top-layer floating content built on ui-sdk. Click or hover triggers, Title/Content subparts, modal or focus-trapped modes, click-outside and Escape dismiss.',
     role: 'dialog',
     files: [
         'components/popover/popover.svelte',
@@ -53,28 +58,21 @@ export const manifest: Manifest = {
         'components/popover/popover-content.svelte',
         'components/popover/popover-title.svelte',
         'components/popover/context.ts',
-        'components/popover/position.svelte.ts',
-        'components/popover/inert.ts',
+        'components/popover/placement.ts',
         'components/popover/index.ts',
         'components/popover/manifest.ts'
     ],
-    components: ['_internal/utils', 'button'],
+    components: ['button'],
     shared: [
         'components/_internal/button-attributes',
         'components/_internal/surface',
         'hugeicons-icon',
         'utils.cn',
-        'utils.createContext',
-        'utils.inertOutside',
-        'utils.isPointInSubmenuTriangle',
-        'utils.lockBodyScroll',
-        'utils.positionFloatingPanel',
-        'utils.submenuPanelOffset',
-        'transition'
+        'utils.createContext'
     ],
     peerDependencies: {
-        'bits-ui': '^2.19.2',
-        '@floating-ui/dom': '^1.0.0',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'

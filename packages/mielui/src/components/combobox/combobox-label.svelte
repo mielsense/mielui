@@ -1,15 +1,10 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import type { Snippet } from 'svelte';
+    import type { ComboboxLabelProps } from '.';
 
-    type Props = {
-        children: Snippet;
-        class?: string;
-    };
-
-    let { children, class: className, ...rest }: Props = $props();
+    let { children, class: className }: ComboboxLabelProps = $props();
 </script>
 
-<p {...rest} data-ui="menu-label" class={cn(className, 'mielui-menu-label')}>
+<p data-ui="menu-label" class={cn(className, 'mielui-menu-label')}>
     {@render children?.()}
 </p>

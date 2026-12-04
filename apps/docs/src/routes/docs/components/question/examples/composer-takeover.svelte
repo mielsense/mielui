@@ -4,6 +4,7 @@
     import * as Conversation from '@mielui/svelte/components/conversation';
     import * as Message from '@mielui/svelte/components/message';
     import * as Question from '@mielui/svelte/components/question';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
 
     let asking = $state(true);
     let answer = $state('');
@@ -93,15 +94,16 @@
                 <Composer.Input aria-label="Message the agent" />
                 <Composer.Toolbar variant="inset">
                     <Composer.Actions>
-                        <Button
-                            variant="outline"
+                        <Toolbar.Button
                             onclick={() => {
                                 shouldFocusQuestion = true;
                                 asking = true;
                             }}
                         >
-                            Ask again
-                        </Button>
+                            {#snippet render({ props })}
+                                <Button {...props} variant="outline">Ask again</Button>
+                            {/snippet}
+                        </Toolbar.Button>
                     </Composer.Actions>
                     <Composer.Submit />
                 </Composer.Toolbar>

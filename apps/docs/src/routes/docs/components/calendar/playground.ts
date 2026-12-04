@@ -2,7 +2,6 @@ import {
     calendarAttributes,
     calendarControls,
     constraintAttributes,
-    dateImport,
     headerSnippet,
     script,
     valueDeclaration
@@ -18,7 +17,6 @@ export function code(values: Values): string {
     const root = tag(
         'Calendar.Root',
         {
-            calendarLabel: 'Meeting date',
             ...calendarAttributes(values),
             ...constraintAttributes(values)
         },
@@ -29,7 +27,6 @@ export function code(values: Values): string {
     const children = custom ? headerSnippet('Calendar', values) : '';
 
     return `<script lang="ts">
-${dateImport(values)}
     import * as Calendar from '@mielui/svelte/components/calendar';
 
 ${script(values, [valueDeclaration()])}

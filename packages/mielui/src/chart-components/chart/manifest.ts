@@ -1,12 +1,12 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 export const manifest: Manifest = {
     name: 'chart',
-    version: '1.1.0',
+    version: '1.1.1',
     visibility: 'public',
     description: 'Composable animated bar, line, and area charts built on LayerChart.',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/chart/area.svelte',
         'components/chart/axis.svelte',
         'components/chart/bar.svelte',

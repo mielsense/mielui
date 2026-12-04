@@ -18,8 +18,6 @@
     import HeroSrc from './examples/hero.svelte?raw';
     import Inset from './examples/inset.svelte';
     import InsetSrc from './examples/inset.svelte?raw';
-    import InsetPosition from './examples/inset-position.svelte';
-    import InsetPositionSrc from './examples/inset-position.svelte?raw';
     import Panel from './examples/panel.svelte';
     import PanelSrc from './examples/panel.svelte?raw';
     import {
@@ -129,15 +127,6 @@
         <CodeBlock code={usage} lang="svelte" copy="overlay" />
     </section>
 
-    <section id="borders" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Borders</Typography.H2>
-        <Typography.Text variant="supporting">
-            <InlineText
-                text={"The theme's `chrome.borders` setting is `single` by default: the inset and panel surfaces meet the frame's border. Set it to `double` to add a gutter between the frame and the recessed content surface. Content padding and the footer stay the same. A default card is one surface with one border either way. The setting also applies to dialogs, sheets, Notch, Toast, and other inset surfaces; shadows and edge highlights are separate settings."}
-            />
-        </Typography.Text>
-    </section>
-
     <section id="glass" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Glass surface</Typography.H2>
         <Typography.Text variant="supporting">
@@ -149,9 +138,8 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             Cards are solid unless you ask for glass. They do not follow the theme's glass setting
-            the way overlays do. The frame follows the border setting: double borders show it as a
-            gutter around the surface, and single borders show it as the footer strip. Without
-            backdrop filter support, or with reduced transparency, the card stays solid.
+            the way overlays do. The frosted frame shows as the footer strip. Without backdrop
+            filter support, or with reduced transparency, the card stays solid.
         </Typography.Text>
         <ComponentPreview code={GlassSrc}><Glass /></ComponentPreview>
     </section>
@@ -222,28 +210,6 @@
             <ComponentPreview code={InsetSrc}>
                 <Inset />
             </ComponentPreview>
-        </div>
-
-        <div id="inset-position" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Footer position</Typography.H3>
-            <Typography.Text variant="supporting">
-                <InlineText
-                    text={"An inset card shows its footer under the content by default. The `--mielui-inset-position` token moves it and takes `bottom` or `top`. You write the Footer in the same place either way, and the card reorders it."}
-                />
-            </Typography.Text>
-            <Typography.Text variant="supporting">
-                <InlineText
-                    text={'Set the token on one card with `class="[--mielui-inset-position:top]"`, as this example does. To move the strip on every inset card, dialog and toast at once, set it on `:root` in your CSS after importing `ui.css`, or choose Surface, then Inset strip, in Theme Studio.'}
-                />
-            </Typography.Text>
-            <ComponentPreview code={InsetPositionSrc}>
-                <InsetPosition />
-            </ComponentPreview>
-            <CodeBlock
-                code={`:root {\n    --mielui-inset-position: top;\n}`}
-                lang="css"
-                copy="overlay"
-            />
         </div>
     </section>
     <section id="parts" class="scroll-mt-20 flex flex-col gap-4">

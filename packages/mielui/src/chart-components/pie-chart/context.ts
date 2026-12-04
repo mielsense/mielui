@@ -21,6 +21,7 @@ export type PieChartContext = {
     label(key: string): string;
     format(item: PieChartDatum): string;
     percentage(item: PieChartDatum): number;
+    releasePointer(): void;
 };
 
 const { set: setPieChartContext, get: getPieChartContext } =

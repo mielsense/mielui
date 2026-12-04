@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { tick, untrack } from 'svelte';
     import * as Notch from '../notch/index';
     import type { ToastLabels } from '.';
@@ -204,8 +204,8 @@
                 {#if labels?.count}
                     {labels.count(index + 1, toasts.length)}
                 {:else}
-                    <span use:numberShuffle={{ value: index + 1 }}>{index + 1}</span>
-                    of<span use:numberShuffle={{ value: toasts.length }}>
+                    <span {@attach numberShuffle({ value: index + 1 })}>{index + 1}</span>
+                    of<span {@attach numberShuffle({ value: toasts.length })}>
                         {toasts.length}
                     </span>
                 {/if}

@@ -8,7 +8,7 @@ import {
 } from '#lib/components/docs/playground.js';
 
 export const controls = {
-    direction: select('Direction', ['bottom', 'top', 'left', 'right'], 'bottom'),
+    side: select('Side', ['bottom', 'top', 'left', 'right'], 'bottom'),
     glass: toggle('Glass surface', 'Appearance'),
     handle: toggle('Handle', 'Content', true),
     description: toggle('Description', 'Content', true),
@@ -19,7 +19,7 @@ type Values = PlaygroundValues<typeof controls>;
 
 export function code(values: Values): string {
     const root = attributes({
-        direction: changed(values.direction, 'bottom'),
+        side: changed(values.side, 'bottom'),
         dismissible: defaultOn(values.dismissible)
     });
     const content = attributes({
@@ -50,21 +50,19 @@ export function code(values: Values): string {
 
 <Drawer.Root bind:open${root}>
     <Drawer.Trigger>Filters</Drawer.Trigger>
-    <Drawer.Portal>
-        <Drawer.Overlay />
-        <Drawer.Content${content}>${handle}
-            <Drawer.Header>
-                <Drawer.Title>Filters</Drawer.Title>${description}
-            </Drawer.Header>
-            <Drawer.Body class="flex flex-col gap-4">
-                <Switch bind:checked={unreadOnly} label="Unread only" />
-                <Switch bind:checked={showArchived} label="Show archived" />
-            </Drawer.Body>
-            <Drawer.Footer>
-                <Drawer.Close>Close</Drawer.Close>
-                <Button onclick={apply}>Apply</Button>
-            </Drawer.Footer>
-        </Drawer.Content>
-    </Drawer.Portal>
+    <Drawer.Overlay />
+    <Drawer.Content${content}>${handle}
+        <Drawer.Header>
+            <Drawer.Title>Filters</Drawer.Title>${description}
+        </Drawer.Header>
+        <Drawer.Body class="flex flex-col gap-4">
+            <Switch bind:checked={unreadOnly} label="Unread only" />
+            <Switch bind:checked={showArchived} label="Show archived" />
+        </Drawer.Body>
+        <Drawer.Footer>
+            <Drawer.Close>Close</Drawer.Close>
+            <Button onclick={apply}>Apply</Button>
+        </Drawer.Footer>
+    </Drawer.Content>
 </Drawer.Root>`;
 }

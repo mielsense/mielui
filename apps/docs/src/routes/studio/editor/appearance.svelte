@@ -1,7 +1,6 @@
 <script lang="ts">
     import { Switch } from '@mielui/svelte/components/switch';
     import { getThemeEditor } from './context';
-    import { toggleChoice } from './controls.svelte';
     import Row from './row.svelte';
     import EditorSection from './section.svelte';
     import { getSettingFilter } from './setting-filter.svelte';
@@ -27,30 +26,9 @@
 {#if essentials}
     {@render glassRow()}
 {:else}
-    <EditorSection title="Surfaces" keywords="glass frame inset">
-        <Row label="Borders" reset={editor.appearanceReset('borders')}>
-            {@render toggleChoice(['single', 'double'], editor.state.borders, 'Borders', (value) => {
-                if (value === 'single' || value === 'double') {
-                    editor.state.borders = value;
-                }
-            })}
-        </Row>
-        <Row label="Inset strip" reset={editor.appearanceReset('insetPosition')}>
-            {@render toggleChoice(
-                ['top', 'bottom'],
-                editor.state.insetPosition,
-                'Inset strip position',
-                (value) => {
-                    if (value === 'top' || value === 'bottom') {
-                        editor.state.insetPosition = value;
-                    }
-                }
-            )}
-        </Row>
-        {#if filter.active}
-            {@render glassRow()}
-        {/if}
-    </EditorSection>
+    {#if filter.active}
+        <EditorSection title="Surfaces" keywords="glass"> {@render glassRow()} </EditorSection>
+    {/if}
 
     <EditorSection title="Edges" keywords="highlight light rim lit flat">
         <Row label="Edge highlight" reset={editor.appearanceReset('edgeHighlight')}>

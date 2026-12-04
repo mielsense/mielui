@@ -96,16 +96,16 @@ describe('publishable package contract', () => {
 
     test('ships only the styling runtimes required by public components', async () => {
         const tooltip = await readFile(
-            new URL('./src/components/tooltip/shared-tooltip.ts', import.meta.url),
+            new URL('./src/components/tooltip/text.ts', import.meta.url),
             'utf8'
         );
 
         expect(tooltip).not.toContain('slot-text/style.css');
         expect(packageJson.dependencies).not.toHaveProperty('slot-text');
         expect(packageJson.dependencies).toMatchObject({
-            'tailwind-merge': '3.6.0',
             'tailwind-variants': '3.2.2'
         });
+        expect(packageJson.dependencies).not.toHaveProperty('tailwind-merge');
     });
 
     test('keeps compound component state instance-scoped', async () => {

@@ -1,6 +1,11 @@
 import type { Intent } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
-import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+import type {
+    HTMLAnchorAttributes,
+    HTMLButtonAttributes,
+    KeyboardEventHandler,
+    MouseEventHandler
+} from 'svelte/elements';
 import Button from './button.svelte';
 
 export type ButtonVariant = Intent | 'glow' | 'panel' | 'quiet';
@@ -62,10 +67,13 @@ type ButtonSharedProps = {
      * fallback.
      */
     labels?: ButtonLabels;
-    /** Called when the button is activated. Loading and disabled buttons do not call it. */
-    onclick?: (event: MouseEvent) => void;
+    /**
+     * Called when the button is activated. Loading and disabled buttons do not call it. The
+     * event's `currentTarget` is the rendered `<a>` or `<button>`.
+     */
+    onclick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
     /** Called on key down, before the button handles the key itself. */
-    onkeydown?: (event: KeyboardEvent) => void;
+    onkeydown?: KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement>;
 };
 
 export type ButtonProps = ButtonSharedProps &

@@ -1,33 +1,57 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
+    import { cn } from '@mielui/svelte/utils';
+    import { TooltipContent } from '@ui-sdk/svelte/tooltip';
     import { tooltipSurface } from '../_internal/surface';
     import type { TooltipContentProps } from '.';
-    import { getTooltipContext } from './manager-context';
+    import { getTooltipContext } from './context';
+    import { tooltipContentClass, trackText } from './text';
 
     let { children, class: className, surface, rich = false }: TooltipContentProps = $props();
 
-    const { tip, content, descriptionId } = getTooltipContext();
-    let el = $state<HTMLElement>();
+    const context = getTooltipContext();
+    let text = $state('');
 
-    $effect(() => {
-        content.node = el;
-        content.rich = rich;
-        tip.className = [tooltipSurface(surface), className ?? ''].join(' ');
-    });
-
-    onMount(() => {
-        if (!el) {
-            return;
+    context.content = {
+        get content() {
+            return children;
+        },
+        get text() {
+            return text;
+        },
+        get rich() {
+            return rich;
+        },
+        get className() {
+            return cn(className, tooltipSurface(surface));
         }
-        const sync = () => {
-            tip.text = (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
-            content.revision += 1;
-        };
-        sync();
-        const mo = new MutationObserver(sync);
-        mo.observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
-        return () => mo.disconnect();
-    });
+    };
 </script>
 
-<span bind:this={el} id={descriptionId} role="tooltip" hidden> {@render children?.()} </span>
+{#if !rich}
+    <span
+        hidden
+        {@attach trackText((next) => {
+            text = next;
+        })}
+    >
+        {@render children?.()}
+    </span>
+{/if}
+
+{#if !context.shared}
+    <TooltipContent
+        side={context.placement}
+        sideOffset={8}
+        collisionPadding={8}
+        data-ui="tooltip-content"
+        class={tooltipContentClass(context.content.className)}
+    >
+        <span class="mielui-tooltip-label">
+            {#if rich}
+                {@render children?.()}
+            {:else}
+                {text}
+            {/if}
+        </span>
+    </TooltipContent>
+{/if}

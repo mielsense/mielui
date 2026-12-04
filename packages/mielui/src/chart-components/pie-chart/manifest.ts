@@ -2,13 +2,13 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'pie-chart',
-    version: '1.0.1',
+    version: '1.0.2',
     visibility: 'public',
     description:
         'Composable pie and donut charts with animated updates, accessible values, tooltips, and legends.',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/pie-chart/context.ts',
         'components/pie-chart/index.ts',
         'components/pie-chart/pie-chart-arc.svelte',

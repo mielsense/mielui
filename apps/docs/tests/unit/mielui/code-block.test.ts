@@ -1,7 +1,7 @@
 import { Root } from '@mielui/svelte/components/code-block';
 import { highlight } from '@mielui/svelte/components/code-block/highlight';
 import { render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 describe('CodeBlock highlighting safety', () => {
     it('escapes markup for an unknown language', () => {
@@ -21,9 +21,11 @@ describe('CodeBlock highlighting safety', () => {
         expect(html).toContain('&gt;');
     });
 
-    it('emits tag-name and operator classes for markup and SQL', () => {
+    it('emits tag-name and operator classes for markup and SQL', async () => {
         expect(highlight('<CodeBlock value="x" />', 'xml')).toContain('hljs-name');
-        expect(highlight('SELECT a FROM t WHERE x > 1', 'sql')).toContain('hljs-operator');
+        await vi.waitFor(() => {
+            expect(highlight('SELECT a FROM t WHERE x > 1', 'sql')).toContain('hljs-operator');
+        });
     });
 });
 

@@ -6,8 +6,8 @@
 </script>
 
 <span
-    data-ui="folder-card-index"
     {...rest}
+    data-ui="folder-card-index"
     class={cn(
         className,
         // token-lint-disable-next-line no-literal-length: display numerals tighten relative to their own size

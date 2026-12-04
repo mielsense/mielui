@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'reorder-list',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Accessible sortable list with pointer dragging, keyboard grab and move, cancellation, and commit announcements.',
@@ -19,7 +19,7 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn', 'utils.createContext', 'transition'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
+        '@humanspeak/svelte-motion': '^1.2.1',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

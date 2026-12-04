@@ -1,5 +1,4 @@
 <script lang="ts">
-    import Button from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import { cn } from '@mielui/svelte/utils';
     import type { Snippet } from 'svelte';
@@ -23,18 +22,16 @@
 </script>
 
 <Tooltip.Root>
-    <Tooltip.Trigger>
-        <Button
-            bind:element
-            size="icon"
-            variant="ghost"
-            class={cn(className, 'shrink-0 text-foreground-muted hover:text-foreground')}
-            aria-label={label}
-            {onclick}
-            {...rest}
-        >
-            {@render children()}
-        </Button>
+    <Tooltip.Trigger
+        bind:element
+        size="icon"
+        variant="ghost"
+        class={cn(className, 'shrink-0 text-foreground-muted hover:text-foreground')}
+        aria-label={label}
+        {onclick}
+        {...rest}
+    >
+        {@render children()}
     </Tooltip.Trigger>
     <Tooltip.Content>{tooltip}</Tooltip.Content>
 </Tooltip.Root>

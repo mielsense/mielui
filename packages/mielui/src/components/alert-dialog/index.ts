@@ -2,6 +2,7 @@ import type { ButtonProps } from '@mielui/svelte/components/button';
 import type { DialogSize } from '@mielui/svelte/components/dialog';
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
+import type { TriggerButtonProps } from '../_internal/button-attributes';
 import Root from './alert-dialog.svelte';
 import Close from './alert-dialog-close.svelte';
 import Confirm from './alert-dialog-confirm.svelte';
@@ -34,11 +35,19 @@ export type AlertDialogContentProps = {
     size?: DialogSize;
 } & DefaultProps;
 
-export type AlertDialogActionProps = {
+type AlertDialogActionProps = {
     /**
      * Closes the dialog after the button is clicked. Set false to keep it open while work finishes.
      */
     closeOnClick?: boolean;
 } & ButtonProps;
+
+export type AlertDialogTriggerProps = TriggerButtonProps;
+export type AlertDialogHeaderProps = DefaultProps;
+export type AlertDialogTitleProps = DefaultProps;
+export type AlertDialogDescriptionProps = DefaultProps;
+export type AlertDialogFooterProps = DefaultProps;
+export type AlertDialogCloseProps = AlertDialogActionProps;
+export type AlertDialogConfirmProps = AlertDialogActionProps;
 
 export { Close, Confirm, Content, Description, Footer, Header, Root, Title, Trigger };

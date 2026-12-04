@@ -1,7 +1,7 @@
 <script lang="ts">
     import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons';
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Checkbox } from 'bits-ui';
+    import { Checkbox } from '@ui-sdk/svelte/checkbox';
     import { checkboxBox } from '../../components/checkbox/variants';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { DataTableSelectionProps } from '.';
@@ -15,18 +15,20 @@
         onCheckedChange
     }: DataTableSelectionProps = $props();
 </script>
-<Checkbox.Root
-    {checked}
-    indeterminate={indeterminate && !checked}
+
+<Checkbox
+    checked={indeterminate && !checked ? 'indeterminate' : checked}
     {disabled}
-    {onCheckedChange}
+    onCheckedChange={(next) => {
+        onCheckedChange(next === true);
+    }}
     aria-label={label}
 >
-    {#snippet child({ props })}
+    {#snippet render({ props })}
         <button
-            type="button"
             {...props}
-            use:pressable
+            type="button"
+            {@attach pressable}
             class={cn(
                 className,
                 checkboxBox({
@@ -40,8 +42,11 @@
                 icon={checked ? Tick02Icon : MinusSignIcon}
                 size={12}
                 strokeWidth={2.5}
-                class={cn('text-[var(--color-on-primary)] transition-[opacity,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none', checked || indeterminate ? 'scale-100 opacity-100' : 'scale-90 opacity-0')}
+                class={cn(
+                    'text-[var(--color-on-primary)] transition-[opacity,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none',
+                    checked || indeterminate ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
+                )}
             />
         </button>
     {/snippet}
-</Checkbox.Root>
+</Checkbox>

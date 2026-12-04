@@ -26,10 +26,15 @@ export type FileDiffLine = {
  */
 export type FileDiffTheme = 'mielui' | 'custom';
 
+/** Screen reader text for each diff row. Every key is optional and English is the fallback. */
 export type FileDiffLabels = {
+    /** Announced before an added row. */
     added?: string;
+    /** Announced before a removed row. */
     removed?: string;
+    /** Announced before an unchanged context row. */
     unchanged?: string;
+    /** Announced after the change type when line numbers show, given the row's line number. */
     line?: (line: number) => string;
 };
 

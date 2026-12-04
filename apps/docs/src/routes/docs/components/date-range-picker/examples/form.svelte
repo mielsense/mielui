@@ -1,17 +1,9 @@
 <script lang="ts">
-    import { CalendarDate, type DateValue } from '@internationalized/date';
     import { Button } from '@mielui/svelte/components/button';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 
-    let value = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: undefined,
-        end: undefined
-    });
     let submitted = $state('');
-    let readonly = $state(false);
+    let readOnly = $state(false);
 </script>
 
 <form
@@ -25,20 +17,19 @@
                 return `${name}=${entry}`;
             })
             .join(', ');
-        readonly = true;
+        readOnly = true;
     }}
     onreset={() => {
         submitted = '';
-        readonly = false;
+        readOnly = false;
     }}
 >
     <DateRangePicker.Root
-        bind:value
         required
-        {readonly}
-        placeholder={new CalendarDate(2026, 9, 17)}
-        minValue={new CalendarDate(2026, 9, 1)}
-        maxValue={new CalendarDate(2026, 12, 31)}
+        {readOnly}
+        defaultMonth="2026-09"
+        min="2026-09-01"
+        max="2026-12-31"
     >
         <div class="grid gap-2">
             <DateRangePicker.Label>Travel dates</DateRangePicker.Label>
@@ -48,7 +39,7 @@
                 <DateRangePicker.Trigger />
             </div>
         </div>
-        <DateRangePicker.Content align="end">
+        <DateRangePicker.Content>
             <DateRangePicker.Calendar />
         </DateRangePicker.Content>
     </DateRangePicker.Root>

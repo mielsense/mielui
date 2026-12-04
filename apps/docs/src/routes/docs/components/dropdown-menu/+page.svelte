@@ -178,9 +178,7 @@
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
-            <InlineText
-                text={"The panel is one floating layer with a single hairline edge; the theme's `chrome.borders` setting does not change it."}
-            />
+            <InlineText text={"The panel is one floating layer with a single hairline edge."} />
         </Typography.Text>
 
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
@@ -305,12 +303,12 @@
         <Typography.H2 class="docs-section-heading">Panel behavior</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Content shares its panel with Popover, with menu defaults. A press outside closes the menu unless you set `allowClickOutside={false}`. `dismissLayer={false}` removes the invisible layer that catches the first outside press, so the page stays clickable while the menu is open."}
+                text={"Content shares its panel with Popover, with menu defaults. The panel opens in the browser's top layer, in place, so it needs no portal. A press outside closes the menu without reaching what it lands on. Set `allowClickOutside={false}` to keep the menu open instead."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`focusTrap` and `lockScroll` are both off for menus, so Tab leaves the menu and the page still scrolls. Turn either on for a menu that should hold attention. `portal={false}` renders the panel in place instead of at the end of the document. `refElement` anchors the panel to another element, and `tabindex` sets the panel's tab index."}
+                text={"`focusTrap` and `lockScroll` are both off for menus, so Tab leaves the menu and the page still scrolls. Turn either on for a menu that should hold attention: the page behind it then becomes inert. `refElement` anchors the panel to another element."}
             />
         </Typography.Text>
     </section>

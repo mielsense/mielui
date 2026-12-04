@@ -5,6 +5,7 @@ import {
     installableFiles,
     loadRegistryIndex,
     loadRegistryThemes,
+    PINNED_BASE_VERSIONS,
     ResolveError,
     registryFilePath,
     resolveInstallPlan,
@@ -124,6 +125,20 @@ describe('rewriteImports', () => {
     test('leaves unrelated imports alone', () => {
         const source = "import { Search01Icon as Search } from '@hugeicons/core-free-icons';";
         expect(rewriteImports(source, '$lib/mielui')).toBe(source);
+    });
+});
+
+describe('pinned base versions', () => {
+    test('match the versions the package itself depends on', () => {
+        const manifest = JSON.parse(
+            readFileSync(new URL('../package.json', import.meta.url), 'utf8')
+        ) as {
+            dependencies: Record<string, string>;
+        };
+
+        for (const [name, version] of Object.entries(PINNED_BASE_VERSIONS)) {
+            expect(manifest.dependencies[name], name).toBe(version);
+        }
     });
 });
 

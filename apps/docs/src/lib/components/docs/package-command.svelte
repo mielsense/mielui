@@ -63,7 +63,4 @@
     );
 </script>
 
-<CodeBlock
-    {tabs}
-    class="[--mielui-inset-position:top] [&_[data-ui=code-block-header]]:[--size-icon-md:var(--size-control-sm)]"
-/>
+<CodeBlock {tabs} class="[&_[data-ui=code-block-header]]:[--size-icon-md:var(--size-control-sm)]" />

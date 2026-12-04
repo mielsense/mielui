@@ -33,7 +33,13 @@ async function openDropdown() {
 async function openContext() {
     const trigger = document.querySelector('[data-testid="ctx-sub-trigger"]') as HTMLElement;
     trigger.dispatchEvent(
-        new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 80, clientY: 80 })
+        new MouseEvent('contextmenu', {
+            bubbles: true,
+            cancelable: true,
+            button: 2,
+            clientX: 80,
+            clientY: 80
+        })
     );
     await flush();
     await settleAnimations();
@@ -95,93 +101,77 @@ describe('DropdownMenu submenu cone', () => {
         await expect.element(page.getByTestId('dd-share')).not.toBeInTheDocument();
     });
 
-    it('closes after leaving even when a submenu item still has focus', async () => {
+    it('closes when the pointer moves to another item while a submenu item has focus', async () => {
         render(DropdownMenuSubFixture, {});
         await flush();
         await openDropdown();
         await hover('dd-share');
         await expect.element(page.getByTestId('dd-social')).toBeInTheDocument();
 
-        const social = page.getByTestId('dd-social').element();
-        const panel = social.closest('[data-ui="dropdown-menu-sub-content"]') as HTMLElement;
-        const floating = panel;
-        panel.focus();
-        const bounds = panel.getBoundingClientRect();
-        floating.dispatchEvent(
-            new PointerEvent('pointerleave', {
-                pointerType: 'mouse',
-                clientX: bounds.left,
-                clientY: bounds.top + bounds.height / 2
-            })
-        );
-        document.dispatchEvent(
-            new PointerEvent('pointermove', {
-                bubbles: true,
-                pointerType: 'mouse',
-                clientX: -1000,
-                clientY: -1000
-            })
-        );
-        await new Promise((r) => setTimeout(r, 250));
-        await flush();
+        const social = page.getByTestId('dd-social').element().closest('button') as HTMLElement;
+        social.focus();
+        await hover('dd-root-item');
 
         await expect.element(page.getByTestId('dd-social')).not.toBeInTheDocument();
     });
 
-    it('closes immediately when the pointer leaves the submenu contact triangle', async () => {
+    it('closes at once when the pointer heads away from the submenu', async () => {
         render(DropdownMenuSubFixture, {});
         await flush();
         await openDropdown();
         await hover('dd-share');
         await expect.element(page.getByTestId('dd-social')).toBeInTheDocument();
 
-        const social = page.getByTestId('dd-social').element();
-        const panel = social.closest('[data-ui="dropdown-menu-sub-content"]') as HTMLElement;
-        const floating = panel;
-        const bounds = panel.getBoundingClientRect();
-        floating.dispatchEvent(
+        const trigger = page.getByTestId('dd-share').element().closest('button') as HTMLElement;
+        const more = page.getByTestId('dd-more').element().closest('button') as HTMLElement;
+        const triggerBounds = trigger.getBoundingClientRect();
+        const moreBounds = more.getBoundingClientRect();
+        const x = triggerBounds.left + 10;
+        trigger.dispatchEvent(
             new PointerEvent('pointerleave', {
                 pointerType: 'mouse',
-                clientX: bounds.left,
-                clientY: bounds.top + bounds.height / 2
+                clientX: x,
+                clientY: triggerBounds.bottom
             })
         );
-        document.dispatchEvent(
+        more.dispatchEvent(
             new PointerEvent('pointermove', {
                 bubbles: true,
                 pointerType: 'mouse',
-                clientX: -1000,
-                clientY: -1000
+                clientX: x,
+                clientY: moreBounds.top + moreBounds.height / 2
             })
         );
         await new Promise((r) => setTimeout(r, 30));
         await flush();
 
-        expect(page.getByTestId('dd-share').element().closest('button')).toHaveAttribute(
-            'data-state',
-            'closed'
-        );
+        expect(trigger).toHaveAttribute('aria-expanded', 'false');
     });
 
-    it('keeps the submenu open briefly while crossing slowly to its content', async () => {
+    it('keeps the submenu open briefly while crossing toward it', async () => {
         render(DropdownMenuSubFixture, {});
         await flush();
         await openDropdown();
         await hover('dd-share');
+        await expect.element(page.getByTestId('dd-social')).toBeInTheDocument();
 
         const trigger = page.getByTestId('dd-share').element().closest('button') as HTMLElement;
-        const panel = page
-            .getByTestId('dd-social')
-            .element()
-            .closest('[data-ui="dropdown-menu-sub-content"]') as HTMLElement;
+        const more = page.getByTestId('dd-more').element().closest('button') as HTMLElement;
         const triggerBounds = trigger.getBoundingClientRect();
-        const panelBounds = panel.getBoundingClientRect();
+        const moreBounds = more.getBoundingClientRect();
         trigger.dispatchEvent(
             new PointerEvent('pointerleave', {
-                bubbles: false,
                 pointerType: 'mouse',
-                clientX: (triggerBounds.right + panelBounds.left) / 2,
-                clientY: (triggerBounds.top + triggerBounds.bottom) / 2
+                clientX: triggerBounds.right - 20,
+                clientY: triggerBounds.bottom
+            })
+        );
+        more.dispatchEvent(
+            new PointerEvent('pointermove', {
+                bubbles: true,
+                pointerType: 'mouse',
+                clientX: triggerBounds.right - 5,
+                clientY: moreBounds.top + 3
             })
         );
 

@@ -2,8 +2,12 @@
     import * as Popover from '@mielui/svelte/components/popover';
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerProps } from '.';
-    import { type ColorPickerContext, setColorPickerContext } from './context';
-    import { createColorPickerController, setColorPickerController } from './controller.svelte';
+    import {
+        type ColorPickerContext,
+        setColorPickerContext,
+        setColorPickerController
+    } from './context';
+    import { createColorPickerController } from './controller.svelte';
 
     let {
         label,

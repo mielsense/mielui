@@ -2,6 +2,7 @@ import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import ContextMenuCheckboxFixture from '../../fixtures/ContextMenuCheckboxFixture.svelte';
 import ContextMenuFixture from '../../fixtures/ContextMenuFixture.svelte';
 
 async function flush() {
@@ -15,6 +16,7 @@ async function openContextMenu() {
     const event = new MouseEvent('contextmenu', {
         bubbles: true,
         cancelable: true,
+        button: 2,
         clientX: 100,
         clientY: 100
     });
@@ -49,6 +51,8 @@ describe('ContextMenu -- open via right-click', () => {
             new PointerEvent('pointerdown', {
                 bubbles: true,
                 button: 0,
+                isPrimary: true,
+                pointerId: 1,
                 pointerType: 'touch',
                 clientX: 100,
                 clientY: 100
@@ -114,5 +118,45 @@ describe('ContextMenu -- positioning', () => {
         expect(content).toBeInTheDocument();
         await expect.poll(() => content.getBoundingClientRect().left).toBeGreaterThanOrEqual(95);
         expect(content.getBoundingClientRect().top).toBeGreaterThanOrEqual(95);
+    });
+});
+
+describe('ContextMenu -- checkbox items', () => {
+    async function openCheckboxMenu() {
+        await openContextMenu();
+        await expect.element(page.getByTestId('bound-item')).toBeInTheDocument();
+    }
+
+    it('shows a bound value changed from outside while the menu was closed', async () => {
+        render(ContextMenuCheckboxFixture, {});
+        await flush();
+        await openCheckboxMenu();
+
+        await page.getByTestId('bound-item').click();
+        await flush();
+        await expect.element(page.getByTestId('bound-item')).not.toBeInTheDocument();
+        await expect.element(page.getByTestId('bound-value')).toHaveTextContent('true');
+
+        await page.getByTestId('external-toggle').click();
+        await flush();
+        await expect.element(page.getByTestId('bound-value')).toHaveTextContent('false');
+
+        await openCheckboxMenu();
+        await expect
+            .element(page.getByTestId('bound-item'))
+            .toHaveAttribute('aria-checked', 'false');
+    });
+
+    it('remembers an unbound item across a close and reopen', async () => {
+        render(ContextMenuCheckboxFixture, {});
+        await flush();
+        await openCheckboxMenu();
+
+        await page.getByTestId('free-item').click();
+        await flush();
+        await expect.element(page.getByTestId('free-item')).not.toBeInTheDocument();
+
+        await openCheckboxMenu();
+        await expect.element(page.getByTestId('free-item')).toHaveAttribute('aria-checked', 'true');
     });
 });

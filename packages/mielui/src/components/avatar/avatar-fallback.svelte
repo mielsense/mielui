@@ -4,8 +4,8 @@
     import { getAvatarContext } from './context';
 
     let { class: className, children, ...rest }: AvatarFallbackProps = $props();
-    const ctx = getAvatarContext();
-    const imageLoaded = $derived(Object.values(ctx.loadedImages).some(Boolean));
+    const context = getAvatarContext();
+    const imageLoaded = $derived(Object.values(context.loadedImages).some(Boolean));
 </script>
 
 {#if !imageLoaded}

@@ -21,6 +21,7 @@ export function code(values: PlaygroundValues<typeof controls>): string {
         placement: changed(values.placement, 'top')
     });
     const trigger = attributes({
+        variant: 'outline',
         showOnClick: values.showOnClick
     });
     const panel = attributes({
@@ -37,14 +38,11 @@ export function code(values: PlaygroundValues<typeof controls>): string {
         : content(values.label);
 
     return `<script lang="ts">
-    import { Button } from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
 </script>
 
 <Tooltip.Root${root}>
-    <Tooltip.Trigger${trigger}>
-        <Button variant="outline">Sync status</Button>
-    </Tooltip.Trigger>
+    <Tooltip.Trigger${trigger}>Sync status</Tooltip.Trigger>
     <Tooltip.Content${panel}>${body}</Tooltip.Content>
 </Tooltip.Root>`;
 }

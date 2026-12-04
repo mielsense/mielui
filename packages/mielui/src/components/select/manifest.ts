@@ -8,10 +8,13 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *        - select-trigger always sets aria-label (robust fallback).
  *        - aria-modal no longer applied for role="listbox" (only
  *          dialog/alertdialog get it).
+ * 3.0.0 Built on ui-sdk's Select. The list opens in the top layer, and an
+ *        empty single value maps to ui-sdk's `null`. The trigger styles
+ *        its open state with `data-open`.
  */
 export const manifest: Manifest = {
     name: 'select',
-    version: '2.3.0',
+    version: '3.0.0',
     visibility: 'public',
     description:
         'Listbox-based single or multiple select with bindable value and Trigger/Value/Content/Item/Label subparts.',
@@ -38,8 +41,8 @@ export const manifest: Manifest = {
         'utils.travelingHighlight'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
-        'bits-ui': '^2.19.2',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'

@@ -5,6 +5,16 @@
 
     let { children, class: className, ...rest }: TaskStepsLabelProps = $props();
     const item = getTaskStepContext();
+    const toneClass = $derived.by(() => {
+        if (item.status === 'pending') {
+            return 'text-foreground-muted';
+        }
+        if (item.status === 'error') {
+            return 'text-[var(--mielui-error-text)]';
+        }
+
+        return 'text-foreground';
+    });
 </script>
 <span
     {...rest}
@@ -12,11 +22,7 @@
     class={cn(
         className,
         'min-w-0 flex-1 truncate text-[length:var(--font-size-label)] font-medium transition-colors [transition-duration:var(--motion-duration-hover)] motion-reduce:transition-none',
-        item.status === 'pending'
-            ? 'text-foreground-muted'
-            : item.status === 'error'
-              ? 'text-[var(--mielui-error-text)]'
-              : 'text-foreground'
+        toneClass
     )}
 >
     {@render children?.()}

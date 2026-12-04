@@ -32,7 +32,9 @@ export const mesh = {
     pink: 'radial-gradient(circle at 85% 15%, #e450c8 0, transparent 50%), radial-gradient(circle at 15% 85%, #ffc2d6 0, transparent 55%), #f08fc0',
     lime: 'radial-gradient(circle at 20% 20%, #d9f99d 0, transparent 55%), radial-gradient(circle at 85% 80%, #22b07d 0, transparent 55%), #7bd6a3',
     mauve: 'radial-gradient(circle at 20% 15%, #fbe4f3 0, transparent 55%), radial-gradient(circle at 85% 85%, #8e4a78 0, transparent 60%), #ba7ca5',
-    blue: 'radial-gradient(circle at 20% 15%, #dbeafe 0, transparent 55%), radial-gradient(circle at 85% 85%, #1d4ed8 0, transparent 60%), #60a5fa'
+    blue: 'radial-gradient(circle at 20% 15%, #dbeafe 0, transparent 55%), radial-gradient(circle at 85% 85%, #1d4ed8 0, transparent 60%), #60a5fa',
+    brand: 'radial-gradient(circle at 80% 15%, color-mix(in srgb, var(--color-primary) 55%, white) 0, transparent 55%), radial-gradient(circle at 20% 90%, color-mix(in srgb, var(--color-primary) 75%, black) 0, transparent 60%), var(--color-primary)',
+    ember: 'radial-gradient(circle at 18% 12%, var(--color-primary) 0, transparent 60%), radial-gradient(circle at 88% 20%, color-mix(in oklab, var(--color-primary) 55%, var(--color-background)) 0, transparent 50%), color-mix(in oklab, var(--color-background) 94%, var(--color-foreground))'
 };
 
 /** A docs group's look: a sticker glyph on a mesh, and the mesh's base color as a flat tint. */
@@ -104,10 +106,10 @@ const groupLooks: Record<string, Omit<Look, 'id' | 'title' | 'href'>> = {
     blocks: { icon: PackageIcon, mesh: mesh.orange, tint: '#f8b46b' },
     'ai-components': { icon: SparklesIcon, mesh: mesh.violet, tint: '#a78bfa' },
     'chart-components': { icon: Analytics01Icon, mesh: mesh.blue, tint: '#60a5fa' },
-    actions: { icon: MagicWand01Icon, mesh: mesh.coral, tint: '#fb7185' }
+    attachments: { icon: MagicWand01Icon, mesh: mesh.coral, tint: '#fb7185' }
 };
 
-/** The look of a component group or of Actions, by its id. */
+/** The look of a component group or of Attachments, by its id. */
 export function groupLook(id: string, title: string, href: string): Look {
     return {
         id,
@@ -125,6 +127,7 @@ const startPages = [
     '/docs/introduction',
     '/docs/installation',
     '/docs/theming',
+    '/docs/migration',
     '/docs/agent-skill'
 ];
 
@@ -133,8 +136,8 @@ export function lookFor(pathname: string): Look {
     if (startPages.some((path) => pathname.startsWith(path))) {
         return startLook;
     }
-    if (pathname.startsWith('/docs/actions')) {
-        return groupLook('actions', 'Actions', '/docs/actions');
+    if (pathname.startsWith('/docs/attachments')) {
+        return groupLook('attachments', 'Attachments', '/docs/attachments');
     }
     if (pathname.startsWith('/docs/components/')) {
         const slug = pathname.split('/')[3];

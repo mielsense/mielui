@@ -9,7 +9,7 @@
 
 <li role="presentation" aria-hidden="true" class="flex shrink-0 items-center text-foreground-muted">
     {#if children}
-        <span class={className} {...rest}>{@render children?.()}</span>
+        <span class={className} {...rest}>{@render children()}</span>
     {:else}
         <HugeiconsIcon
             icon={ChevronRight}

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { SlidersHorizontalIcon as SlidersHorizontal } from '@hugeicons/core-free-icons';
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Badge } from '@mielui/svelte/components/badge';
     import { Button } from '@mielui/svelte/components/button';
     import { Checkbox } from '@mielui/svelte/components/checkbox';
@@ -51,7 +51,7 @@
         Filters
         {#if activeCount > 0}
             <Badge variant="secondary">
-                <span use:numberShuffle={{ value: activeCount }}>{activeCount}</span>
+                <span {@attach numberShuffle({ value: activeCount })}>{activeCount}</span>
             </Badge>
         {/if}
     </Sheet.Trigger>
@@ -100,7 +100,7 @@
                 Apply filters
                 {#if activeCount > 0}
                     <Badge variant="secondary">
-                        <span use:numberShuffle={{ value: activeCount }}>{activeCount}</span>
+                        <span {@attach numberShuffle({ value: activeCount })}>{activeCount}</span>
                     </Badge>
                 {/if}
                 <Kbd shortcut="enter" />

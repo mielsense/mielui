@@ -7,7 +7,9 @@
         onProfile = () => {},
         onSettings = () => {},
         onDisabled = () => {},
-        onLogout = () => {}
+        onLogout = () => {},
+        groupClass,
+        profileValue
     }: {
         open?: boolean;
         allowClickOutside?: boolean;
@@ -15,6 +17,8 @@
         onSettings?: () => void;
         onDisabled?: () => void;
         onLogout?: () => void;
+        groupClass?: string;
+        profileValue?: string;
     } = $props();
 </script>
 
@@ -30,8 +34,8 @@
     <Command.Content {allowClickOutside}>
         <Command.Search placeholder="Search commands" />
         <Command.Results>
-            <Command.Group heading="Account">
-                <Command.Item name="profile" callback={onProfile}>
+            <Command.Group heading="Account" class={groupClass} data-testid="account-group">
+                <Command.Item name="profile" value={profileValue} callback={onProfile}>
                     <span data-testid="cmd-profile">Profile</span>
                 </Command.Item>
                 <Command.Item name="settings" callback={onSettings}>

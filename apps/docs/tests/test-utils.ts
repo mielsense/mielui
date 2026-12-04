@@ -15,3 +15,26 @@ export function queryRequired<T extends Element = HTMLElement>(
         `Expected to find an element matching "${selector}"`
     );
 }
+
+export function pageScrollLocked() {
+    return [document.documentElement, document.body].some((element) => {
+        return element.style.overflow === 'hidden';
+    });
+}
+
+export function nextFrame() {
+    return new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+    });
+}
+
+/** Waits until the transitions an overlay started on open or close have finished. */
+export async function transitionsSettled() {
+    await nextFrame();
+    await nextFrame();
+    await Promise.all(
+        document.getAnimations().map((animation) => {
+            return animation.finished.catch(() => {});
+        })
+    );
+}

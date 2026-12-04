@@ -11,7 +11,7 @@
         ...rest
     }: SheetCloseProps = $props();
 
-    const { state: sheetState } = getSheetContext();
+    const sheet = getSheetContext();
 </script>
 
 <Button
@@ -20,10 +20,9 @@
     variant="ghost"
     onclick={(event) => {
         onclick?.(event);
-        if (event.defaultPrevented) {
-            return;
+        if (!event.defaultPrevented) {
+            sheet.state.open = false;
         }
-        sheetState.open = false;
     }}
     class={className}
     {...rest}

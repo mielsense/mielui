@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from 'tailwind-variants/lite';
 
 export const alert = tv({
     base: '@container rounded-[calc(var(--radius-xl)*var(--mielui-squircle,1))] [corner-shape:squircle] border-[length:var(--border-size)] border-border bg-card text-foreground shadow-[var(--elevation-1)]'

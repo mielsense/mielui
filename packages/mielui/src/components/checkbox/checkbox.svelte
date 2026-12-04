@@ -103,10 +103,10 @@
     />
 
     <span
-        use:pressable
+        {@attach pressable}
         data-ui="checkbox-box"
         data-state={checked ? 'checked' : 'unchecked'}
-        class={checkboxBox({ checked: checked ?? false, size })}
+        class={cn(checkboxBox({ checked: checked ?? false, size }))}
         aria-hidden="true"
     >
         <HugeiconsIcon
@@ -123,7 +123,7 @@
     {#if label || description}
         <div class="flex flex-col justify-center">
             {#if label}
-                <span id={metadata.labelId} class={checkboxText()} role="presentation">
+                <span id={metadata.labelId} class={cn(checkboxText())} role="presentation">
                     {label}
                 </span>
             {/if}

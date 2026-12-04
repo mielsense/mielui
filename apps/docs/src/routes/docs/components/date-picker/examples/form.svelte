@@ -1,11 +1,10 @@
 <script lang="ts">
-    import { CalendarDate, type DateValue } from '@internationalized/date';
     import { Button } from '@mielui/svelte/components/button';
     import * as DatePicker from '@mielui/svelte/components/date-picker';
 
-    let value = $state<DateValue | undefined>();
+    let value = $state<string | null>(null);
     let submitted = $state('');
-    let readonly = $state(false);
+    let readOnly = $state(false);
 </script>
 
 <form
@@ -19,20 +18,20 @@
                 return `${name}=${entry}`;
             })
             .join(', ');
-        readonly = true;
+        readOnly = true;
     }}
     onreset={() => {
         submitted = '';
-        readonly = false;
+        readOnly = false;
     }}
 >
     <DatePicker.Root
         bind:value
         required
-        {readonly}
-        placeholder={new CalendarDate(2026, 9, 17)}
-        minValue={new CalendarDate(2026, 9, 1)}
-        maxValue={new CalendarDate(2026, 12, 31)}
+        {readOnly}
+        defaultMonth="2026-09"
+        min="2026-09-01"
+        max="2026-12-31"
     >
         <div class="grid gap-2">
             <DatePicker.Label>Appointment date</DatePicker.Label>
@@ -41,7 +40,7 @@
                 <DatePicker.Trigger />
             </div>
         </div>
-        <DatePicker.Content align="end">
+        <DatePicker.Content>
             <DatePicker.Calendar />
         </DatePicker.Content>
     </DatePicker.Root>

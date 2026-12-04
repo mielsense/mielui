@@ -21,8 +21,8 @@
 
 <svelte:element
     this={tag}
-    data-ui="folder-card-title"
     {...rest}
+    data-ui="folder-card-title"
     id={folderCard.titleId}
     class={cn(
         className,

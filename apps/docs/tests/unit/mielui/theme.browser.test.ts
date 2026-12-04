@@ -3,9 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 const PARITY_PROPERTIES = [
     '--mielui-edge-highlight',
-    '--mielui-border-inset-scale',
     '--mielui-surface',
-    '--mielui-inset-position',
     '--color-primary-stroke',
     '--chart-2',
     '--chart-3',

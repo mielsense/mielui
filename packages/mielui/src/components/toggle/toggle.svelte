@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Toggle as BitsToggle } from 'bits-ui';
+    import { Toggle as TogglePrimitive } from '@ui-sdk/svelte/toggle';
     import type { ToggleProps } from '.';
     import { toggle } from './variants';
 
@@ -12,23 +12,29 @@
         variant = 'default',
         children,
         onPressedChange,
+        value,
         ...rest
     }: ToggleProps = $props();
 </script>
 
-<BitsToggle.Root bind:pressed {disabled} {onPressedChange} {...rest} id={rest.id ?? undefined}>
-    {#snippet child({ props })}
+<TogglePrimitive
+    {...rest}
+    bind:pressed
+    {disabled}
+    onPressedChange={(next) => {
+        onPressedChange?.(next);
+    }}
+>
+    {#snippet render({ props, state })}
         <button
             {...props}
             type="button"
-            use:pressable
+            {value}
+            {@attach pressable}
             data-ui="toggle"
-            data-state={pressed ? 'on' : 'off'}
-            aria-pressed={pressed}
-            {disabled}
-            class={cn(className, toggle({ variant, pressed, size }))}
+            class={cn(className, toggle({ variant, pressed: state.pressed, size }))}
         >
             {@render children?.()}
         </button>
     {/snippet}
-</BitsToggle.Root>
+</TogglePrimitive>

@@ -21,8 +21,6 @@ export type BrandMarkProps = {
     label?: string;
 };
 
-export type { NumberShuffleOptions } from './actions/number-shuffle';
-export { numberShuffle } from './actions/number-shuffle';
 export type {
     AttachmentItemProps,
     AttachmentLabels,
@@ -111,6 +109,8 @@ export type {
     ToolVariant
 } from './ai-components/tool';
 export * as Tool from './ai-components/tool';
+export type { NumberShuffleOptions } from './attachments/number-shuffle';
+export { numberShuffle } from './attachments/number-shuffle';
 export type {
     CodeBlockActionsProps,
     CodeBlockContentProps,
@@ -136,17 +136,22 @@ export type {
     ColorPickerPlaneProps,
     ColorPickerPresetsProps,
     ColorPickerPreviewProps,
-    ColorPickerProps
+    ColorPickerProps,
+    ColorPickerTriggerProps
 } from './blocks/color-picker';
 export * as ColorPicker from './blocks/color-picker';
 export type {
+    CommandContentProps,
+    CommandGroupProps,
     CommandHeaderProps,
     CommandItem,
     CommandItemProps,
     CommandLabels,
     CommandProps,
     CommandResultsProps,
-    CommandSearchProps
+    CommandSearchProps,
+    CommandSeparatorProps,
+    CommandTriggerProps
 } from './blocks/command';
 export * as Command from './blocks/command';
 export type {
@@ -321,9 +326,15 @@ export type {
 } from './components/alert';
 export * as Alert from './components/alert';
 export type {
-    AlertDialogActionProps,
+    AlertDialogCloseProps,
+    AlertDialogConfirmProps,
     AlertDialogContentProps,
-    AlertDialogProps
+    AlertDialogDescriptionProps,
+    AlertDialogFooterProps,
+    AlertDialogHeaderProps,
+    AlertDialogProps,
+    AlertDialogTitleProps,
+    AlertDialogTriggerProps
 } from './components/alert-dialog';
 export * as AlertDialog from './components/alert-dialog';
 export type { AvatarFallbackProps, AvatarImageProps, AvatarProps } from './components/avatar';
@@ -366,7 +377,9 @@ export type {
     ComboboxContentProps,
     ComboboxItem,
     ComboboxItemProps,
+    ComboboxLabelProps,
     ComboboxLabels,
+    ComboboxResultsProps,
     ComboboxRootProps,
     ComboboxTriggerProps
 } from './components/combobox';
@@ -407,24 +420,32 @@ export type {
 } from './components/dialog';
 export * as Dialog from './components/dialog';
 export type {
+    DrawerBodyProps,
     DrawerCloseProps,
     DrawerContentProps,
     DrawerDescriptionProps,
+    DrawerFooterProps,
     DrawerHandleProps,
+    DrawerHeaderProps,
     DrawerOverlayProps,
-    DrawerPortalProps,
-    DrawerRegionProps,
-    DrawerRootProps,
+    DrawerProps,
     DrawerTitleProps,
     DrawerTriggerProps
 } from './components/drawer';
 export * as Drawer from './components/drawer';
 export type {
     DropdownMenuCheckboxItemProps,
+    DropdownMenuContentProps,
     DropdownMenuItemProps,
+    DropdownMenuLabelProps,
     DropdownMenuProps,
     DropdownMenuRadioGroupProps,
-    DropdownMenuRadioItemProps
+    DropdownMenuRadioItemProps,
+    DropdownMenuSeparatorProps,
+    DropdownMenuSubContentProps,
+    DropdownMenuSubProps,
+    DropdownMenuSubTriggerProps,
+    DropdownMenuTriggerProps
 } from './components/dropdown-menu';
 export * as DropdownMenu from './components/dropdown-menu';
 export type {

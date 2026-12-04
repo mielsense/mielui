@@ -396,17 +396,6 @@ function themingMarkdown(): string {
         '',
         fence('console', sourceExample),
         '',
-        '## Borders',
-        '',
-        'Framed surfaces are a white frame holding a recessed inset in the page background. Set `chrome.borders` to `"single"` so the inset meets the border of the frame, or `"double"` for a gutter between the two. The default is `"single"`.',
-        '',
-        fence(
-            'ts',
-            "const theme = {\n    ...DEFAULT_THEME,\n    chrome: { borders: 'single' as const }\n};\n\nconst css = themeToCss(theme);"
-        ),
-        '',
-        'The setting covers inset layouts: dialogs, sheets, drawers, toasts, Notch, code blocks, diffs, inset tables, inset and panel cards, alerts, and composers. Menus, selects, comboboxes, popovers, hover cards, date-picker panels, and chart tooltips always use a single border.',
-        '',
         '## Chart colors',
         '',
         '`--chart-1` through `--chart-5` color data series in order. Cartesian charts, pie charts, gauges, and heatmaps read them. Explicit series colors and semantic gauge tones still take precedence.',
@@ -415,10 +404,6 @@ function themingMarkdown(): string {
             'css',
             ':root {\n  --chart-1: #b8a1f2;\n  --chart-2: #f49d9d;\n  --chart-3: #8bc7f5;\n  --chart-4: #8ed8b0;\n  --chart-5: #f2d77d;\n}'
         ),
-        '',
-        '## Inset strip position',
-        '',
-        '`--mielui-inset-position` moves exposed chrome above or below its inset content. It takes `top` or `bottom`. Without that token, components keep their authored order. Override it locally with `class="[--mielui-inset-position:top]"` when a header must stay above its content. Data tables keep filters above rows and pagination below them.',
         '',
         '## Edge highlights',
         '',
@@ -446,6 +431,8 @@ Mielui is a component library for Svelte 5 and Tailwind v4. It includes componen
 Start with everyday controls, compose larger interfaces from named parts, and tune everything through one set of theme tokens. Each component page pairs a live preview with source examples and an API reference.
 
 ${catalogList}
+
+Interactive components build on [ui-sdk](https://ui-sdk.dev), a headless library that handles focus, keyboard navigation, dismissal, and positioning. Mielui adds the styling, motion, and composed parts on top, and installs ui-sdk with the package.
 
 ## Choose how to use it
 
@@ -600,6 +587,7 @@ pnpm dlx @mielui/svelte list
 
 - Tailwind v3 is not supported. Mielui needs v4 \`@theme\` and \`color-mix\`.
 - Dark mode uses a \`.dark\` class on \`<html>\`.
+- ui-sdk: Installed with the package. Copied components need \`@ui-sdk/svelte\` and \`@ui-sdk/core\` at exactly \`0.1.0-beta.24\`, and \`mielui add\` offers to install them.
 - Built-in theme presets install with \`pnpm dlx @mielui/svelte add theme <slug>\`. Use \`default\` to start with the default preset.
 
 ## Next
@@ -618,13 +606,14 @@ export function llmsTxt(origin: string): string {
     const links = [
         ['Complete documentation', '/llms-full.txt'],
         ['Agent skill', '/docs/agent-skill.md'],
-        ['Actions', '/docs/actions.md'],
-        ['Morph', '/docs/actions/morph.md'],
-        ['Number shuffle', '/docs/actions/number-shuffle.md'],
-        ['Shimmer', '/docs/actions/shimmer.md'],
+        ['Attachments', '/docs/attachments.md'],
+        ['Morph', '/docs/attachments/morph.md'],
+        ['Number shuffle', '/docs/attachments/number-shuffle.md'],
+        ['Shimmer', '/docs/attachments/shimmer.md'],
         ['Introduction', '/docs/introduction.md'],
         ['Installation', '/docs/installation.md'],
         ['Theming', '/docs/theming.md'],
+        ['Migrating to 0.5', '/docs/migration.md'],
         ['Changelog', '/docs/changelog.md'],
         ['Components index', '/docs/components.md'],
         ['Brand Mark', '/docs/brand-mark.md'],

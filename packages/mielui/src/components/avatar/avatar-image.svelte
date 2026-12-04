@@ -4,7 +4,7 @@
     import { getAvatarContext } from './context';
 
     let { class: className, src, alt = '', onload, onerror, ...rest }: AvatarImageProps = $props();
-    const ctx = getAvatarContext();
+    const context = getAvatarContext();
     const id = $props.id();
     const source = $derived(JSON.stringify([src, rest.srcset, rest.sizes]));
     let failedSource = $state<string>();
@@ -12,9 +12,9 @@
 
     $effect(() => {
         void source;
-        ctx.loadedImages[id] = Boolean(element?.complete && element.naturalWidth > 0);
+        context.loadedImages[id] = Boolean(element?.complete && element.naturalWidth > 0);
         return () => {
-            delete ctx.loadedImages[id];
+            delete context.loadedImages[id];
         };
     });
 </script>
@@ -28,14 +28,14 @@
             {alt}
             onload={(event) => {
                 if (event.currentTarget === element) {
-                    ctx.loadedImages[id] = true;
+                    context.loadedImages[id] = true;
                 }
                 onload?.(event);
             }}
             onerror={(event) => {
                 if (event.currentTarget === element) {
                     failedSource = source;
-                    ctx.loadedImages[id] = false;
+                    context.loadedImages[id] = false;
                 }
                 onerror?.(event);
             }}

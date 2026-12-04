@@ -1,18 +1,26 @@
 <script lang="ts">
     import { cn, type WithElement } from '@mielui/svelte/utils';
-    import { DatePicker as DatePickerPrimitive } from 'bits-ui';
+    import type { HTMLLabelAttributes } from 'svelte/elements';
+    import { getDatePickerContext } from './context';
     import { dateLabelClasses } from './variants';
 
     let {
         class: className,
         element = $bindable(null),
+        for: htmlFor,
+        children,
         ...rest
-    }: WithElement<DatePickerPrimitive.LabelProps> = $props();
+    }: WithElement<HTMLLabelAttributes, HTMLLabelElement> = $props();
+    const context = getDatePickerContext();
 </script>
 
-<DatePickerPrimitive.Label
-    {...rest}
-    bind:ref={element}
+<label
     data-ui="date-picker-label"
+    {...rest}
+    bind:this={element}
+    for={htmlFor ?? context.labelFor}
+    data-disabled={context.disabled || undefined}
     class={cn(className, dateLabelClasses)}
-/>
+>
+    {@render children?.()}
+</label>

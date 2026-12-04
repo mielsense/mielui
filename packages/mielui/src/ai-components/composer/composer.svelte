@@ -1,7 +1,6 @@
 <script lang="ts">
     import { AlertCircleIcon as CircleAlert } from '@hugeicons/core-free-icons';
     import { cn } from '@mielui/svelte/utils';
-    import { insetLayout } from '../../components/_internal/inset-layout';
     import { createSubmission } from '../../components/_internal/submission.svelte';
     import { overlaySurface } from '../../components/_internal/surface';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
@@ -127,7 +126,6 @@
     <form
         bind:this={form}
         {...rest}
-        use:insetLayout
         data-ui="composer-form"
         data-surface={surface}
         data-state={effectiveStatus}
@@ -138,7 +136,7 @@
         class={cn(
             className,
             overlaySurface(surface),
-            'mielui-modal-frame flex w-full flex-col overflow-hidden bg-background text-foreground shadow-[var(--elevation-1)] [--mielui-modal-inset:calc(var(--spacing)*0.75*var(--mielui-border-inset-scale,1))] transition-[background-color,border-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none has-[[data-ui=composer-input]:focus-visible]:border-primary has-[[data-ui=composer-input]:focus-visible]:shadow-[var(--focus-ring),var(--elevation-1)] data-[state=error]:border-[color-mix(in_srgb,var(--color-error)_70%,transparent)] data-[state=error]:shadow-[0_0_0_calc(var(--border-size)*2)_color-mix(in_srgb,var(--color-error)_25%,transparent),var(--elevation-1)]'
+            'mielui-modal-frame flex w-full flex-col overflow-hidden bg-background text-foreground shadow-[var(--elevation-1)] transition-[background-color,border-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none has-[[data-ui=composer-input]:focus-visible]:border-primary has-[[data-ui=composer-input]:focus-visible]:shadow-[var(--focus-ring),var(--elevation-1)] data-[state=error]:border-[color-mix(in_srgb,var(--color-error)_70%,transparent)] data-[state=error]:shadow-[0_0_0_calc(var(--border-size)*2)_color-mix(in_srgb,var(--color-error)_25%,transparent),var(--elevation-1)]'
         )}
     >
         {@render children?.()}

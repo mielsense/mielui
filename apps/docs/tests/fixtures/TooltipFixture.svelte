@@ -13,9 +13,7 @@
 </script>
 
 <Tooltip.Root {delay} {closeDelay} {placement}>
-    <Tooltip.Trigger>
-        <button type="button" data-testid="tooltip-trigger">Hover me</button>
-    </Tooltip.Trigger>
+    <Tooltip.Trigger data-testid="tooltip-trigger">Hover me</Tooltip.Trigger>
     <Tooltip.Content>
         <span data-testid="tooltip-body">Tooltip content</span>
     </Tooltip.Content>

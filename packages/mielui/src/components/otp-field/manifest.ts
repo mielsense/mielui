@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'otp-field',
-    version: '2.0.0',
+    version: '3.0.0',
     visibility: 'public',
     description: 'Accessible one-time code input with customizable visual cells.',
     files: [
@@ -14,10 +14,11 @@ export const manifest: Manifest = {
         'components/otp-field/manifest.ts'
     ],
     components: ['_internal/utils'],
-    shared: ['utils.cn'],
+    shared: ['components/_internal/caret', 'utils.cn'],
     peerDependencies: {
-        svelte: '^5.56.0',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
-        'bits-ui': '^2.19.2'
+        svelte: '^5.56.0'
     }
 };

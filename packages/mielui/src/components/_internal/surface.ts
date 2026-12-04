@@ -26,3 +26,14 @@ export function tooltipSurface(surface?: 'solid' | 'glass') {
 
     return surface === 'glass' ? tooltipGlassClasses : inheritedTooltipGlassClasses;
 }
+
+/** A Dropdown Menu or Context Menu panel, submenus included: a float frame kept in the viewport. */
+export const menuPanelClasses =
+    'mielui-popup mielui-motion-panel mielui-float-frame flex min-w-48 flex-col overflow-hidden text-sm text-foreground outline-none shadow-[var(--elevation-float)] max-w-[min(var(--available-width,100vw),calc(100vw-calc(var(--spacing)*4)))] max-h-[min(var(--available-height,100vh),calc(100vh-calc(var(--spacing)*4)))]';
+
+/**
+ * The scrolling list inside a menu panel. Rows sit one spacing unit in, and the traveling
+ * highlight takes the error tint on a destructive row.
+ */
+export const menuListClasses =
+    'mielui-inset-surface flex min-h-0 flex-col overflow-auto overscroll-contain p-1 [&>*]:shrink-0 [&:has([data-destructive]:is(:hover,:focus-visible,[data-highlighted]))>.mielui-item-highlight]:bg-[var(--color-error-soft)]';

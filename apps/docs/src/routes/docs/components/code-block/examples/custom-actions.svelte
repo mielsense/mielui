@@ -1,6 +1,5 @@
 <script lang="ts">
     import { PencilEdit02Icon as Pencil, PlayIcon as Play } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as CodeBlock from '@mielui/svelte/components/code-block';
     import { Textarea } from '@mielui/svelte/components/textarea';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
@@ -26,33 +25,29 @@ LIMIT 50;`);
         <CodeBlock.Header>
             <CodeBlock.Actions>
                 <Tooltip.Root>
-                    <Tooltip.Trigger>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Run query"
-                            onclick={() => {
+                    <Tooltip.Trigger
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Run query"
+                        onclick={() => {
                                 ran = true;
                             }}
-                        >
-                            <HugeiconsIcon icon={Play} size={15} />
-                        </Button>
+                    >
+                        <HugeiconsIcon icon={Play} size={15} />
                     </Tooltip.Trigger>
                     <Tooltip.Content>Run query</Tooltip.Content>
                 </Tooltip.Root>
                 <Tooltip.Root>
-                    <Tooltip.Trigger>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Edit query"
-                            aria-pressed={editing}
-                            onclick={() => {
+                    <Tooltip.Trigger
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Edit query"
+                        aria-pressed={editing}
+                        onclick={() => {
                                 editing = !editing;
                             }}
-                        >
-                            <HugeiconsIcon icon={Pencil} size={15} />
-                        </Button>
+                    >
+                        <HugeiconsIcon icon={Pencil} size={15} />
                     </Tooltip.Trigger>
                     <Tooltip.Content>Edit query</Tooltip.Content>
                 </Tooltip.Root>

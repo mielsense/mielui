@@ -4,7 +4,7 @@ import path from 'node:path';
 import * as clack from '@clack/prompts';
 import pc from 'picocolors';
 import { CONFIG_FILE, DEFAULT_CONFIG, loadConfig, saveConfig } from '../config';
-import { BASE_PEER_DEPENDENCIES, loadRegistryIndex } from '../registry';
+import { BASE_PEER_DEPENDENCIES, loadRegistryIndex, PINNED_BASE_VERSIONS } from '../registry';
 import {
     declaredDependencies,
     detectPackageManager,
@@ -119,7 +119,11 @@ export async function init(options: InitOptions) {
     if (missing.length > 0) {
         const pm = detectPackageManager(cwd);
         warn(`missing peer dependencies: ${missing.map((d) => pc.yellow(d)).join(', ')}`);
-        console.log(`  install with ${pc.cyan(installCommand(pm, missing))}`);
+        const specifiers = missing.map((dep) => {
+            const version = PINNED_BASE_VERSIONS[dep];
+            return version ? `${dep}@${version}` : dep;
+        });
+        console.log(`  install with ${pc.cyan(installCommand(pm, specifiers))}`);
     }
 
     ok(

@@ -76,11 +76,11 @@ describe('Toaster shared client stack', () => {
         expect(regions.length).toBe(1);
     });
 
-    it('portals the stack onto document.body', () => {
+    it('renders the stack in the top layer as a manual popover', () => {
         render(ToasterFixture);
-        toast({ title: 'ported', persistent: true });
+        toast({ title: 'layered', persistent: true });
 
         const region = document.querySelector('[aria-label="Notifications"]');
-        expect(region?.parentElement?.parentElement).toBe(document.body);
+        expect(region?.closest('[popover="manual"]')).not.toBeNull();
     });
 });

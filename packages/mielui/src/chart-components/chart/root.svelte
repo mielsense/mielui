@@ -89,7 +89,7 @@
                 </tr>
             </thead>
             <tbody>
-                {#each data as row, index}
+                {#each data as row, index (index)}
                     <tr>
                         <th scope="row">{context.label(index)}</th>
                         {#each context.keys as key (key)}

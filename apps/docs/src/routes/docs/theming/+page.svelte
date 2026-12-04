@@ -205,35 +205,6 @@
         <CodeBlock code={sourceExample} lang="shell" copy="overlay" />
     </section>
 
-    <section id="overlay-borders" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Borders</Typography.H2>
-        <Typography.Text variant="body" class="m-0">
-            <InlineText
-                text='Framed surfaces are a white frame holding a recessed inset in the page background. Set `chrome.borders` to `"single"` so the inset meets the border of the frame, or `"double"` for a gutter between the two. The default is `"single"`. Studio exposes this choice as Borders on the Surface tab.'
-            />
-        </Typography.Text>
-        <CodeBlock
-            copy="overlay"
-            lang="typescript"
-            code={`const theme = {
-    ...DEFAULT_THEME,
-    chrome: { borders: 'single' as const }
-};
-
-const css = themeToCss(theme);`}
-        />
-        <Typography.Text variant="body" class="m-0">
-            The setting covers inset layouts: dialogs, sheets, drawers, toasts, Notch, code blocks,
-            diffs, inset tables, inset and panel cards, alerts, and composers. Inset variants keep
-            their content padding and footer composition.
-        </Typography.Text>
-        <Typography.Text variant="body" class="m-0">
-            Menus, selects, comboboxes, popovers, hover cards, date-picker panels, and chart
-            tooltips always use a single border, so a small floating panel never shows stacked
-            edges. Glass, shadows, focus, and edge highlights remain independent of the setting.
-        </Typography.Text>
-    </section>
-
     <section id="chart-colors" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Chart colors</Typography.H2>
         <Typography.Text variant="body" class="m-0">
@@ -252,20 +223,6 @@ const css = themeToCss(theme);`}
   --chart-5: #f2d77d;
 }`}
         />
-    </section>
-
-    <section id="inset-position" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Inset strip position</Typography.H2>
-        <Typography.Text variant="body" class="m-0">
-            <InlineText
-                text="In Theme Studio, Surface, then Inset strip, moves exposed chrome above or below its inset content. Studio exports `--mielui-inset-position` as `top` or `bottom`. Without that token, components keep their authored order."
-            />
-        </Typography.Text>
-        <Typography.Text variant="body" class="m-0">
-            <InlineText
-                text='Override it locally with `class="[--mielui-inset-position:top]"` when a header must stay above its content, as the installation command tabs do. Data tables keep filters above rows and pagination below them.'
-            />
-        </Typography.Text>
     </section>
 
     <section id="edge-highlights" class="scroll-mt-20 flex flex-col gap-4">

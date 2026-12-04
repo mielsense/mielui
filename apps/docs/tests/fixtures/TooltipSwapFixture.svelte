@@ -1,17 +1,17 @@
 <script lang="ts">
     import * as Tooltip from '@mielui/svelte/components/tooltip';
+
+    let { label = 'Alpha' }: { label?: string } = $props();
 </script>
 
-<Tooltip.Root delay={10} closeDelay={500}>
-    <Tooltip.Trigger>
-        <button type="button" data-testid="trigger-a">A</button>
-    </Tooltip.Trigger>
-    <Tooltip.Content><span>Alpha</span></Tooltip.Content>
-</Tooltip.Root>
+<Tooltip.Provider delay={10} closeDelay={500}>
+    <Tooltip.Root>
+        <Tooltip.Trigger data-testid="trigger-a">A</Tooltip.Trigger>
+        <Tooltip.Content>{label}</Tooltip.Content>
+    </Tooltip.Root>
 
-<Tooltip.Root delay={10} closeDelay={500}>
-    <Tooltip.Trigger>
-        <button type="button" data-testid="trigger-b">B</button>
-    </Tooltip.Trigger>
-    <Tooltip.Content><span>Bravo</span></Tooltip.Content>
-</Tooltip.Root>
+    <Tooltip.Root>
+        <Tooltip.Trigger data-testid="trigger-b">B</Tooltip.Trigger>
+        <Tooltip.Content>Bravo</Tooltip.Content>
+    </Tooltip.Root>
+</Tooltip.Provider>

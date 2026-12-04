@@ -8,6 +8,7 @@
     import { Button } from '@mielui/svelte/components/button';
     import { Spinner } from '@mielui/svelte/components/spinner';
     import { cn } from '@mielui/svelte/utils';
+    import { Progress } from '@ui-sdk/svelte/progress';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { AttachmentItemProps } from '.';
     import { findAttachmentLabels } from './context';
@@ -97,15 +98,11 @@
         <span class="min-w-0 truncate">{file.name}</span>
 
         {#if status === 'uploading'}
-            <span
-                data-ui="attachment-progress"
-                role="progressbar"
-                aria-label={progressLabel}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={safeProgress}
-                class="sr-only"
-            ></span>
+            <Progress value={safeProgress ?? null} aria-label={progressLabel}>
+                {#snippet render({ props })}
+                    <span {...props} data-ui="attachment-progress" class="sr-only"></span>
+                {/snippet}
+            </Progress>
         {:else}
             <span role={status === 'error' ? 'alert' : 'status'} class="sr-only">
                 {statusText}
@@ -207,20 +204,17 @@
             {/if}
 
             {#if status === 'uploading'}
-                <div
-                    data-ui="attachment-progress"
-                    role="progressbar"
+                <Progress
+                    value={safeProgress ?? null}
                     aria-label={progressLabel}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={safeProgress}
+                    data-ui="attachment-progress"
                     class="h-1 w-full overflow-hidden rounded-full bg-secondary"
                 >
                     <div
                         class="h-full rounded-full bg-primary"
                         style:width={safeProgress === undefined ? '33.333%' : `${safeProgress}%`}
                     ></div>
-                </div>
+                </Progress>
             {/if}
         </div>
 

@@ -58,15 +58,17 @@
 {#snippet resetButton()}
     {#if reset?.changed}
         <Tooltip.Root>
-            <Tooltip.Trigger>
-                <button
-                    type="button"
-                    aria-label={`Reset ${label} to the preset`}
-                    class="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-[var(--radius-sm)] text-foreground-muted hover:bg-foreground/[0.08] hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] motion-reduce:transition-none"
-                    onclick={reset.run}
-                >
-                    <HugeiconsIcon icon={Undo} size={13} />
-                </button>
+            <Tooltip.Trigger onclick={reset.run}>
+                {#snippet render({ props })}
+                    <button
+                        {...props}
+                        type="button"
+                        aria-label={`Reset ${label} to the preset`}
+                        class="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-[var(--radius-sm)] text-foreground-muted hover:bg-foreground/[0.08] hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] motion-reduce:transition-none"
+                    >
+                        <HugeiconsIcon icon={Undo} size={13} />
+                    </button>
+                {/snippet}
             </Tooltip.Trigger>
             <Tooltip.Content>Reset to preset</Tooltip.Content>
         </Tooltip.Root>

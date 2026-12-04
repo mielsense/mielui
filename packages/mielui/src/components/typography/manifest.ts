@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'typography',
-    version: '1.1.0',
+    version: '1.1.1',
     visibility: 'public',
     description:
         'Document headings, role-based text, inline code, and compact interface typography primitives.',
@@ -26,7 +26,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     },

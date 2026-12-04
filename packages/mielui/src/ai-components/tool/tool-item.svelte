@@ -21,10 +21,10 @@
 </script>
 
 <div
+    {...rest}
     data-ui="tool-item"
     data-kind={kind}
     class={cn(className, 'flex min-w-0 items-center gap-2')}
-    {...rest}
 >
     <HugeiconsIcon
         icon={Icon}

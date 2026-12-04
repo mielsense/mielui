@@ -33,7 +33,7 @@
 
     const frameClasses = [
         'mielui-inset-frame flex aspect-5/4 min-w-0 flex-col overflow-clip shadow-[var(--elevation-1)]',
-        '[--mielui-border-inset-scale:0] [--mielui-plate-radius:var(--radius-xl)]',
+        '[--mielui-plate-radius:var(--radius-xl)]',
         '[--folder-card-radius:var(--radius-lg)]',
         '[--folder-card-body:var(--color-card)]',
         '[--folder-card-ink:var(--color-foreground)]',
@@ -64,21 +64,21 @@
 
 {#if href !== undefined}
     <a
+        {...rest as HTMLAnchorAttributes}
         data-ui="folder-card"
         data-tone={tone}
         {href}
         {onclick}
-        {...rest as HTMLAnchorAttributes}
         class={cn(className, frameClasses, linkClasses)}
     >
         {@render surface()}
     </a>
 {:else if onclick}
     <article
+        {...rest as HTMLAttributes<HTMLElement>}
         data-ui="folder-card"
         data-tone={tone}
         data-disabled={disabled || undefined}
-        {...rest as HTMLAttributes<HTMLElement>}
         class={cn(
             className,
             frameClasses,
@@ -97,9 +97,9 @@
     </article>
 {:else}
     <article
+        {...rest as HTMLAttributes<HTMLElement>}
         data-ui="folder-card"
         data-tone={tone}
-        {...rest as HTMLAttributes<HTMLElement>}
         class={cn(className, frameClasses)}
     >
         {@render surface()}

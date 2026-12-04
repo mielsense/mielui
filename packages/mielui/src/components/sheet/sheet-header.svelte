@@ -7,7 +7,6 @@
     let { class: className, children, showClose = true, ...rest }: SheetHeaderProps = $props();
 
     const sheet = getSheetContext();
-    const sheetState = sheet.state;
 </script>
 
 <div
@@ -21,7 +20,7 @@
         <OverlayClose
             aria-label={sheet.labels?.close}
             onclick={() => {
-                sheetState.open = false;
+                sheet.state.open = false;
             }}
         />
     {/if}

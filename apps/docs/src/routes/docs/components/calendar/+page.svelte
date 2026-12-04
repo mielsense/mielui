@@ -1,5 +1,4 @@
 <script lang="ts">
-    import type { DateValue } from '@internationalized/date';
     import * as Calendar from '@mielui/svelte/components/calendar';
     import { CodeBlock } from '@mielui/svelte/components/code-block';
     import * as Typography from '@mielui/svelte/components/typography';
@@ -7,11 +6,10 @@
     import InlineText from '#lib/components/docs/inline-text.svelte';
     import PageIntro from '#lib/components/docs/page-intro.svelte';
     import {
-        isBooked,
         maxDate,
         minDate,
         startDate,
-        weekendMatcher
+        unavailableDates
     } from '#lib/components/docs/playground/calendar.js';
     import ConstraintsExample from './examples/constraints.svelte';
     import ConstraintsExampleSrc from './examples/constraints.svelte?raw';
@@ -27,16 +25,15 @@
     import WeeksExampleSrc from './examples/weeks.svelte?raw';
     import { code as playgroundCode, controls as playgroundControls } from './playground';
 
-    let date = $state<DateValue | undefined>(startDate);
+    let date = $state<string | null>(startDate);
 
     const usageCode = `<script lang="ts">
-    import type { DateValue } from '@internationalized/date';
     import * as Calendar from '@mielui/svelte/components/calendar';
 
-    let value = $state<DateValue | undefined>();
+    let value = $state<string | null>(null);
 </${'script'}>
 
-<Calendar.Root bind:value calendarLabel="Meeting date" />`;
+<Calendar.Root bind:value />`;
 </script>
 
 <svelte:head>
@@ -50,35 +47,26 @@
         <Playground controls={playgroundControls} code={playgroundCode}>
             {#snippet children(values)}
                 {const root = $derived({
-                    calendarLabel: 'Meeting date',
                     locale: values.locale,
                     weekdayFormat: values.weekdayFormat,
-                    numberOfMonths: values.numberOfMonths,
+                    months: values.months,
                     disabled: values.disabled,
-                    minValue: values.bounds ? minDate : undefined,
-                    maxValue: values.bounds ? maxDate : undefined,
-                    isDateDisabled: values.weekends ? weekendMatcher(values.locale) : undefined,
-                    isDateUnavailable: values.unavailable ? isBooked : undefined
+                    min: values.bounds ? minDate : undefined,
+                    max: values.bounds ? maxDate : undefined,
+                    unavailable: unavailableDates(values)
                 })}
                 <div class="mielui-plate max-w-full">
                     {#if values.header === 'selects'}
                         <Calendar.Root bind:value={date} {...root}>
-                            {#snippet children({ months, weekdays })}
-                                <Calendar.Header>
-                                    <Calendar.MonthSelect />
-                                    <Calendar.YearSelect />
-                                </Calendar.Header>
-                                <div class="flex max-w-full flex-wrap justify-center gap-3">
-                                    {#each months as month (month.value.toString())}
-                                        <Calendar.Month
-                                            {month}
-                                            {weekdays}
-                                            locale={values.locale}
-                                            showHeading={values.numberOfMonths > 1}
-                                        />
-                                    {/each}
-                                </div>
-                            {/snippet}
+                            <Calendar.Header>
+                                <Calendar.MonthSelect />
+                                <Calendar.YearSelect />
+                            </Calendar.Header>
+                            <div class="flex max-w-full flex-wrap justify-center gap-3">
+                                {#each Array.from({ length: values.months }, (_, offset) => offset) as offset (offset)}
+                                    <Calendar.Month {offset} showHeading={values.months > 1} />
+                                {/each}
+                            </div>
                         </Calendar.Root>
                     {:else}
                         <Calendar.Root bind:value={date} {...root} />
@@ -94,17 +82,16 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
-            Bind a DateValue, or undefined for no selection. The default view renders Header,
-            PrevButton, Heading, NextButton and Month, the same parts you can compose yourself. Use
-            Range Calendar for a start and end date.
+            Bind an ISO date string such as 2026-09-17, or null for no selection. The default view
+            renders Header, PrevButton, Heading, NextButton and Month, the same parts you can
+            compose yourself. Use Range Calendar for a start and end date.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
-            Use CalendarDate from @internationalized/date for date-only values, or parseDate for ISO
-            date strings. Bind placeholder to control the visible month. An explicit locale and
-            placeholder keep server and client formatting predictable. Avoid converting a date-only
-            selection through a UTC JavaScript Date to store it; value.toString() preserves its
-            calendar date.
+            Values are date-only ISO strings with no time or time zone, so no date library is
+            needed; the date helpers in @ui-sdk/core/date handle arithmetic. Bind month, such as
+            2026-09, to control the visible month. Avoid converting a date through a JavaScript Date
+            to store it; the string already is the calendar date.
         </Typography.Text>
     </section>
     <section id="examples" class="scroll-mt-20 flex flex-col gap-8">
@@ -119,8 +106,8 @@
         <div id="constraints" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">Constraints</Typography.H3>
             <Typography.Text variant="supporting">
-                Restrict the selectable dates with minValue, maxValue and isDateDisabled.
-                Unavailable dates remain focusable and indicate invalid selections; disabled dates
+                Restrict the selectable dates with min, max and unavailable. Dates outside min and
+                max cannot be focused; unavailable dates, here the weekends, stay focusable but
                 cannot be selected.
             </Typography.Text>
             <ComponentPreview code={ConstraintsExampleSrc}>
@@ -130,8 +117,8 @@
         <div id="navigation" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">Month and year navigation</Typography.H3>
             <Typography.Text variant="supporting">
-                Replace the default header with MonthSelect and YearSelect. Supply an explicit years
-                array to make the navigation range clear.
+                Replace the default header with MonthSelect and YearSelect. YearSelect offers the
+                years from min to max, so set both to make the navigation range clear.
             </Typography.Text>
             <ComponentPreview code={NavigationExampleSrc}>
                 <NavigationExample />
@@ -141,18 +128,19 @@
     <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Composition and accessibility</Typography.H2>
         <Typography.Text>
-            Root exposes a children snippet with months and weekdays. Keep the default Month, or
-            compose Grid, GridHead, GridBody, GridRow, HeadCell, Cell and Day to restyle individual
-            regions. Month also accepts a day(date) snippet. Header, Heading, PrevButton,
-            NextButton, MonthSelect and YearSelect can be omitted, reordered or replaced with
-            another documented composition.
+            Pass children to Root to replace the default header and months. Keep the default Month,
+            or compose Grid, Weekdays, Weekday, Weeks and Day to restyle individual regions. Grid
+            and Month take offset, the index of the month they show. Month also accepts a day(date)
+            snippet. Header, Heading, PrevButton, NextButton, MonthSelect and YearSelect can be
+            omitted, reordered or replaced with another documented composition.
         </Typography.Text>
         <Typography.Text>
             Styled parts forward native attributes and expose bind:element for their underlying
-            element. Arrow keys move between days, Page Up and Page Down change the visible month,
-            and Enter or Space selects. Focus and selection are distinct. Disabled dates cannot be
-            selected; readonly calendars remain navigable. The today indicator and unavailable
-            strike-through provide cues beyond color.
+            element. Arrow keys move between days, Home and End go to the start and end of the week,
+            Page Up and Page Down change the visible month, Shift with Page Up or Page Down changes
+            the year, and Enter or Space selects. Focus and selection are distinct. A disabled
+            calendar has no tab stop; a readOnly calendar remains navigable. The today indicator and
+            unavailable strike-through provide cues beyond color.
         </Typography.Text>
         <Typography.Text>
             The standalone calendar does not create a form field. Add a named hidden input when it
@@ -165,12 +153,12 @@
         <Typography.H2 class="docs-section-heading">Selection events</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`onValueChange` runs with the new date each time the selection changes. Clicking the selected date again clears it, and the callback then receives `undefined`. Set `preventDeselect` to keep a date selected until another one replaces it."}
+                text={"`onValueChange` runs with the new ISO date and change details each time the selection changes. Clicking the selected date again clears it, and the callback then receives `null`. Set `deselectable={false}` to keep a date selected until another one replaces it."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"The calendar also tracks a placeholder, the date that decides which month is on screen. `onPlaceholderChange` runs when that moves, for example when someone pages to the next month. `initialFocus` moves keyboard focus to the selected day, or today, as soon as the calendar mounts."}
+                text={"The calendar also tracks `month`, the first month on screen, such as `2026-09`. `onMonthChange` runs when that moves, for example when someone pages to the next month. `onFocusedChange` runs before keyboard focus moves to another day."}
             />
         </Typography.Text>
         <ComponentPreview code={EventsExampleSrc}>
@@ -181,12 +169,12 @@
         <Typography.H2 class="docs-section-heading">Weeks and months</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`weekStartsOn` sets the first column, from 0 for Sunday to 6 for Saturday, and falls back to the locale. `weekdayFormat` picks `narrow`, `short` or `long` weekday names. `fixedWeeks` is on by default and always draws six rows so the height never jumps between months. Turn it off to draw only the weeks a month needs. Days from the neighbouring months fill the grid and cannot be selected. Set `disableDaysOutsideMonth={false}` to make them selectable."}
+                text={"`weekStartsOn` sets the first column, from 0 for Sunday to 6 for Saturday, and falls back to the locale. `weekdayFormat` picks `narrow`, `short`, `long` or `two-letter` weekday names. `fixedWeeks` is on by default and always draws six rows so the height never jumps between months. Turn it off to draw only the weeks a month needs. Days from the neighbouring months fill the grid; pressing one selects it and shows its month. Set `showOutsideDays={false}` to leave those cells blank."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`numberOfMonths` shows several months side by side. With more than one, the arrows move a single month at a time unless you set `pagedNavigation`, which jumps by the number of months shown."}
+                text={"`months` shows several months side by side. With more than one, the arrows move a single month at a time unless you set `pageBy=\"page\"`, which jumps by the number of months shown."}
             />
         </Typography.Text>
         <ComponentPreview code={WeeksExampleSrc}>
@@ -197,17 +185,17 @@
         <Typography.H2 class="docs-section-heading">Unavailable dates and formats</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`isDateDisabled` removes a date from play: it cannot be focused or picked. `isDateUnavailable` is softer. An unavailable date is struck through and can still be focused, so keyboard users can read why it is off limits, and picking it marks the value invalid."}
+                text={"`unavailable` takes ISO dates, `{ from, to }` spans, `{ weekday: [0, 6] }` for weekends, `{ before }`, `{ after }`, a function, or a list of these. An unavailable date is struck through and can still be focused, so keyboard users can read why it is off limits, but it cannot be picked. Dates outside `min` and `max` cannot be focused at all."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`monthFormat` and `yearFormat` on Root control how the heading and the selects name months and years. Each takes an `Intl` style such as `short` or `2-digit`, or a function that receives the number and returns the text. MonthSelect and YearSelect take the same two props to override the format for their own options, and YearSelect takes `years`, the exact list of years to offer."}
+                text={"`monthFormat` on Root controls how the heading and MonthSelect name months: `narrow`, `short` or `long`. YearSelect offers the years from `min` to `max`, or ten years either side of the year shown when they are missing."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"When you compose the calendar yourself, every part except Root and Month accepts `child`, a snippet that receives the part's props so you can render your own element with them, and `style` for inline styles. Month takes `showHeading` to print the month name above its grid, which Root turns on by itself when it shows more than one month."}
+                text={"When you compose the calendar yourself, Weekdays takes a `children(index)` snippet and Weeks a `children(cell)` snippet, so you can render your own Weekday and Day. Day and Weekday take a `children(state)` snippet for custom content. Month takes `showHeading` to print the month name above its grid, which Root turns on by itself when it shows more than one month."}
             />
         </Typography.Text>
         <ComponentPreview code={UnavailableExampleSrc}>

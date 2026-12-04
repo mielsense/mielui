@@ -5,6 +5,7 @@
     import { getCssDuration, springEase } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
     import type { TransitionConfig } from 'svelte/transition';
+    import ToolbarButton from '../../blocks/toolbar/toolbar-button.svelte';
     import { buttonAttributes } from '../../components/_internal/button-attributes';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { ComposerSubmitProps } from '.';
@@ -84,41 +85,49 @@
     }
 </script>
 
-<Button
-    bind:element
-    {...buttonAttributes(rest)}
-    type={action === 'stop' || isPending ? 'button' : 'submit'}
-    variant="primary"
-    data-ui="composer-submit"
-    data-state={action}
-    disabled={isDisabled || isPending}
-    aria-busy={isPending}
-    aria-label={actionLabel}
-    onclick={handleClick}
-    class={cn(
-        className,
-        action === 'stop' && stopClasses,
-        'ms-auto size-[var(--size-icon-md)] shrink-0 p-0'
-    )}
->
-    {#if children}
-        {@render children({ action, generating: context.generating ?? false, empty })}
-    {:else}
-        {#key glyph}
-            <span in:glyphIn class="grid place-items-center">
-                {#if glyph === 'pending'}
-                    <Spinner size={16} aria-hidden="true" />
-                {:else if glyph === 'stop'}
-                    <HugeiconsIcon icon={Square} size={9} fill="currentColor" aria-hidden="true" />
-                {:else}
-                    <HugeiconsIcon
-                        icon={ArrowUp02Icon}
-                        size={16}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                    />
-                {/if}
-            </span>
-        {/key}
-    {/if}
-</Button>
+<ToolbarButton {...buttonAttributes(rest)} disabled={isDisabled || isPending} onclick={handleClick}>
+    {#snippet render({ props })}
+        <Button
+            bind:element
+            {...props}
+            type={action === 'stop' || isPending ? 'button' : 'submit'}
+            variant="primary"
+            data-ui="composer-submit"
+            data-state={action}
+            disabled={isDisabled || isPending}
+            aria-busy={isPending}
+            aria-label={actionLabel}
+            class={cn(
+                className,
+                action === 'stop' && stopClasses,
+                'ms-auto size-[var(--size-icon-md)] shrink-0 p-0'
+            )}
+        >
+            {#if children}
+                {@render children({ action, generating: context.generating ?? false, empty })}
+            {:else}
+                {#key glyph}
+                    <span in:glyphIn class="grid place-items-center">
+                        {#if glyph === 'pending'}
+                            <Spinner size={16} aria-hidden="true" />
+                        {:else if glyph === 'stop'}
+                            <HugeiconsIcon
+                                icon={Square}
+                                size={9}
+                                fill="currentColor"
+                                aria-hidden="true"
+                            />
+                        {:else}
+                            <HugeiconsIcon
+                                icon={ArrowUp02Icon}
+                                size={16}
+                                strokeWidth={2}
+                                aria-hidden="true"
+                            />
+                        {/if}
+                    </span>
+                {/key}
+            {/if}
+        </Button>
+    {/snippet}
+</ToolbarButton>

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { themedSlide } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
+    import { connectDisclosureContent } from '../../components/_internal/disclosure';
     import type { ToolContentProps } from '.';
     import { getToolContext } from './context';
 
@@ -14,36 +15,21 @@
         ...rest
     }: ToolContentProps = $props();
     const tool = getToolContext();
-    const unregister = tool.registerContent();
-    let transitionRevision = 0;
-
-    $effect(() => {
-        return unregister;
+    const transitions = connectDisclosureContent({
+        disclosure: tool,
+        get onintrostart() {
+            return onintrostart;
+        },
+        get onintroend() {
+            return onintroend;
+        },
+        get onoutrostart() {
+            return onoutrostart;
+        },
+        get onoutroend() {
+            return onoutroend;
+        }
     });
-
-    type TransitionEvent = CustomEvent<null> & {
-        currentTarget: EventTarget & HTMLDivElement;
-    };
-
-    function handleIntroStart(event: TransitionEvent) {
-        transitionRevision = tool.transitionStart(true);
-        onintrostart?.(event);
-    }
-
-    function handleIntroEnd(event: TransitionEvent) {
-        tool.transitionComplete(true, transitionRevision);
-        onintroend?.(event);
-    }
-
-    function handleOutroStart(event: TransitionEvent) {
-        transitionRevision = tool.transitionStart(false);
-        onoutrostart?.(event);
-    }
-
-    function handleOutroEnd(event: TransitionEvent) {
-        tool.transitionComplete(false, transitionRevision);
-        onoutroend?.(event);
-    }
 </script>
 
 {#if tool.open}
@@ -54,10 +40,10 @@
         inert={!tool.open}
         aria-hidden={!tool.open}
         transition:themedSlide={{ durationVar: '--motion-duration-panel', fallback: 220 }}
-        onintrostart={handleIntroStart}
-        onintroend={handleIntroEnd}
-        onoutrostart={handleOutroStart}
-        onoutroend={handleOutroEnd}
+        onintrostart={transitions.onintrostart}
+        onintroend={transitions.onintroend}
+        onoutrostart={transitions.onoutrostart}
+        onoutroend={transitions.onoutroend}
         class={cn(
             className,
             'mt-1 flex flex-col gap-1.5 pb-1',

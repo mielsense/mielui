@@ -1,8 +1,8 @@
 <script lang="ts">
-    import Button from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import type { HTMLButtonAttributes } from 'svelte/elements';
     import { buttonAttributes } from '../../components/_internal/button-attributes';
+    import { Button } from '../../components/button';
     import { getToastContext } from './context';
     import type { ToastAction } from './lib.svelte';
 
@@ -10,21 +10,22 @@
         action,
         children,
         class: className,
-        onclick,
         ...rest
     }: HTMLButtonAttributes & { action: ToastAction } = $props();
+
     const context = getToastContext();
+    const attributes = $derived(buttonAttributes(rest));
 </script>
 
 <Button
-    {...buttonAttributes(rest)}
+    {...attributes}
     type="button"
     variant={action.variant ?? 'outline'}
     size="sm"
     data-ui="toast-action"
     class={cn(className, 'shrink-0')}
-    onclick={(event: MouseEvent) => {
-        onclick?.(event as MouseEvent & { currentTarget: EventTarget & HTMLButtonElement });
+    onclick={(event) => {
+        attributes.onclick?.(event);
         if (event.defaultPrevented) {
             return;
         }

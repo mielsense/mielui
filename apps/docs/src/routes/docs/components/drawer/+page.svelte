@@ -36,21 +36,19 @@
 
 <Drawer.Root bind:open>
     <Drawer.Trigger>Open</Drawer.Trigger>
-    <Drawer.Portal>
-        <Drawer.Overlay />
-        <Drawer.Content>
-            <Drawer.Handle />
-            <Drawer.Header>
-                <Drawer.Title>Title</Drawer.Title>
-                <Drawer.Description>Describe what lives here.</Drawer.Description>
-            </Drawer.Header>
-            <Drawer.Body>Panel content</Drawer.Body>
-            <Drawer.Footer>
-                <Drawer.Close>Cancel</Drawer.Close>
-                <Button>Save</Button>
-            </Drawer.Footer>
-        </Drawer.Content>
-    </Drawer.Portal>
+    <Drawer.Overlay />
+    <Drawer.Content>
+        <Drawer.Handle />
+        <Drawer.Header>
+            <Drawer.Title>Title</Drawer.Title>
+            <Drawer.Description>Describe what lives here.</Drawer.Description>
+        </Drawer.Header>
+        <Drawer.Body>Panel content</Drawer.Body>
+        <Drawer.Footer>
+            <Drawer.Close>Cancel</Drawer.Close>
+            <Button>Save</Button>
+        </Drawer.Footer>
+    </Drawer.Content>
 </Drawer.Root>`;
 </script>
 
@@ -72,34 +70,32 @@
             {#snippet children(values)}
                 <Drawer.Root
                     bind:open={playgroundOpen}
-                    direction={values.direction}
+                    side={values.side}
                     dismissible={values.dismissible}
                 >
                     <Drawer.Trigger>Filters</Drawer.Trigger>
-                    <Drawer.Portal>
-                        <Drawer.Overlay />
-                        <Drawer.Content surface={values.glass ? 'glass' : undefined}>
-                            {#if values.handle}
-                                <Drawer.Handle />
+                    <Drawer.Overlay />
+                    <Drawer.Content surface={values.glass ? 'glass' : undefined}>
+                        {#if values.handle}
+                            <Drawer.Handle />
+                        {/if}
+                        <Drawer.Header>
+                            <Drawer.Title>Filters</Drawer.Title>
+                            {#if values.description}
+                                <Drawer.Description>
+                                    Choose what appears in your reading list.
+                                </Drawer.Description>
                             {/if}
-                            <Drawer.Header>
-                                <Drawer.Title>Filters</Drawer.Title>
-                                {#if values.description}
-                                    <Drawer.Description>
-                                        Choose what appears in your reading list.
-                                    </Drawer.Description>
-                                {/if}
-                            </Drawer.Header>
-                            <Drawer.Body class="flex flex-col gap-4">
-                                <Switch bind:checked={unreadOnly} label="Unread only" />
-                                <Switch bind:checked={showArchived} label="Show archived" />
-                            </Drawer.Body>
-                            <Drawer.Footer>
-                                <Drawer.Close>Close</Drawer.Close>
-                                <Button onclick={applyPlayground}>Apply</Button>
-                            </Drawer.Footer>
-                        </Drawer.Content>
-                    </Drawer.Portal>
+                        </Drawer.Header>
+                        <Drawer.Body class="flex flex-col gap-4">
+                            <Switch bind:checked={unreadOnly} label="Unread only" />
+                            <Switch bind:checked={showArchived} label="Show archived" />
+                        </Drawer.Body>
+                        <Drawer.Footer>
+                            <Drawer.Close>Close</Drawer.Close>
+                            <Button onclick={applyPlayground}>Apply</Button>
+                        </Drawer.Footer>
+                    </Drawer.Content>
                 </Drawer.Root>
             {/snippet}
         </Playground>
@@ -113,30 +109,30 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
-            Compose Root, Trigger, Portal, Overlay, and Content. Inside Content, use any of Handle,
-            Header, Title, Description, Body, Footer, and Close. Each part is optional: omit Handle
-            for a plain panel, or move Close into Header. Always give the drawer a Title, or an
-            aria-label on Content.
+            Compose Root, Trigger, Overlay, and Content. Inside Content, use any of Handle, Header,
+            Title, Description, Body, Footer, and Close. Each part is optional: omit Handle for a
+            plain panel, or move Close into Header. Always give the drawer a Title, or an aria-label
+            on Content.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Set `direction` on Root to `bottom` (the default), `top`, `left`, or `right`. Top and bottom drawers are centered and capped at a readable width; side drawers fill the height. Put a width class on Content to change the size, such as `w-3xl`."}
+                text={"Set `side` on Root to `bottom` (the default), `top`, `left`, or `right`. Top and bottom drawers are centered and capped at a readable width; side drawers fill the height. Put a width class on Content to change the size, such as `w-3xl`."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Content uses the same frame as Dialog and Sheet. Footer renders below the inner surface wherever you place it, and Close moves to the start of the footer so the other actions line up at the end. The theme's `chrome.borders` setting chooses single or double framing."}
+                text={"Content uses the same frame as Dialog and Sheet. Footer renders below the inner surface wherever you place it, and Close moves to the start of the footer so the other actions line up at the end."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Bind `open` or use `onOpenChange` to control visibility. `handleOnly` limits dragging to the Handle and `closeThreshold` sets how far the panel must be dragged before it closes. Scrollable content belongs in Body; add `data-vaul-no-drag` to controls with their own pointer gestures, such as a slider."}
+                text={"Bind `open` or use `onOpenChange` to control visibility. Drag the panel toward its edge to close it. Fields, sliders, and color areas keep their own drags; add `data-drawer-no-drag` to other surfaces with their own pointer gestures, such as a canvas or a map. Scrollable content belongs in Body."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Focus moves to the panel when it opens and returns to the trigger when it closes. Escape and outside presses close the drawer unless `dismissible` is false; keep a Close button for keyboard users. Reduced motion removes the open and settle animations but keeps dragging. Use [Sheet](/docs/components/sheet) when the panel does not need swipe gestures."}
+                text={"Focus moves to the panel when it opens and returns to the trigger when it closes. Escape, outside presses, and swipes close the drawer unless `dismissible` is false; Close always does, so keep one for keyboard users. Presses in the gap around the panel count as outside presses. Reduced motion removes the open and settle animations but keeps dragging. Use [Sheet](/docs/components/sheet) when the panel does not need swipe gestures."}
             />
         </Typography.Text>
     </section>
@@ -150,7 +146,7 @@
             <Typography.H3 class="docs-subsection-heading">Reading preferences</Typography.H3>
             <Typography.Text variant="supporting">
                 <InlineText
-                    text={"A settings drawer with `handleOnly` that restores the saved values when it is dismissed."}
+                    text={"A settings drawer that restores the saved values when it is dismissed."}
                 />
             </Typography.Text>
             <ComponentPreview code={HeroSrc}>
@@ -173,7 +169,7 @@
             <Typography.H3 class="docs-subsection-heading">Nested</Typography.H3>
             <Typography.Text variant="supporting">
                 <InlineText
-                    text={"Set `nested` on a drawer inside another drawer. Its backdrop sits above the parent, and closing it returns focus to its trigger in the parent panel."}
+                    text={"Put a drawer inside another drawer's Content. Its backdrop sits above the parent, Escape closes only the top drawer, and closing it returns focus to its trigger in the parent panel."}
                 />
             </Typography.Text>
             <ComponentPreview code={NestedSrc}>
@@ -198,12 +194,12 @@
         <Typography.H2 class="docs-section-heading">Dismissal and focus</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Content decides what happens when someone presses outside or hits Escape. `interactOutsideBehavior` and `escapeKeydownBehavior` each take `close`, `ignore`, `defer-otherwise-close`, or `defer-otherwise-ignore`. The two defer values hand the decision to a parent layer first, which is what a nested drawer wants. `onInteractOutside` and `onEscapeKeydown` run for each event, and calling `preventDefault()` there keeps the drawer open that one time."}
+                text={"Set `dismissible={false}` on Root to keep the drawer open through Escape, outside presses, and swipes. Close and the bound `open` still close it."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`trapFocus={false}` lets Tab leave the drawer. `onCloseAutoFocus` runs when focus is about to return to the trigger, and preventing it lets you send focus somewhere else. `preventOverflowTextSelection` stops a text selection that starts inside from spreading onto the page."}
+                text={"Focus stays inside the open drawer and the page behind it is inert. When the drawer closes, focus returns to the trigger that opened it."}
             />
         </Typography.Text>
         <ComponentPreview code={DismissalExampleSrc}>
@@ -215,12 +211,12 @@
         <Typography.H2 class="docs-section-heading">Mounting and parts</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`forceMount` on Content and Overlay keeps them in the DOM while closed, for when you run your own exit animation. `restoreScrollDelay` is the wait in milliseconds before page scrolling comes back after closing, and should be longer than that animation. Portal takes `disabled` to render the drawer in place instead of at the end of the document."}
+                text={"Content and Overlay render where you place them and open in the browser's top layer, so no portal is needed. They stay mounted until the closing slide finishes."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"On phones, `repositionInputs` on Root moves the drawer so the on-screen keyboard does not cover a focused field. Set it to false to fall back to the browser's own scrolling. Title renders a heading and `level` picks which one, from 1 to 6."}
+                text={"On phones, the drawer stays above the on-screen keyboard. Title renders an `h2` and Description a paragraph."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

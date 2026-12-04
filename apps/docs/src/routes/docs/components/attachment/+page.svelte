@@ -214,7 +214,7 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"List takes `label`, the accessible name of the list of files. Trigger accepts `element` and `onclick`, which runs before the file chooser opens. Root and Trigger render their `children`."}
+                text={"List takes `label`, the accessible name of the list of files. Trigger accepts `element` and `onclick`, which runs before the file chooser opens. Inside Composer.Toolbar or a Toolbar, Trigger joins the toolbar's arrow-key order. Root and Trigger render their `children`."}
             />
         </Typography.Text>
         <ComponentPreview code={SingleExampleSrc}>

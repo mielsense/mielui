@@ -2,7 +2,7 @@
     import type { ChartAreaProps } from '.';
     import Path from './path.svelte';
 
-    let props: ChartAreaProps = $props();
+    let { ...rest }: ChartAreaProps = $props();
 </script>
 
-<Path {...props} area />
+<Path {...rest} area />

@@ -1,27 +1,16 @@
-import { sheetIn, sheetOut } from '@mielui/svelte/transition';
 import { tick } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SheetFixture from '../../fixtures/SheetFixture.svelte';
-import { queryRequired, required } from '../../test-utils';
-
-/*
- * Sheet uses Svelte in:/out: transitions (sheetIn/sheetOut), not a
- * visible/animationend state machine. Close paths wait for the out
- * transition to finish before content leaves the document.
- *
- * Browser-runner justified per strategy Sec.7.1: portal mount/unmount,
- * focus trap, click-outside, real keyboard event propagation,
- * transition lifecycle.
- */
+import { pageScrollLocked, required, transitionsSettled } from '../../test-utils';
 
 async function flush() {
     await tick();
     await tick();
 }
 
-/** Wait long enough for sheetOut (~200–280ms) under normal motion. */
+/** Waits out the sheet's exit transition under normal motion. */
 async function waitForClose() {
     await flush();
     await new Promise((r) => setTimeout(r, 350));
@@ -62,6 +51,7 @@ describe('Sheet -- close paths', () => {
         render(SheetFixture, { open: true });
         await flush();
         await expect.element(page.getByText('Sheet Title')).toBeInTheDocument();
+        await transitionsSettled();
 
         await page.getByText('Close').click();
         await waitForClose();
@@ -127,23 +117,6 @@ describe('Sheet -- ARIA', () => {
         expect(panel?.getAttribute('data-side')).toBe('left');
     });
 
-    it('slides from the anchored edge without opacity fade', async () => {
-        render(SheetFixture, { open: true, side: 'right' });
-        await flush();
-        const panel = queryRequired(document, '[data-ui="sheet-content"]');
-        expect(panel.getAttribute('data-motion')).toBe('sheet');
-
-        const enter = sheetIn(panel, { side: 'right' });
-        const exit = sheetOut(panel, { side: 'right' });
-        expect(enter.css?.(0, 1)).toContain('translate3d(100%, 0, 0)');
-        expect(enter.css?.(1, 0)).toContain('translate3d(0%, 0, 0)');
-        expect(enter.css?.(0, 1)).not.toContain('opacity');
-        expect(exit.duration ?? 0).toBeLessThan(enter.duration ?? 0);
-
-        const leftEnter = sheetIn(panel, { side: 'left' });
-        expect(leftEnter.css?.(0, 1)).toContain('translate3d(-100%, 0, 0)');
-    });
-
     it('sets aria-labelledby to a resolvable id', async () => {
         render(SheetFixture, { open: true });
         await flush();
@@ -165,23 +138,23 @@ describe('Sheet -- body scroll lock', () => {
 
         surface.scrollTo({ top: 200 });
         expect(surface.scrollTop).toBe(200);
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
     });
 
     it('locks body scroll when open', async () => {
         render(SheetFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
     });
 
     it('restores body scroll on close', async () => {
         render(SheetFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await page.getByText('Close').click();
         await waitForClose();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 });
 

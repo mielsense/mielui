@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'question',
-    version: '1.1.0',
+    version: '1.1.1',
     visibility: 'public',
     description:
         'Inline agent question form with single-choice, multiple-choice, and free-text answers.',
@@ -31,11 +31,9 @@ export const manifest: Manifest = {
         'utils.createContext'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
-        svelte: '^5.56.0',
-        'tailwind-merge': '^3.0.0'
+        svelte: '^5.56.0'
     },
     role: ['form', 'group'],
     tier: 'tier-2'

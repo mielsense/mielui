@@ -1,0 +1,9 @@
+- The home page is redesigned as one quiet column: a short headline, a live coding-agent screen built from Mielui components, and plain notes on what's inside, in light and dark.
+- Opening search on the docs site grows the search field into the palette instead of popping it in. Reduced motion and browsers without view transitions open it at once.
+- The home page header now centers the brand, Docs link, and theme toggle in one compact row.
+- Docs pages open as soon as you press a sidebar link. Visible pages load ahead of time, and a component's API reference fills in after the page appears instead of holding it back.
+- The home page header link uses the same text size as the rest of the page.
+- The Command docs describe `Command.Item`'s `value` correctly: it replaces `name` as the text the search matches.
+- Every key of `FileDiffLabels`, `MarkdownLabels`, `ReorderListLabels`, and `MessageLabels` says what text it controls.
+- A new Migrating to 0.5 guide walks through upgrading from 0.4, including the changes TypeScript does not catch.
+- The Introduction and Installation pages say that interactive components build on ui-sdk, and which ui-sdk version copied components need.

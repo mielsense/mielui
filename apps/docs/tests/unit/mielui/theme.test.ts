@@ -11,8 +11,8 @@ describe('DEFAULT_THEME', () => {
     it('matches the public visual axes baked into ui.css', () => {
         expect(DEFAULT_THEME).toMatchObject({
             version: THEME_VERSION,
-            brand: '#ba7ca5',
-            neutral: 'true',
+            brand: '#e5808a',
+            neutral: 'moss',
             radius: 'default',
             density: 'default',
             motion: 'default',
@@ -30,7 +30,7 @@ describe('themeToCss', () => {
         expect(css).toContain('--radius-lg: 16px');
         expect(css).toContain('--radius-2xl: 28px');
         expect(css).toContain('--radius-control: 14px');
-        expect(css).toContain('--color-primary: #ba7ca5');
+        expect(css).toContain('--color-primary: #e5808a');
         expect(css).toContain('--mielui-space-unit: 3.6px');
         expect(css).toContain('--motion-duration-menu: 60ms');
         expect(css).toContain(':root {');
@@ -40,9 +40,7 @@ describe('themeToCss', () => {
     it('inherits appearance defaults when chrome and tokens are omitted', () => {
         const css = themeToCss({ ...DEFAULT_THEME, chrome: undefined, tokens: undefined });
 
-        expect(css).toContain('--mielui-border-inset-scale: 0;');
         expect(css).toContain('--mielui-surface: solid;');
-        expect(css).toContain('--mielui-inset-position: bottom;');
         expect(css).toContain('--elevation-1: 0 0 0 0 transparent;');
         expect(css).toContain('--elevation-float: 0 0 0 0 transparent;');
         expect(css).toContain(
@@ -59,20 +57,17 @@ describe('themeToCss', () => {
         const css = themeToCss({
             ...DEFAULT_THEME,
             chrome: {
-                borders: 'double',
                 surfaceShadows: true,
                 primaryStroke: false
             },
             tokens: {
                 shared: {
                     '--mielui-surface': 'glass',
-                    '--mielui-inset-position': 'top',
                     '--chart-2': '#112233'
                 }
             }
         });
 
-        expect(css).toContain('--mielui-border-inset-scale: 1;');
         expect(css).not.toContain('--elevation-1: 0 0 0 0 transparent;');
         expect(css).toContain('--color-primary-stroke: transparent;');
         expect(css.lastIndexOf('--mielui-surface: glass;')).toBeGreaterThan(

@@ -89,11 +89,17 @@ describe('Nested Dialog stacking', () => {
         render(NestedDialogFixture, { outerOpen: true, innerOpen: true });
         await flush();
 
-        const behind = document.querySelector('[data-ui="dialog-panel"][data-stacked="behind"]');
+        const behind = document.querySelector('[data-ui="dialog-panel"][data-nested-open]');
         const nestedScrim = document.querySelector('[data-ui="dialog-overlay"][data-nested]');
         expect(behind).toBeTruthy();
         expect(behind?.textContent).toContain('Change the name, or transfer this project.');
         expect(nestedScrim).toBeTruthy();
+        await expect
+            .poll(() => getComputedStyle(behind as HTMLElement).transform)
+            .toBe('matrix(0.925, 0, 0, 0.925, 0, 0)');
+        expect(
+            getComputedStyle(nestedScrim as HTMLElement).getPropertyValue('--overlay-blur')
+        ).toBe('0px');
     });
 
     it('closes only the nested dialog on Escape', async () => {

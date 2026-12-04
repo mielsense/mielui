@@ -6,6 +6,7 @@
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
     import Logo from '#lib/components/logo.svelte';
     import { getSearch } from '#lib/components/search/context.js';
+    import { openSearch } from '#lib/components/search/open-search.js';
     import { formatStarCount, GITHUB_URL } from '#lib/github.js';
     import ThemeToggle from './theme-toggle.svelte';
 
@@ -27,17 +28,20 @@
         </div>
         <Tooltip.Root>
             <Tooltip.Trigger>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Mielui on GitHub"
-                    class="size-8 text-foreground-muted hover:text-foreground"
-                >
-                    <HugeiconsIcon icon={Github} size={16} />
-                </Button>
+                {#snippet render({ props })}
+                    <Button
+                        {...props}
+                        variant="ghost"
+                        size="icon"
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Mielui on GitHub"
+                        class="size-8 text-foreground-muted hover:text-foreground"
+                    >
+                        <HugeiconsIcon icon={Github} size={16} />
+                    </Button>
+                {/snippet}
             </Tooltip.Trigger>
             <Tooltip.Content>
                 <span class="tabular-nums">GitHub · {formatStarCount(starCount)}</span>
@@ -48,8 +52,9 @@
     <div class="px-3">
         <button
             type="button"
-            onclick={() => {
-                search.open = true;
+            data-search-trigger
+            onclick={(event) => {
+                openSearch(search, event.currentTarget);
             }}
             class="press flex h-9 w-full items-center gap-2.5 rounded-[10px] border-[length:var(--border-size)] border-border bg-card ps-3 pe-1.5 text-[13px] text-foreground-muted shadow-[0_1px_2px_rgb(0_0_0/0.03)] hover:border-border-strong hover:text-foreground focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none"
         >

@@ -1,8 +1,8 @@
 <script lang="ts">
     import * as Dialog from '@mielui/svelte/components/dialog';
-    import type { DefaultProps } from '@mielui/svelte/utils';
+    import type { AlertDialogFooterProps } from '.';
 
-    let { children, ...rest }: DefaultProps = $props();
+    let { children, ...rest }: AlertDialogFooterProps = $props();
 </script>
 
 <Dialog.Footer {...rest}> {@render children?.()} </Dialog.Footer>

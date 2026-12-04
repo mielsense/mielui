@@ -1,7 +1,8 @@
 import { createContext } from 'svelte';
 
-type SearchController = {
+export type SearchController = {
     open: boolean;
+    mounted: boolean;
 };
 
 export const [getSearch, setSearch] = createContext<SearchController>();

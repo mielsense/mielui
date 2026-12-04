@@ -11,22 +11,33 @@ type RegistryOptions = {
 
 /** Raw code per tab (Copy reads the active one) plus the active/order tracking behind the directional slide. */
 export function createCodeBlockRegistry(options: RegistryOptions) {
-    const registry = $state({
-        codes: {},
-        langs: {},
-        active: untrack(() => options.value ?? ''),
-        order: [],
-        contained: untrack(() => options.highLevel),
-        theme: untrack(() => options.theme)
-    } as CodeBlockRegistry);
+    const codes = $state<Record<string, string>>({});
+    const langs = $state<Record<string, string>>({});
+    let order = $state<string[]>([]);
+    const registry: CodeBlockRegistry = {
+        codes,
+        langs,
+        get active() {
+            return options.value ?? '';
+        },
+        get order() {
+            return order;
+        },
+        set order(next) {
+            order = next;
+        },
+        get contained() {
+            return options.highLevel;
+        },
+        get theme() {
+            return options.theme;
+        }
+    };
     let composedTriggerCount = $state(0);
 
     $effect(() => {
-        registry.active = options.value ?? '';
-        registry.contained = options.highLevel;
-        registry.theme = options.theme;
         if (options.highLevel) {
-            registry.order = options.highLevelOrder;
+            order = options.highLevelOrder;
         }
     });
 

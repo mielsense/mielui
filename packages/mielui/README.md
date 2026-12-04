@@ -1,6 +1,6 @@
 # @mielui/svelte
 
-Mielui provides composable Svelte components, motion actions, and a shared theme system. Import the package or copy component source into your project with the `mielui` CLI.
+Mielui provides composable Svelte components, motion attachments, and a shared theme system. Import the package or copy component source into your project with the `mielui` CLI.
 
 Mielui is independently maintained. It originated from Sivir UI and has since developed its own component APIs, interactions, themes, documentation, and release cycle. See [UPSTREAM.md](./UPSTREAM.md) for provenance and credits.
 

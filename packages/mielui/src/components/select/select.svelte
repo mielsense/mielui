@@ -1,40 +1,22 @@
 <script lang="ts">
-    import { Select as BitsSelect } from 'bits-ui';
-    import { SvelteMap } from 'svelte/reactivity';
+    import { Select as SelectPrimitive } from '@ui-sdk/svelte/select';
     import type { SelectProps } from '.';
     import { type SelectContext, setSelectContext } from './context';
 
     let {
         children,
-        type = 'single',
-        value = $bindable(type === 'multiple' ? [] : ''),
+        value = $bindable(),
         name,
         disabled = false,
         required = false,
         open = $bindable(false),
-        onValueChange,
-        onOpenChange
+        onOpenChange,
+        ...selection
     }: SelectProps = $props();
     const singleValue = $derived(typeof value === 'string' ? value : '');
     const multipleValue = $derived(Array.isArray(value) ? value : []);
-    const selectedValues = $derived.by(() => {
-        if (type === 'multiple') {
-            return multipleValue;
-        }
-
-        return singleValue ? [singleValue] : [];
-    });
     const id = $props.id();
     let triggerId = $state(`${id}-trigger`);
-    const labels = new SvelteMap<string, string>();
-    const selectionState = {
-        get value() {
-            return type === 'multiple' ? multipleValue : singleValue;
-        },
-        get selectedLabel() {
-            return selectedValues.map((item) => labels.get(item) ?? item).join(', ');
-        }
-    };
     const context: SelectContext = {
         id,
         get triggerId() {
@@ -42,18 +24,6 @@
         },
         set triggerId(value) {
             triggerId = value;
-        },
-        state: selectionState,
-        labels,
-        get open() {
-            return open;
-        },
-        setOpen(next) {
-            if (next === open) {
-                return;
-            }
-            open = next;
-            updateOpen(next);
         }
     };
     setSelectContext(context);
@@ -64,24 +34,26 @@
         }
         onOpenChange?.(next);
     }
-    function updateSingle(next: string) {
-        value = next;
-        if (type === 'single') {
-            (onValueChange as ((value: string) => void) | undefined)?.(next);
+
+    function updateSingle(next: string | null) {
+        const nextValue = next ?? '';
+        value = nextValue;
+        if (selection.type !== 'multiple') {
+            selection.onValueChange?.(nextValue);
         }
     }
 
     function updateMultiple(next: string[]) {
         value = next;
-        if (type === 'multiple') {
-            (onValueChange as ((value: string[]) => void) | undefined)?.(next);
+        if (selection.type === 'multiple') {
+            selection.onValueChange?.(next);
         }
     }
 </script>
 
-{#if type === 'multiple'}
-    <BitsSelect.Root
-        type="multiple"
+{#if selection.type === 'multiple'}
+    <SelectPrimitive
+        multiple
         value={multipleValue}
         bind:open
         onValueChange={updateMultiple}
@@ -91,11 +63,10 @@
         {required}
     >
         {@render children?.()}
-    </BitsSelect.Root>
+    </SelectPrimitive>
 {:else}
-    <BitsSelect.Root
-        type="single"
-        value={singleValue}
+    <SelectPrimitive
+        value={singleValue === '' ? null : singleValue}
         bind:open
         onValueChange={updateSingle}
         onOpenChange={updateOpen}
@@ -104,5 +75,5 @@
         {required}
     >
         {@render children?.()}
-    </BitsSelect.Root>
+    </SelectPrimitive>
 {/if}

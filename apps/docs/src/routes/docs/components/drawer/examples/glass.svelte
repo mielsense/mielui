@@ -21,26 +21,24 @@
 <div class="flex flex-col items-center gap-3">
     <Drawer.Root bind:open>
         <Drawer.Trigger>Share reading list</Drawer.Trigger>
-        <Drawer.Portal>
-            <Drawer.Overlay />
-            <Drawer.Content surface="glass">
-                <Drawer.Handle />
-                <Drawer.Header>
-                    <Drawer.Title>Share reading list</Drawer.Title>
-                    <Drawer.Description>
-                        Choose how others can follow Weekend reading.
-                    </Drawer.Description>
-                </Drawer.Header>
-                <Drawer.Body class="flex flex-col gap-4 py-6">
-                    <Switch bind:checked={allowComments} label="Allow comments" />
-                    <Switch bind:checked={notifyFollowers} label="Notify followers" />
-                </Drawer.Body>
-                <Drawer.Footer>
-                    <Drawer.Close>Cancel</Drawer.Close>
-                    <Button onclick={share}>Share</Button>
-                </Drawer.Footer>
-            </Drawer.Content>
-        </Drawer.Portal>
+        <Drawer.Overlay />
+        <Drawer.Content surface="glass">
+            <Drawer.Handle />
+            <Drawer.Header>
+                <Drawer.Title>Share reading list</Drawer.Title>
+                <Drawer.Description>
+                    Choose how others can follow Weekend reading.
+                </Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Body class="flex flex-col gap-4 py-6">
+                <Switch bind:checked={allowComments} label="Allow comments" />
+                <Switch bind:checked={notifyFollowers} label="Notify followers" />
+            </Drawer.Body>
+            <Drawer.Footer>
+                <Drawer.Close>Cancel</Drawer.Close>
+                <Button onclick={share}>Share</Button>
+            </Drawer.Footer>
+        </Drawer.Content>
     </Drawer.Root>
 
     {#if shared}

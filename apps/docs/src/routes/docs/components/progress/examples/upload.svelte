@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Button } from '@mielui/svelte/components/button';
     import { Progress } from '@mielui/svelte/components/progress';
     import { onDestroy } from 'svelte';
@@ -40,7 +40,7 @@
         <span role="status">{status}</span>
         <span
             class="tabular-nums text-foreground-muted"
-            use:numberShuffle={{ value, format: (next) => `${next}%` }}
+            {@attach numberShuffle({ value, format: (next) => `${next}%` })}
         >
             {`${value}%`}
         </span>

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import AlertDialogFixture from '../../fixtures/AlertDialogFixture.svelte';
-import { queryRequired, required } from '../../test-utils';
+import { pageScrollLocked, queryRequired, required } from '../../test-utils';
 
 /*
  * AlertDialog is a thin dialog wrapper post-collapse-safe per pattern
@@ -212,16 +212,16 @@ describe('AlertDialog -- body scroll lock (inherited from dialog)', () => {
     it('locks body scroll when open', async () => {
         render(AlertDialogFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
     });
 
     it('restores body scroll on Cancel', async () => {
         render(AlertDialogFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await page.getByText('Cancel').click();
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 });

@@ -60,26 +60,13 @@ export function createContext<T>(name: string) {
     };
 }
 
+export type {
+    DynamicWidthOptions,
+    TravelingHighlightOptions
+} from './components/_internal/utils/attachments';
 export {
     dynamicWidth,
     pressable,
     travelingHighlight,
     visualViewportBounds
-} from './components/_internal/utils/actions';
-export {
-    clickOutside,
-    getFocusableElements,
-    inertOutside,
-    lockBodyBackground,
-    lockBodyScroll,
-    pushEscapeLayer,
-    resetBodyLocksForTests,
-    resetClickOutsideForTests,
-    resetEscapeStackForTests,
-    trapFocus
-} from './components/_internal/utils/overlays';
-export {
-    isPointInSubmenuTriangle,
-    positionFloatingPanel,
-    submenuPanelOffset
-} from './components/_internal/utils/positioning';
+} from './components/_internal/utils/attachments';

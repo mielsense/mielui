@@ -17,6 +17,10 @@ const files = import.meta.glob<StoredPart[] | ReferenceProperty[]>('../generated
     import: 'default'
 });
 
+export const referenceOwners = Object.keys(files)
+    .map((path) => path.slice(path.lastIndexOf('/') + 1, -'.json'.length))
+    .filter((name) => !/^native-\d+$/.test(name));
+
 export function componentReference(slug: string): ReferencePart[] {
     const parts = files[`../generated/api/${slug}.json`] as StoredPart[] | undefined;
     return (parts ?? []).map((part) => ({

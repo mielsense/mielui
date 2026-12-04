@@ -1,5 +1,6 @@
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
+import type { TriggerButtonProps } from '../_internal/button-attributes';
 import type { ButtonProps } from '../button';
 import Root from './dialog.svelte';
 import Body from './dialog-body.svelte';
@@ -19,7 +20,7 @@ export type DialogState = {
 
 export type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-export type DialogTriggerProps = ButtonProps;
+export type DialogTriggerProps = TriggerButtonProps;
 export type DialogTitleProps = DefaultProps;
 export type DialogHeaderProps = DefaultProps;
 export type DialogFooterProps = DefaultProps;

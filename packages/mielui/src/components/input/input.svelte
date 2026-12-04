@@ -135,12 +135,12 @@
             bind:this={element}
             {...controlAttributes}
             type="radio"
-            use:radioChecked={{
+            {@attach radioChecked({
                 checked,
                 update(next) {
                     checked = next;
                 }
-            }}
+            })}
             {value}
             {checked}
             class={cn(className, input({ variant }))}

@@ -1,18 +1,19 @@
 <script lang="ts">
     import { cn, pressable } from '@mielui/svelte/utils';
-    import { Collapsible as BitsCollapsible } from 'bits-ui';
+    import { CollapsibleTrigger } from '@ui-sdk/svelte/collapsible';
     import { disclosureTrigger } from '../_internal/disclosure/variants';
     import type { CollapsibleTriggerProps } from '.';
 
     let { class: className, children, ...rest }: CollapsibleTriggerProps = $props();
 </script>
 
-<BitsCollapsible.Trigger {...rest} id={rest.id ?? undefined}>
-    {#snippet child({ props })}
+<CollapsibleTrigger {...rest}>
+    {#snippet render({ props, state })}
         <button
             {...props}
             type="button"
-            use:pressable
+            disabled={state.disabled}
+            {@attach pressable}
             data-ui="collapsible-trigger"
             class={cn(
                 className,
@@ -23,4 +24,4 @@
             {@render children?.()}
         </button>
     {/snippet}
-</BitsCollapsible.Trigger>
+</CollapsibleTrigger>

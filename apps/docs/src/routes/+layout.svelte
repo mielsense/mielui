@@ -5,6 +5,7 @@
     import Navigation from '#lib/components/docs/navigation.svelte';
     import { stayOnPage } from '#lib/components/docs/stay-on-page.js';
     import { setSearch } from '#lib/components/search/context.js';
+    import { openSearch } from '#lib/components/search/open-search.js';
     import Header from '#lib/components/shell/header.svelte';
     import { floatingCluster } from '#lib/components/shell/look.js';
     import ScrollEdge from '#lib/components/shell/scroll-edge.svelte';
@@ -20,6 +21,7 @@
     import { inject as injectAnalytics } from '@vercel/analytics';
     import { onMount, type Snippet, untrack } from 'svelte';
     import { createDocsFontState, DEFAULT_FONT, fonts } from '#lib/fonts.svelte.js';
+    import { hydration } from '#lib/hydration.js';
     import { themeBootScript } from '#lib/theme-boot.js';
     import { dev } from '$app/env';
     import { beforeNavigate, onNavigate } from '$app/navigation';
@@ -31,7 +33,10 @@
     const studio = $state({ mode: 'components', width: 'wide', glassBackdrop: false });
     setStudioContext(studio);
 
-    const search = $state({ open: false });
+    const search = $state({
+        open: false,
+        mounted: false
+    });
     setSearch(search);
     setShell(createShell());
 
@@ -85,11 +90,16 @@
             !event.isComposing
         ) {
             event.preventDefault();
-            search.open = !search.open;
+            if (search.open) {
+                search.open = false;
+            } else {
+                openSearch(search);
+            }
         }
     }
 
     onMount(() => {
+        hydration.done = true;
         hydrateLiveThemeCss();
     });
 

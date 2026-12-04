@@ -1,69 +1,56 @@
 <script lang="ts">
-    import { Popover as PopoverPrimitive } from 'bits-ui';
-    import { onDestroy } from 'svelte';
-    import type { PopoverProps, PopoverState } from '.';
-    import { setPopoverContext } from './context';
+    import { Popover as PopoverPrimitive } from '@ui-sdk/svelte/popover';
+    import type { PopoverProps } from '.';
+    import { type PopoverContext, setPopoverContext } from './context';
 
     let {
         open = $bindable(false),
         onOpenChange,
         placement = 'bottom',
         children,
-        hoverable,
+        hoverable = false,
         delay = 0,
         closeDelay = 150,
         inert = true
     }: PopoverProps = $props();
 
-    const key = $props.id();
-    const popoverState = $state<PopoverState>({
+    const context = $state<PopoverContext>({
         get open() {
             return open;
         },
-        set open(value: boolean) {
-            if (open === value) {
-                return;
-            }
-            open = value;
-            onOpenChange?.(value);
-        },
-        buttonRef: null,
-        popoverRef: undefined,
         get placement() {
             return placement;
         },
-        closeTimeout: undefined,
-        get hoverable() {
-            return hoverable ?? false;
-        },
-        get delay() {
-            return delay;
-        },
-        get closeDelay() {
-            return closeDelay;
-        },
-        get inert() {
-            return inert;
+        content: {
+            allowClickOutside: true,
+            focusTrap: true,
+            lockScroll: true
         }
-    });
-
-    const context = $state({
-        id: key,
-        state: popoverState,
-        titleId: undefined as string | undefined
     });
     setPopoverContext(context);
 
-    onDestroy(() => {
-        if (popoverState.closeTimeout) {
-            clearTimeout(popoverState.closeTimeout);
+    const modal = $derived.by(() => {
+        if (hoverable || !context.content.focusTrap) {
+            return false;
         }
-        if (popoverState.hoverTimeout) {
-            clearTimeout(popoverState.hoverTimeout);
-        }
+
+        return inert && context.content.lockScroll ? true : 'trap-focus';
     });
 </script>
 
-<PopoverPrimitive.Root bind:open={popoverState.open}>
+<PopoverPrimitive
+    bind:open
+    {modal}
+    openOnHover={hoverable}
+    {delay}
+    {closeDelay}
+    onOpenChange={(next, details) => {
+        if (!next && details.reason === 'outside-press' && !context.content.allowClickOutside) {
+            details.cancel();
+            return;
+        }
+        onOpenChange?.(next);
+    }}
+>
     {@render children?.()}
-</PopoverPrimitive.Root>
+</PopoverPrimitive>

@@ -1,8 +1,8 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Toolbar as Primitive } from 'bits-ui';
+    import { ToggleGroup } from '@ui-sdk/svelte/toggle';
     import type { ToolbarGroupProps } from '.';
-    import { getToolbarOrientation } from './context';
+    import { readToolbarContext } from './context';
 
     let {
         element = $bindable(null),
@@ -11,51 +11,51 @@
         class: className,
         ...rest
     }: ToolbarGroupProps = $props();
-    const orientation = getToolbarOrientation();
+    const toolbar = readToolbarContext();
     const groupClass = $derived(
         cn(
             className,
-            orientation() === 'vertical' && 'flex-col items-stretch',
+            toolbar.orientation === 'vertical' && 'flex-col items-stretch',
             'flex items-center gap-1'
         )
     );
+    const attributes = $derived.by(() => {
+        const { type, onValueChange, ...forwarded } = rest;
 
-    function updateMultiple(next: string[]) {
-        value = next;
+        return forwarded;
+    });
+    const pressedValues = $derived.by(() => {
+        if (Array.isArray(value)) {
+            return value;
+        }
+
+        return value ? [value] : [];
+    });
+
+    function updateValue(next: string[]) {
         if (rest.type === 'multiple') {
+            value = next;
             rest.onValueChange?.(next);
+            return;
         }
-    }
 
-    function updateSingle(next: string) {
-        value = next;
-        if (rest.type === 'single') {
-            rest.onValueChange?.(next);
-        }
+        const selected = next[0] ?? '';
+
+        value = selected;
+        rest.onValueChange?.(selected);
     }
 </script>
-{#if rest.type === 'multiple'}
-    <Primitive.Group
-        {...rest}
-        type="multiple"
-        value={Array.isArray(value) ? value : []}
-        onValueChange={updateMultiple}
-        bind:ref={element}
-        data-ui="toolbar-group"
-        class={groupClass}
-    >
-        {@render children?.()}
-    </Primitive.Group>
-{:else}
-    <Primitive.Group
-        {...rest}
-        type="single"
-        value={typeof value === 'string' ? value : ''}
-        onValueChange={updateSingle}
-        bind:ref={element}
-        data-ui="toolbar-group"
-        class={groupClass}
-    >
-        {@render children?.()}
-    </Primitive.Group>
-{/if}
+
+<ToggleGroup
+    {...attributes}
+    value={pressedValues}
+    multiple={rest.type === 'multiple'}
+    orientation={toolbar.orientation}
+    onValueChange={updateValue}
+>
+    {#snippet render({ props })}
+        <div {...props} bind:this={element} data-ui="toolbar-group" class={groupClass}>
+            {@render children?.()}
+        </div>
+    {/snippet}
+</ToggleGroup>

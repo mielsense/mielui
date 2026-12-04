@@ -158,11 +158,6 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
-            The theme setting chrome.borders chooses "single" or "double" framing. Single is the
-            default. Single removes the extra frame while preserving content padding, composition,
-            and inset variants.
-        </Typography.Text>
-        <Typography.Text variant="supporting">
             Bind the prompt value on Root and handle submission with onSubmit. Composer waits for
             async handlers and shows the submitting state until they finish. Submit names its icon
             Send, Queue message, or Stop response to match the current action.
@@ -300,6 +295,11 @@
         <Typography.Text variant="supporting">
             <InlineText
                 text={"Input and Submit accept `element` to bind the textarea and the button."}
+            />
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            <InlineText
+                text={"Toolbar is a toolbar with one Tab stop: arrow keys, Home and End move between Attachment.Trigger, Submit, and `Toolbar.Button` parts. Render a Select, menu, or other button through `Toolbar.Button` with its `render` snippet so it joins that order; a control placed straight in the Toolbar does not."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

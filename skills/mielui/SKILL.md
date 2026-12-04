@@ -148,7 +148,7 @@ Report the Mielui components added, integration mode, verification performed, an
 
 ## Current composition contracts
 
-The catalog separates Components, Blocks, AI components, Chart components, and Actions. Public component imports remain under `@mielui/svelte/components/<slug>` even when source folders use another category. Chart, PieChart, Gauge, and Heatmap are charts. Actions use `@mielui/svelte/actions/<slug>`: morph, number-shuffle, and shimmer.
+The catalog separates Components, Blocks, AI components, Chart components, and Attachments. Public component imports remain under `@mielui/svelte/components/<slug>` even when source folders use another category. Chart, PieChart, Gauge, and Heatmap are charts. Attachments use `@mielui/svelte/attachments/<slug>`: morph, number-shuffle, and shimmer. Add each with `{@attach}`, not `use:`.
 
 Use Dialog instead of Modal, Kbd instead of Shortcut, and HugeiconsIcon with Hugeicons glyph data. Group connects real Button, Input, and trigger components; include Group.Separator between controls. Tag Input renders its tags as secondary badges.
 
@@ -158,7 +158,7 @@ Surfaces are solid by default. Glass is opt-in: set `--mielui-surface: glass` on
 
 Card is solid unless you pass `surface="glass"` to Card.Root. It does not follow the theme's glass setting the way overlays do. On inset and panel cards the frame frosts and the content surface stays close to opaque.
 
-Frames are two layers: a white frame holding a recessed inset in the stage color (`--color-background`), with header, toolbar and footer strips on the frame. They follow the theme's border setting. With single borders, the default, the inset meets the frame's border, and with double borders a gutter separates them. This applies to inset cards, dialogs, sheets, data tables, composers, toasts and code blocks. Never give a frame a fixed `--mielui-modal-inset`. Multiply by `--mielui-border-inset-scale`, which is 0 for single and 1 for double.
+Frames are two layers: a white frame holding a recessed inset in the stage color (`--color-background`), with header, toolbar and footer strips on the frame. Every frame has one border, and the inset meets it with no gutter. This applies to inset cards, dialogs, sheets, data tables, composers, toasts and code blocks. Strips render where they are written: headers before the inset, footers after it. Do not add a gutter or an inner ring to a frame.
 
 Composer.Toolbar joins the input on one surface by default. Set `variant="inset"` to keep the input on its own inset surface with the toolbar in the frame under it, like an inset Card and its footer. There is no `chrome` variant.
 
@@ -195,7 +195,7 @@ Compose Table.Root with Header, Body, Row, Head, and Cell. Caption, Footer, and 
 
 NativeSelect.Root renders a native select. Bind a string for single selection or a string array with multiple. Its size prop is the native number of visible options. Compose Option and OptGroup inside it.
 
-Apply use:shimmer from @mielui/svelte/actions/shimmer to a loading container, or set variant="shimmer" on Skeleton. Shimmer takes no options and disables itself for reduced motion. Label the loading region; the visual highlight is hidden from assistive technology.
+Add `{@attach shimmer}` from @mielui/svelte/attachments/shimmer to a loading container, or set variant="shimmer" on Skeleton. Shimmer takes no options and disables itself for reduced motion. Label the loading region; the visual highlight is hidden from assistive technology.
 
 ## Selection, uploads, and motion
 
@@ -207,4 +207,4 @@ Notch provides nonmodal edge content through Root and Content, with optional Hea
 
 Gauge distinguishes `value={null}` from a valid zero measurement. Gauge and Heatmap accept loading states and handle their own placeholder presentation. Use their documented animation options instead of adding timers around examples.
 
-Apply `use:numberShuffle={{ value }}` to a text-only element containing the final number. Keep icons and controls outside it. The action preserves accessible source text and honors reduced motion and disabled theme motion.
+Add `{@attach numberShuffle({ value })}` to a text-only element containing the final number. Keep icons and controls outside it. The attachment preserves accessible source text and honors reduced motion and disabled theme motion.

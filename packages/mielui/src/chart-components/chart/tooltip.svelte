@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import ChartTooltipSurface from '../../components/_internal/chart-tooltip-surface.svelte';
     import type { ChartTooltipProps } from '.';
     import { findChartLabels, getChartContext } from './context';
@@ -9,26 +9,30 @@
     const labels = findChartLabels();
     const chart = getChartContext();
     const selected = $derived(
-        chart.active === null ? null : chart.data[chart.active] ? chart.active : null
+        chart.active !== null && chart.data[chart.active] ? chart.active : null
     );
-    const values = $derived(
-        selected === null
-            ? []
-            : chart.keys.flatMap((key) => {
-                  const value = chart.data[selected]?.[key];
-                  return typeof value === 'number' && Number.isFinite(value)
-                      ? [
-                            {
-                                key,
-                                label: chart.config[key].label,
-                                value,
-                                formatted: chart.format(key, value),
-                                color: chart.color(key)
-                            }
-                        ]
-                      : [];
-              })
-    );
+    const values = $derived.by(() => {
+        if (selected === null) {
+            return [];
+        }
+
+        return chart.keys.flatMap((key) => {
+            const value = chart.data[selected]?.[key];
+            if (typeof value !== 'number' || !Number.isFinite(value)) {
+                return [];
+            }
+
+            return [
+                {
+                    key,
+                    label: chart.config[key].label,
+                    value,
+                    formatted: chart.format(key, value),
+                    color: chart.color(key)
+                }
+            ];
+        });
+    });
     let width = $state(180);
     let height = $state(100);
     let bounds = $state({ width: 0, height: 0 });
@@ -125,7 +129,7 @@
             'Chart categories. Use arrow keys to inspect values.'}
         class="sr-only focus-within:not-sr-only focus-within:mt-2 focus-within:flex focus-within:flex-wrap focus-within:gap-1"
     >
-        {#each chart.data as _, index}
+        {#each chart.data as _, index (index)}
             <button
                 type="button"
                 tabindex={index === currentTabStop ? 0 : -1}
@@ -164,10 +168,10 @@
                         <span class="flex-1 text-foreground-muted">{item.label}</span>
                         <span
                             class="ml-4 font-medium tabular-nums"
-                            use:numberShuffle={{
+                            {@attach numberShuffle({
                                 value: item.value,
                                 format: (value) => chart.format(item.key, value)
-                            }}
+                            })}
                         >
                             {item.formatted}
                         </span>

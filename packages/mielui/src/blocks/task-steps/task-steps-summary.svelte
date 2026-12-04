@@ -10,7 +10,10 @@
         const timer = setTimeout(() => {
             spoken = sentence;
         }, 500);
-        return () => clearTimeout(timer);
+
+        return () => {
+            clearTimeout(timer);
+        };
     });
 </script>
 <span {...rest} data-ui="task-steps-summary" role="status" aria-live="polite">

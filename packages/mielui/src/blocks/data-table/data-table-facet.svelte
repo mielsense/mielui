@@ -49,6 +49,13 @@
     );
     const operators = $derived(filterOperators(filter.type, labels?.()));
     const dateIndices = $derived<readonly (0 | 1)[]>(operator === 'between' ? [0, 1] : [0]);
+    const contentWidth = $derived.by(() => {
+        if (filter.editor || filter.type === 'date') {
+            return 'w-72';
+        }
+
+        return filter.type === 'number' ? 'w-64' : 'w-60';
+    });
 
     $effect(() => {
         if (clause) {
@@ -87,6 +94,14 @@
         commit(withBound(value, index, next));
     }
 
+    function dateLabel(index: 0 | 1) {
+        if (operator !== 'between') {
+            return labels?.()?.date ?? 'Date';
+        }
+
+        return index === 0 ? (labels?.()?.from ?? 'From') : (labels?.()?.through ?? 'Through');
+    }
+
     function numericValue(input: HTMLInputElement, index?: 0 | 1) {
         if (!input.validity.valid) {
             input.reportValidity();
@@ -114,15 +129,10 @@
         {/if}
     </Popover.Trigger>
     <Popover.Content
-        class={filter.editor || filter.type === 'date'
-            ? 'w-72'
-            : filter.type === 'number'
-              ? 'w-64'
-              : 'w-60'}
+        class={contentWidth}
         surfaceClass="flex flex-col gap-2 p-2"
         focusTrap
         lockScroll={false}
-        dismissLayer={false}
         aria-label={labels?.()?.facet?.(filter.label) ?? `${filter.label} filter`}
     >
         <Popover.Title class="px-1 text-[length:var(--font-size-body)] leading-snug">
@@ -225,20 +235,14 @@
                         value={filterDate(Array.isArray(value) ? value[index] : value)}
                         onValueChange={(date) => {
                             if (operator === 'between') {
-                                setBound(index, date?.toString());
+                                setBound(index, date ?? undefined);
                             } else {
-                                commit(date?.toString());
+                                commit(date ?? undefined);
                             }
                         }}
                     >
                         <div class="flex flex-col gap-1">
-                            <DatePicker.Label>
-                                {operator === 'between'
-                                    ? index === 0
-                                        ? (labels?.()?.from ?? 'From')
-                                        : (labels?.()?.through ?? 'Through')
-                                    : (labels?.()?.date ?? 'Date')}
-                            </DatePicker.Label>
+                            <DatePicker.Label>{dateLabel(index)}</DatePicker.Label>
                             <div class="flex items-center gap-1">
                                 <DatePicker.Input class={editorControlClass} />
                                 <DatePicker.Trigger

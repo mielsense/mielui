@@ -4,6 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import BasicComboboxExample from '../../../src/routes/docs/components/combobox/examples/basic.svelte';
 import ComboboxFixture from '../../fixtures/ComboboxFixture.svelte';
+import ComboboxRankFixture from '../../fixtures/ComboboxRankFixture.svelte';
 
 async function flush() {
     await tick();
@@ -36,13 +37,13 @@ function expectHighlightBoundsToMatch(option: HTMLElement | SVGElement) {
 }
 
 function expectOptionToBeFilteredOut(value: string) {
-    const option = document.querySelector(`[data-combobox-value="${value}"]`);
+    const option = document.querySelector(`[data-ui="combobox-result"] [data-value="${value}"]`);
     if (!option) {
         expect(option).toBeNull();
         return;
     }
 
-    const motion = option.closest('[data-combobox-result]');
+    const motion = option.closest('[data-ui="combobox-result"]');
 
     expect(motion).toHaveAttribute('data-visible', 'false');
     expect(motion).toHaveAttribute('aria-hidden', 'true');
@@ -94,6 +95,49 @@ describe('Combobox -- open and close', () => {
         await flush();
         await expect.element(page.getByText('Apple')).not.toBeVisible();
         outside.remove();
+    });
+});
+
+describe('Combobox -- trigger settings', () => {
+    it('submits the value under the trigger name and runs onopen before opening', async () => {
+        const onopen = vi.fn();
+        render(ComboboxFixture, {
+            name: 'fruit',
+            onopen
+        });
+        await flush();
+
+        expect(document.querySelector('[name="fruit"]')).toBeInTheDocument();
+        await openCombobox();
+        expect(onopen).toHaveBeenCalledTimes(1);
+
+        await page.getByText('Banana').click();
+        await flush();
+        expect(document.querySelector<HTMLTextAreaElement>('[name="fruit"]')?.value).toBe('banana');
+    });
+
+    it('opens on focus with the input appearance', async () => {
+        render(ComboboxFixture, {
+            appearance: 'input'
+        });
+        await flush();
+
+        page.getByPlaceholder('Search fruits').element().focus();
+        await flush();
+        await expect.element(page.getByText('Apple')).toBeVisible();
+    });
+
+    it('stays closed while the trigger is disabled', async () => {
+        render(ComboboxFixture, {
+            disabled: true
+        });
+        await flush();
+
+        await page.getByPlaceholder('Search fruits').click({
+            force: true
+        });
+        await flush();
+        await expect.element(page.getByText('Apple')).not.toBeVisible();
     });
 });
 
@@ -218,7 +262,7 @@ describe('Combobox -- search input', () => {
         const appleRow = page
             .getByText('Apple')
             .element()
-            .closest<HTMLElement>('[data-combobox-result]');
+            .closest<HTMLElement>('[data-ui="combobox-result"]');
         expect(appleRow).not.toBeNull();
 
         const search = page.getByPlaceholder('Search fruits').element() as HTMLInputElement;
@@ -336,5 +380,46 @@ describe('Combobox -- menu search', () => {
         expect(document.querySelector('[data-collection-active="true"]')).toHaveTextContent(
             'Banana'
         );
+    });
+});
+
+describe('Combobox -- fixed queries', () => {
+    function visibleValues() {
+        return Array.from(
+            document.querySelectorAll<HTMLElement>(
+                '[data-ui="combobox-result"][data-visible="true"]'
+            )
+        ).map((row) => row.querySelector<HTMLElement>('[data-value]')?.dataset.value);
+    }
+
+    function highlightedValue() {
+        return document.querySelector<HTMLElement>('[data-ui="combobox-result"] [data-highlighted]')
+            ?.dataset.value;
+    }
+
+    async function search(query: string) {
+        await page.getByTestId('combobox-trigger').click();
+        await flush();
+        await page.getByPlaceholder('Search fruits').fill(query);
+        await flush();
+    }
+
+    it('keeps written order and highlights the exact name over an earlier match', async () => {
+        render(ComboboxRankFixture, {});
+        await flush();
+        await search('grape');
+
+        expect(visibleValues()).toEqual(['grapefruit', 'grape']);
+        await expect.poll(highlightedValue).toBe('grape');
+    });
+
+    it('hides every item and shows the empty state for a miss', async () => {
+        render(ComboboxRankFixture, {});
+        await flush();
+        await search('zzz');
+
+        expect(visibleValues()).toEqual([]);
+        expect(highlightedValue()).toBeUndefined();
+        await expect.element(page.getByText('No results found')).toBeVisible();
     });
 });

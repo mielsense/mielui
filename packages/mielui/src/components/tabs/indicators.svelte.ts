@@ -1,5 +1,11 @@
-import { untrack } from 'svelte';
 import type { TabsState } from './context';
+
+type Rect = {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+};
 
 type IndicatorOptions = {
     readonly element: HTMLDivElement | null;
@@ -8,22 +14,11 @@ type IndicatorOptions = {
 };
 
 export function createTabIndicators(options: IndicatorOptions) {
-    type Rect = {
-        left: number;
-        top: number;
-        width: number;
-        height: number;
-    };
+    const showHover = $derived(options.state.variant === 'default');
 
-    const showHover = $derived(options.state.variant !== 'segmented');
-
-    let indicator = $state<Rect | null>(null);
     let hover = $state<Rect | null>(null);
     let hovering = $state(false);
-    let ready = $state(false);
     let hoverTarget: HTMLElement | undefined;
-
-    const ghostRect = $derived(hovering && hover ? hover : indicator);
 
     function borderBox(el: HTMLElement) {
         const style = getComputedStyle(el);
@@ -54,7 +49,12 @@ export function createTabIndicators(options: IndicatorOptions) {
         const size = borderBox(el);
         const host = options.element;
         if (!host) {
-            return { left: 0, top: 0, width: size.width, height: size.height };
+            return {
+                left: 0,
+                top: 0,
+                width: size.width,
+                height: size.height
+            };
         }
         const hostBounds = host.getBoundingClientRect();
         const hostSize = borderBox(host);
@@ -83,21 +83,11 @@ export function createTabIndicators(options: IndicatorOptions) {
             return;
         }
         const enabled = Array.from(
-            options.element.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-        ).filter((trigger) => !trigger.disabled);
+            options.element.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])')
+        );
         if (!enabled.some((trigger) => trigger.dataset.value === options.state.value)) {
             options.select(enabled[0]?.dataset.value ?? '');
         }
-    }
-
-    function measureIndicator() {
-        if (!options.element) {
-            return;
-        }
-        const active = options.element.querySelector<HTMLElement>(
-            '[role="tab"][data-state="active"]'
-        );
-        indicator = active ? rectOf(active) : null;
     }
 
     function measureHover() {
@@ -105,7 +95,7 @@ export function createTabIndicators(options: IndicatorOptions) {
             !options.element ||
             !hoverTarget ||
             !options.element.contains(hoverTarget) ||
-            hoverTarget.hasAttribute('disabled')
+            hoverTarget.hasAttribute('data-disabled')
         ) {
             hoverTarget = undefined;
             hovering = false;
@@ -120,7 +110,7 @@ export function createTabIndicators(options: IndicatorOptions) {
             return;
         }
         const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[role="tab"]');
-        if (!target || target.hasAttribute('disabled') || !options.element.contains(target)) {
+        if (!target || target.hasAttribute('data-disabled') || !options.element.contains(target)) {
             return;
         }
         hoverTarget = target;
@@ -134,19 +124,15 @@ export function createTabIndicators(options: IndicatorOptions) {
     }
 
     $effect(() => {
-        const _value = options.state.value;
-        const _orientation = options.state.orientation;
+        void options.state.value;
+        void options.state.orientation;
         let disposed = false;
-        untrack(() => {
-            queueMicrotask(() => {
-                if (disposed) {
-                    return;
-                }
-                repairSelection();
-                measureIndicator();
-                measureHover();
-                ready = true;
-            });
+        queueMicrotask(() => {
+            if (disposed) {
+                return;
+            }
+            repairSelection();
+            measureHover();
         });
         return () => {
             disposed = true;
@@ -157,10 +143,7 @@ export function createTabIndicators(options: IndicatorOptions) {
         if (!options.element) {
             return;
         }
-        const ro = new ResizeObserver(() => {
-            measureIndicator();
-            measureHover();
-        });
+        const ro = new ResizeObserver(measureHover);
         const host = options.element;
         const observed = new Set<HTMLElement>();
         ro.observe(host);
@@ -179,7 +162,6 @@ export function createTabIndicators(options: IndicatorOptions) {
                 }
             }
             repairSelection();
-            measureIndicator();
             measureHover();
         }
         syncTriggers();
@@ -188,30 +170,20 @@ export function createTabIndicators(options: IndicatorOptions) {
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['disabled', 'data-value']
+            attributeFilter: ['data-disabled', 'data-value']
         });
-        window.addEventListener('resize', measureIndicator);
         return () => {
             ro.disconnect();
             mutations.disconnect();
-            window.removeEventListener('resize', measureIndicator);
         };
     });
+
     return {
-        get indicator() {
-            return indicator;
-        },
         get hover() {
             return hover;
         },
         get hovering() {
             return hovering;
-        },
-        get ready() {
-            return ready;
-        },
-        get ghostRect() {
-            return ghostRect;
         },
         handleMouseOver,
         handleMouseLeave

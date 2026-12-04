@@ -7,7 +7,6 @@
         SquareIcon as Square,
         TextFontIcon as Type
     } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import Kbd from '@mielui/svelte/components/kbd';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
@@ -60,21 +59,19 @@
     >
         {#each tools as tool (tool.id)}
             <Tooltip.Root placement="top" delay={300}>
-                <Tooltip.Trigger>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        class={activeTool === tool.id
+                <Tooltip.Trigger
+                    variant="ghost"
+                    size="icon"
+                    class={activeTool === tool.id
                             ? 'bg-[var(--color-wash)] text-foreground'
                             : 'text-foreground-muted hover:text-foreground'}
-                        onclick={() => {
+                    onclick={() => {
                             activeTool = tool.id;
                         }}
-                        aria-label={tool.label}
-                        aria-pressed={activeTool === tool.id}
-                    >
-                        <HugeiconsIcon icon={tool.icon} size={16} />
-                    </Button>
+                    aria-label={tool.label}
+                    aria-pressed={activeTool === tool.id}
+                >
+                    <HugeiconsIcon icon={tool.icon} size={16} />
                 </Tooltip.Trigger>
                 <Tooltip.Content rich>
                     <div class="flex items-center gap-2">

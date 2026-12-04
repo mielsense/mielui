@@ -15,6 +15,7 @@
     import { Switch } from '@mielui/svelte/components/switch';
     import { TaskSteps } from '@mielui/svelte/components/task-steps';
     import * as Tool from '@mielui/svelte/components/tool';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
     import { threads } from './coding-agent-data';
 
@@ -215,18 +216,40 @@
         {/key}
         <div class="shrink-0 px-4 pb-4">
             <Composer.Root bind:value={prompt} onSubmit={send}>
-                <Composer.Input aria-label="Follow-up" placeholder="Ask for a follow-up" />
+                <Composer.Input
+                    aria-label="Follow-up"
+                    placeholder="Ask for a follow-up"
+                    class="min-h-12 pt-3 pb-1"
+                />
                 <Composer.Toolbar>
                     <Composer.Actions>
-                        <Button variant="outline" size="icon" aria-label="Add context">
-                            <HugeiconsIcon icon={Plus} size={14} />
-                        </Button>
+                        <Toolbar.Button>
+                            {#snippet render({ props })}
+                                <Button
+                                    {...props}
+                                    variant="outline"
+                                    size="icon"
+                                    aria-label="Add context"
+                                >
+                                    <HugeiconsIcon icon={Plus} size={14} />
+                                </Button>
+                            {/snippet}
+                        </Toolbar.Button>
                     </Composer.Actions>
                     <div class="ms-auto flex shrink-0 items-center gap-1">
                         <Select.Root bind:value={model}>
-                            <Select.Trigger variant="outline" class="w-auto" aria-label="Model">
-                                {model}
-                            </Select.Trigger>
+                            <Toolbar.Button>
+                                {#snippet render({ props })}
+                                    <Select.Trigger
+                                        {...props}
+                                        variant="outline"
+                                        class="w-auto"
+                                        aria-label="Model"
+                                    >
+                                        {model}
+                                    </Select.Trigger>
+                                {/snippet}
+                            </Toolbar.Button>
                             <Select.Content>
                                 {#each models as option (option)}
                                     <Select.Item value={option}>{option}</Select.Item>

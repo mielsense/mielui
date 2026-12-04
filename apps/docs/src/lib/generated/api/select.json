@@ -239,7 +239,7 @@
             806,
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
@@ -328,11 +328,11 @@
             887,
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             888,
@@ -660,7 +660,7 @@
                 "type": "\"single\" | \"multiple\" | undefined",
                 "required": false,
                 "bindable": false,
-                "default": "'single'",
+                "default": null,
                 "description": "`single` keeps one value. `multiple` allows several and makes `value` an array.",
                 "inherited": false
             },
@@ -669,7 +669,7 @@
                 "type": "string | string[] | undefined",
                 "required": false,
                 "bindable": true,
-                "default": "type === 'multiple' ? [] : ''",
+                "default": null,
                 "description": "Selected value, or an array in multiple mode. Bindable.",
                 "inherited": false
             },
@@ -715,6 +715,15 @@
                 "inherited": false
             },
             {
+                "name": "id",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Id of the trigger, so a `<label for>` can name it.",
+                "inherited": false
+            },
+            {
                 "name": "aria-labelledby",
                 "type": "string | undefined",
                 "required": false,
@@ -732,7 +741,6 @@
                 "description": "Marks the trigger as invalid for assistive technology and error styling.",
                 "inherited": false
             },
-            10,
             {
                 "name": "style",
                 "type": "string | undefined",
@@ -743,10 +751,6 @@
                 "inherited": false
             },
             17,
-            24,
-            59,
-            66,
-            69,
             73,
             {
                 "name": "onclick",

@@ -59,9 +59,3 @@
 .docs-article [data-docs-page] > #hero [data-preview-toolbar] {
     @apply h-12 px-2.5;
 }
-
-/* Code blocks follow the theme's border mode in docs, like cards: no gutter
-   around the surface with single borders, and the tab strip stays on the frame. */
-.docs-article [data-ui='code-block'] {
-    --mielui-modal-inset: calc(var(--spacing) * var(--mielui-border-inset-scale, 1));
-}

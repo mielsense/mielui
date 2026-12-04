@@ -32,16 +32,33 @@
 
     const reduced = useReducedMotion();
     const controller = createFileUploadController({
-        disabled: () => disabled,
-        onUpload: () => onUpload,
-        constraints: () => ({ accept, maxSize, maxFiles }),
-        labels: () => labels
+        get disabled() {
+            return disabled;
+        },
+        get onUpload() {
+            return onUpload;
+        },
+        get accept() {
+            return accept;
+        },
+        get maxSize() {
+            return maxSize;
+        },
+        get maxFiles() {
+            return maxFiles;
+        },
+        get labels() {
+            return labels;
+        }
     });
-    const summary = $derived(controller.summary);
 
     function add(incoming: FileList) {
         duration = getCssDuration(element, '--motion-duration-panel', 240) / 1000;
         controller.add(incoming);
+    }
+
+    function hasFiles(event: DragEvent) {
+        return Array.from(event.dataTransfer?.types ?? []).includes('Files');
     }
 
     setFileUploadContext({
@@ -49,7 +66,7 @@
             return labels;
         },
         get summary() {
-            return summary;
+            return controller.summary;
         },
         get disabled() {
             return disabled;
@@ -75,10 +92,6 @@
             depth = 0;
         }
     });
-
-    function hasFiles(event: DragEvent) {
-        return Array.from(event.dataTransfer?.types ?? []).includes('Files');
-    }
 </script>
 
 <div
@@ -156,7 +169,7 @@
         }}
     />
     {#if children}
-        {@render children(summary)}
+        {@render children(controller.summary)}
     {:else}
         <Dropzone />
         <List />

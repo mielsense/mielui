@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import type { FolderCardCountProps } from '.';
     import { findFolderCardLabels } from './context';
@@ -27,13 +27,13 @@
 </script>
 
 <span
-    data-ui="folder-card-count"
     {...rest}
+    data-ui="folder-card-count"
     class={cn(
         className,
         'ms-auto font-mono text-[length:var(--font-size-label)] tabular-nums whitespace-nowrap text-[var(--folder-card-ink-muted)]'
     )}
-    use:numberShuffle={{ value, format }}
+    {@attach numberShuffle({ value, format })}
 >
     {format(value)}
 </span>

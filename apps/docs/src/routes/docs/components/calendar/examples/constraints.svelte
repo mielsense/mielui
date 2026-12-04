@@ -1,12 +1,10 @@
 <script lang="ts">
-    import { CalendarDate, isWeekend } from '@internationalized/date';
     import * as Calendar from '@mielui/svelte/components/calendar';
 </script>
 
 <Calendar.Root
-    calendarLabel="Appointment date"
-    placeholder={new CalendarDate(2026, 9, 17)}
-    minValue={new CalendarDate(2026, 9, 17)}
-    maxValue={new CalendarDate(2026, 9, 30)}
-    isDateDisabled={(date) => isWeekend(date, 'en-US')}
+    defaultMonth="2026-09"
+    min="2026-09-17"
+    max="2026-09-30"
+    unavailable={{ weekday: [0, 6] }}
 />

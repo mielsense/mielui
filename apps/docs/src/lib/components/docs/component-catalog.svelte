@@ -20,7 +20,7 @@
         groups,
         descriptions,
         title = 'Components',
-        description = 'Browse components, blocks, charts, and motion actions.'
+        description = 'Browse components, blocks, charts, and motion attachments.'
     }: {
         groups: CatalogGroup[];
         descriptions: Record<string, string>;
@@ -30,7 +30,9 @@
 
     let query = $state('');
     const searchLabel = $derived(
-        title === 'Components' ? 'Search components and actions' : `Search ${title.toLowerCase()}`
+        title === 'Components'
+            ? 'Search components and attachments'
+            : `Search ${title.toLowerCase()}`
     );
 
     function matches(component: string): boolean {
@@ -59,21 +61,21 @@
     const visibleTotal = $derived(
         visibleGroups.reduce((sum, group) => sum + group.items.length, 0)
     );
-    const actions = $derived(groups.find((group) => group.id === 'actions')?.items ?? []);
+    const attachments = $derived(groups.find((group) => group.id === 'attachments')?.items ?? []);
     const catalogTotal = $derived(groups.reduce((total, group) => total + group.items.length, 0));
     const countLabel = $derived.by(() => {
         if (query.trim()) {
             return `${visibleTotal} of ${catalogTotal} entries`;
         }
-        if (actions.length) {
-            return `${catalogTotal - actions.length} components · ${actions.length} actions`;
+        if (attachments.length) {
+            return `${catalogTotal - attachments.length} components · ${attachments.length} attachments`;
         }
         return `${catalogTotal} components`;
     });
 
     function componentHref(component: string): string {
-        return actions.includes(component)
-            ? `/docs/actions/${component}`
+        return attachments.includes(component)
+            ? `/docs/attachments/${component}`
             : `/docs/components/${component}`;
     }
 </script>

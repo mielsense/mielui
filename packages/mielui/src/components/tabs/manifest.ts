@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'tabs',
-    version: '1.1.1',
+    version: '2.0.0',
     visibility: 'public',
     description:
         'Horizontal or vertical tabbed interface with List, Trigger, and Content subparts. Supports three visual variants and a bindable active value.',
@@ -21,8 +21,8 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn', 'utils.createContext', 'utils.pressable'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
-        'bits-ui': '^2.19.2',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

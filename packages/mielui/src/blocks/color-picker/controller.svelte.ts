@@ -1,4 +1,3 @@
-import { createContext } from '@mielui/svelte/utils';
 import { untrack } from 'svelte';
 import type { ColorPickerContext } from './context';
 import {
@@ -160,8 +159,3 @@ export function createColorPickerController(context: ColorPickerContext) {
         handleHexInput
     };
 }
-
-const { get: getColorPickerController, set: setColorPickerController } =
-    createContext<ReturnType<typeof createColorPickerController>>('color-picker-controller');
-
-export { getColorPickerController, setColorPickerController };

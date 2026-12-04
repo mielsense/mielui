@@ -126,6 +126,44 @@ pre {
     animation-timing-function: var(--ease-out);
 }
 
+/* Opening search: the trigger grows into the palette while the two crossfade and the page
+   dims underneath. */
+::view-transition-group(docs-search) {
+    overflow: clip;
+    border-radius: calc(var(--radius-2xl) * 1.5);
+    animation-duration: var(--motion-duration-spring);
+    animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(docs-search),
+::view-transition-new(docs-search) {
+    block-size: 100%;
+    object-fit: none;
+    object-position: left top;
+    animation-duration: var(--motion-duration-spring);
+    animation-timing-function: var(--ease-out);
+}
+
+:root[data-search-morph]::view-transition-old(root) {
+    animation: search-out var(--motion-duration-spring) var(--ease-out) both;
+}
+
+:root[data-search-morph]::view-transition-new(root) {
+    animation: search-in var(--motion-duration-spring) var(--ease-out) both;
+}
+
+@keyframes search-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes search-in {
+    from {
+        opacity: 0;
+    }
+}
+
 @keyframes page-out {
     to {
         opacity: 0;
@@ -361,17 +399,4 @@ html.revealed .stagger > * {
     .stagger > * {
         animation: none;
     }
-}
-
-/* The site's own ink, from mielwm: a neutral grey page with white cards in light mode, a
-   near-black page with lighter cards in dark mode. A live Studio theme writes its own style tag
-   and replaces this. */
-:root:not(:has(#mielui-live-theme-style)) {
-    --mielui-neutral-10: #f5f5f5;
-}
-
-:root.dark:not(:has(#mielui-live-theme-style)),
-:root:not(:has(#mielui-live-theme-style)) .dark {
-    --mielui-neutral-0: #161616;
-    --mielui-neutral-10: #0e0e0e;
 }

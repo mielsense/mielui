@@ -94,13 +94,7 @@
         opacity={context.active && context.active !== item.key ? 0.45 : 1}
         onpointermove={trackPointer}
         onpointerenter={trackPointer}
-        onpointerleave={() => {
-            context.active = context.focused;
-            context.pointer = undefined;
-            if (context.focused) {
-                context.anchor = document.activeElement ?? undefined;
-            }
-        }}
+        onpointerleave={context.releasePointer}
     />
     {#if context.animation === 'live' && context.motion}
         <g

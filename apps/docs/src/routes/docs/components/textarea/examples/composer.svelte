@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Button } from '@mielui/svelte/components/button';
     import { Textarea } from '@mielui/svelte/components/textarea';
 
@@ -23,7 +23,7 @@
     >
         <div class="flex items-center justify-between gap-3 px-3 pb-3">
             <span class="text-xs text-foreground-muted tabular-nums">
-                <span use:numberShuffle={{ value: message.length }}>
+                <span {@attach numberShuffle({ value: message.length })}>
                     {message.length}
                 </span>
                 characters

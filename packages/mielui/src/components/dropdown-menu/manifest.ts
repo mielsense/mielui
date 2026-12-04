@@ -9,10 +9,13 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *        "alertdialog", not for role="menu").
  * 2.2.1 Trigger and SubTrigger bind `element`, and Trigger renders the
  *        chevron its `icon` prop describes.
+ * 3.0.0 Built on the ui-sdk menu. Content no longer takes `portal` or
+ *        `dismissLayer`: the menu renders in the top layer, and an outside press
+ *        only closes it.
  */
 export const manifest: Manifest = {
     name: 'dropdown-menu',
-    version: '2.2.1',
+    version: '3.0.0',
     visibility: 'public',
     description:
         'Click-triggered menu popover with items, labels, separators, and nested submenus.',
@@ -37,7 +40,6 @@ export const manifest: Manifest = {
     components: ['_internal/utils', 'popover', 'button'],
     shared: [
         'components/_internal/button-attributes',
-        'transition',
         'components/_internal/surface',
         'hugeicons-icon',
         'utils.cn',
@@ -46,8 +48,8 @@ export const manifest: Manifest = {
         'utils.travelingHighlight'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
-        'bits-ui': '^2.19.2',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'

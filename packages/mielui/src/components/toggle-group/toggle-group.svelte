@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn, travelingHighlight } from '@mielui/svelte/utils';
-    import { ToggleGroup as BitsToggleGroup } from 'bits-ui';
+    import { ToggleGroup as ToggleGroupPrimitive } from '@ui-sdk/svelte/toggle';
     import type { ToggleGroupProps } from '.';
     import { setToggleGroupContext } from './context';
 
@@ -10,51 +10,41 @@
         disabled = false,
         size = 'sm',
         children,
-        ...mode
+        ...rest
     }: ToggleGroupProps = $props();
 
-    const type = $derived(mode.type ?? 'single');
+    const type = $derived(rest.type ?? 'single');
     const attributes = $derived.by(() => {
-        const { type, onValueChange, ...rest } = mode;
-        return rest;
+        const { type, onValueChange, ...forwarded } = rest;
+        return forwarded;
     });
 
-    function isActive(itemValue: string) {
-        if (type === 'multiple') {
-            return Array.isArray(value) && value.includes(itemValue);
+    const pressedValues = $derived.by(() => {
+        if (Array.isArray(value)) {
+            return value;
         }
-        return value === itemValue;
-    }
 
-    function updateValue(next: string | string[]) {
-        if (mode.type === 'multiple') {
-            if (!Array.isArray(next)) {
-                return;
-            }
+        return value ? [value] : [];
+    });
+
+    function updateValue(next: string[]) {
+        if (rest.type === 'multiple') {
             value = next;
-            mode.onValueChange?.(next);
-        } else {
-            if (Array.isArray(next)) {
-                return;
-            }
-            const selected = next === '' ? undefined : next;
-            value = selected;
-            mode.onValueChange?.(selected);
+            rest.onValueChange?.(next);
+            return;
         }
+        const selected = next[0];
+        value = selected;
+        rest.onValueChange?.(selected);
     }
 
     setToggleGroupContext({
         get type() {
             return type;
         },
-        get disabled() {
-            return disabled;
-        },
         get size() {
             return size;
-        },
-        isActive,
-        setValue: updateValue
+        }
     });
 
     const selection = {
@@ -80,41 +70,23 @@
     }
 </script>
 
-{#snippet group(props: Record<string, unknown>)}
-    <div
-        {...props}
-        data-ui="toggle-group"
-        data-size={size}
-        use:travelingHighlight={selection}
-        use:litPill
-        class={cn(className, track)}
-    >
-        {@render children?.()}
-    </div>
-{/snippet}
-
-{#if type === 'multiple'}
-    <BitsToggleGroup.Root
-        type="multiple"
-        value={Array.isArray(value) ? value : []}
-        onValueChange={updateValue}
-        {disabled}
-        {...attributes}
-    >
-        {#snippet child({ props })}
-            {@render group(props)}
-        {/snippet}
-    </BitsToggleGroup.Root>
-{:else}
-    <BitsToggleGroup.Root
-        type="single"
-        value={typeof value === 'string' ? value : ''}
-        onValueChange={updateValue}
-        {disabled}
-        {...attributes}
-    >
-        {#snippet child({ props })}
-            {@render group(props)}
-        {/snippet}
-    </BitsToggleGroup.Root>
-{/if}
+<ToggleGroupPrimitive
+    {...attributes}
+    value={pressedValues}
+    multiple={type === 'multiple'}
+    {disabled}
+    onValueChange={updateValue}
+>
+    {#snippet render({ props })}
+        <div
+            {...props}
+            data-ui="toggle-group"
+            data-size={size}
+            {@attach travelingHighlight(selection)}
+            {@attach litPill}
+            class={cn(className, track)}
+        >
+            {@render children?.()}
+        </div>
+    {/snippet}
+</ToggleGroupPrimitive>

@@ -1,17 +1,16 @@
 <script lang="ts">
-    import { panelMotion } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
-    import { DatePicker as DatePickerPrimitive } from 'bits-ui';
+    import { DatePickerContent } from '@ui-sdk/svelte/date-picker';
     import { overlaySurface } from '../_internal/surface';
     import type { DatePickerContentProps } from '.';
     import { getDatePickerContext } from './context';
+    import { dateContentClasses } from './variants';
 
     let {
         children,
         class: className,
         element = $bindable(null),
         surface,
-        portal = true,
         sideOffset = 6,
         align = 'start',
         collisionPadding = 8,
@@ -19,34 +18,21 @@
         ...rest
     }: DatePickerContentProps = $props();
     const context = getDatePickerContext();
+    const label = $derived(ariaLabel ?? context.labels.content);
 </script>
 
-<DatePickerPrimitive.Portal disabled={!portal}>
-    <DatePickerPrimitive.Content
-        {...rest}
-        bind:ref={element}
-        forceMount
-        {sideOffset}
-        {align}
-        {collisionPadding}
-        aria-label={ariaLabel ?? context.labels.content}
-    >
-        {#snippet child({ props, wrapperProps, open })}
-            {#if open}
-                <div {...wrapperProps} data-overlay-root class="z-[130]">
-                    <div
-                        {...props}
-                        transition:panelMotion={open}
-                        data-ui="date-picker-content"
-                        data-surface={surface}
-                        class={cn(className, overlaySurface(surface), 'z-[130] mielui-float-frame max-h-[var(--bits-popover-content-available-height)] max-w-[var(--bits-popover-content-available-width)] overflow-auto text-foreground shadow-[var(--elevation-float)] outline-none origin-[var(--bits-popover-content-transform-origin)]')}
-                    >
-                        <div class="mielui-inset-surface min-w-0 p-0">
-                            {@render children?.()}
-                        </div>
-                    </div>
-                </div>
-            {/if}
-        {/snippet}
-    </DatePickerPrimitive.Content>
-</DatePickerPrimitive.Portal>
+<DatePickerContent {...rest} aria-label={label} {sideOffset} {align} {collisionPadding}>
+    {#snippet render({ props })}
+        <div
+            {...props}
+            bind:this={element}
+            data-ui="date-picker-content"
+            data-surface={surface}
+            class={cn(className, overlaySurface(surface), dateContentClasses)}
+        >
+            <div class="mielui-inset-surface min-w-0 p-0">
+                {@render children?.()}
+            </div>
+        </div>
+    {/snippet}
+</DatePickerContent>

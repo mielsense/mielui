@@ -31,23 +31,30 @@
             : Math.min(lineHeight * visibleLines, fullHeight)
     );
     const capped = $derived(fullHeight !== undefined && fullHeight > heightLimit);
-    const expandable = $derived(
-        preview
-            ? true
-            : lineHeight === undefined || fullHeight === undefined
-              ? true
-              : fullHeight - lineHeight * visibleLines > 1
-    );
+    const expandable = $derived.by(() => {
+        if (preview || lineHeight === undefined || fullHeight === undefined) {
+            return true;
+        }
+
+        return fullHeight - lineHeight * visibleLines > 1;
+    });
     const open = $derived(expanded && expandable);
-    const height = $derived(
-        open
-            ? fullHeight === undefined
-                ? undefined
-                : Math.min(fullHeight, heightLimit)
-            : collapsedHeight
-    );
+    const height = $derived.by(() => {
+        if (!open) {
+            return collapsedHeight;
+        }
+
+        return fullHeight === undefined ? undefined : Math.min(fullHeight, heightLimit);
+    });
     const scrollable = $derived(open && capped);
     const veiled = $derived(!preview && expandable && (!open || scrollable));
+    const maxHeightStyle = $derived.by(() => {
+        if (preview) {
+            return `${heightLimit}px`;
+        }
+
+        return height === undefined && !open ? `${visibleLines}lh` : undefined;
+    });
 
     function measure() {
         if (!content) {
@@ -119,11 +126,7 @@
                 preview || scrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
             )}
             style:height={preview || height === undefined ? undefined : `${height}px`}
-            style:max-height={preview
-                ? `${heightLimit}px`
-                : height === undefined && !open
-                  ? `${visibleLines}lh`
-                  : undefined}
+            style:max-height={maxHeightStyle}
             style:scrollbar-gutter={capped ? 'stable' : undefined}
         >
             <div

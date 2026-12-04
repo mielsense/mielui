@@ -22,7 +22,7 @@ export const dataUiExample = `[data-ui='button'][data-variant='primary'] {
 }
 
 [data-ui='badge'][data-variant='secondary'] {
-  text-transform: uppercase;
+  font-weight: 600;
 }`;
 
 export const sourceExample = `# after: pnpm dlx @mielui/svelte add button
@@ -132,6 +132,6 @@ export const themeJsonFields = [
     },
     {
         label: 'chrome',
-        value: 'borders, edgeHighlight, surfaceShadows, controlShadows, dialogShadows, travelingHighlight, primaryStroke, and interactiveCursor. Turning off travelingHighlight keeps the selected fill and removes its movement.'
+        value: 'edgeHighlight, surfaceShadows, controlShadows, dialogShadows, travelingHighlight, primaryStroke, and interactiveCursor. Turning off travelingHighlight keeps the selected fill and removes its movement.'
     }
 ];

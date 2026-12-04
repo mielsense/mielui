@@ -1,9 +1,9 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Tabs as BitsTabs } from 'bits-ui';
+    import { TabsPanel } from '@ui-sdk/svelte/tabs';
     import type { TabsContentProps } from '.';
     import { getTabsContext } from './context';
-    import { tabContentId, tabTriggerId } from './id';
+    import { tabTriggerId } from './id';
 
     let {
         children,
@@ -13,27 +13,22 @@
         ...rest
     }: TabsContentProps = $props();
 
-    const tabsState = getTabsContext();
-
-    const active = $derived(tabsState.value === value);
+    const context = getTabsContext();
 </script>
 
-{#if forceMount || active}
-    <BitsTabs.Content
-        id={tabContentId(tabsState.id, value)}
-        aria-labelledby={tabTriggerId(tabsState.id, value)}
-        {value}
-        data-ui="tabs-content"
-        data-state={active ? 'active' : 'inactive'}
-        hidden={!active}
-        tabindex={0}
-        class={cn(
-            className,
-            tabsState.orientation === 'vertical' && 'min-w-0 flex-1',
-            'rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]'
-        )}
-        {...rest}
-    >
-        {@render children?.()}
-    </BitsTabs.Content>
-{/if}
+<TabsPanel {...rest} {value} keepMounted={forceMount}>
+    {#snippet render({ props })}
+        <div
+            {...props}
+            aria-labelledby={tabTriggerId(context.id, value)}
+            data-ui="tabs-content"
+            class={cn(
+                className,
+                context.orientation === 'vertical' && 'min-w-0 flex-1',
+                'rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]'
+            )}
+        >
+            {@render children?.()}
+        </div>
+    {/snippet}
+</TabsPanel>

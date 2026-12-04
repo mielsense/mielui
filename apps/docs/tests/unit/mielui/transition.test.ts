@@ -1,13 +1,8 @@
 import {
     cubicBezier,
-    dialogIn,
-    dialogOut,
     getCssDuration,
-    overlayIn,
     panelIn,
     panelOut,
-    sheetIn,
-    sheetOut,
     themedSlide
 } from '@mielui/svelte/transition';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -88,64 +83,17 @@ describe('cubicBezier', () => {
     });
 });
 
-describe('sheetIn / sheetOut', () => {
-    let node: HTMLDivElement;
-
-    beforeEach(() => {
-        node = document.createElement('div');
-        document.body.appendChild(node);
-    });
-
-    it('slides from the right by default with no opacity channel', () => {
-        const enter = sheetIn(node);
-        expect(enter.css?.(0, 1)).toBe('transform: translate3d(100%, 0, 0)');
-        expect(enter.css?.(1, 0)).toBe('transform: translate3d(0%, 0, 0)');
-    });
-
-    it('slides from the left when side=left', () => {
-        const enter = sheetIn(node, { side: 'left' });
-        expect(enter.css?.(0, 1)).toBe('transform: translate3d(-100%, 0, 0)');
-    });
-
-    it('exits faster than it enters', () => {
-        node.style.setProperty('--motion-duration-sheet', '320ms');
-        node.style.setProperty('--motion-duration-sheet-out', '220ms');
-        const enter = sheetIn(node);
-        const exit = sheetOut(node);
-        expect(enter.duration).toBe(320);
-        expect(exit.duration).toBe(220);
-    });
-});
-
 describe('motion preferences', () => {
     it('disables transitions despite explicit nonzero scoped motion tokens', () => {
         const original = window.matchMedia;
         window.matchMedia = vi.fn().mockReturnValue({ matches: true });
         const node = document.createElement('div');
         document.body.appendChild(node);
-        for (const token of [
-            'panel-in',
-            'panel-out',
-            'modal-in',
-            'modal-out',
-            'overlay',
-            'sheet',
-            'sheet-out',
-            'panel'
-        ]) {
+        for (const token of ['panel-in', 'panel-out', 'panel']) {
             node.style.setProperty(`--motion-duration-${token}`, '900ms');
         }
         try {
-            for (const transition of [
-                panelIn,
-                panelOut,
-                dialogIn,
-                dialogOut,
-                overlayIn,
-                sheetIn,
-                sheetOut,
-                themedSlide
-            ]) {
+            for (const transition of [panelIn, panelOut, themedSlide]) {
                 expect(transition(node).duration).toBe(0);
             }
             expect(getCssDuration(node, '--motion-duration-panel', 180)).toBe(900);

@@ -35,6 +35,20 @@
     <Toolbar.Button onclick={clear}>Clear</Toolbar.Button>
     <Toolbar.Link href="/docs">Help</Toolbar.Link>
 </Toolbar.Root>`;
+
+    const renderCode = `<Toolbar.Root aria-label="Document">
+    <Toolbar.Button onclick={save}>Save</Toolbar.Button>
+    <DropdownMenu.Root>
+        <Toolbar.Button>
+            {#snippet render({ props })}
+                <DropdownMenu.Trigger {...props}>Share</DropdownMenu.Trigger>
+            {/snippet}
+        </Toolbar.Button>
+        <DropdownMenu.Content>
+            <DropdownMenu.Item>Copy link</DropdownMenu.Item>
+        </DropdownMenu.Content>
+    </DropdownMenu.Root>
+</Toolbar.Root>`;
 </script>
 
 <svelte:head>
@@ -112,12 +126,18 @@
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             <InlineText
-                text={'Use Items inside a Group for choices that stay selected: `type="single"` with a string `value`, or `type="multiple"` with an array. Use Button for one-off actions such as Clear. Separator runs perpendicular to the toolbar; set `decorative` when it is only visual. Every part takes `class` and `bind:element`. Use Items for selections instead of nesting a ToggleGroup, which would add a second keyboard collection.'}
+                text={'Use Items inside a Group for choices that stay selected: `type="single"` with a string `value`, or `type="multiple"` with an array. Use Button for one-off actions such as Clear; give it `aria-pressed="true"` to show it selected, and give a Link `aria-current="page"` for the current page. Separator runs perpendicular to the toolbar; set `decorative` when it is only visual. Every part takes `class` and `bind:element`. Use Items for selections instead of nesting a ToggleGroup, which would add a second keyboard collection.'}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={'The package also exports a plain `Toolbar`: a styled element with the toolbar role and arrow-key navigation between whatever buttons you put in it.'}
+                text={'To put a menu, select, or popover trigger in the toolbar, render it through `Toolbar.Button` with the `render` snippet and spread its `props` onto the trigger. The trigger keeps its own keys, so Down opens a menu, and joins the toolbar\'s arrow-key order. A plain Button or other control placed straight in the toolbar is not part of that order.'}
+            />
+        </Typography.Text>
+        <CodeBlock code={renderCode} lang="svelte" copy="overlay" />
+        <Typography.Text variant="supporting">
+            <InlineText
+                text={'The package also exports a plain `Toolbar`: a styled element with the toolbar role and one Tab stop. Arrow keys move between the `Toolbar.Button` and `Toolbar.Link` parts you put in it.'}
             />
         </Typography.Text>
     </section>

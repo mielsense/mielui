@@ -1,9 +1,8 @@
 <script lang="ts">
-    import { CalendarDate } from '@internationalized/date';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 </script>
 
-<DateRangePicker.Root disabled placeholder={new CalendarDate(2026, 9, 17)}>
+<DateRangePicker.Root disabled defaultMonth="2026-09">
     <div class="grid w-full max-w-lg gap-2">
         <DateRangePicker.Label>Dates are locked</DateRangePicker.Label>
         <div class="flex flex-wrap items-center gap-2">
@@ -12,7 +11,7 @@
             <DateRangePicker.Trigger />
         </div>
     </div>
-    <DateRangePicker.Content align="end">
+    <DateRangePicker.Content>
         <DateRangePicker.Calendar />
     </DateRangePicker.Content>
 </DateRangePicker.Root>

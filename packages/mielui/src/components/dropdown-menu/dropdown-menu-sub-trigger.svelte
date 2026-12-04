@@ -2,39 +2,21 @@
     import { ArrowRight01Icon as ChevronRight } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive, mergeProps } from 'bits-ui';
-    import type { Snippet } from 'svelte';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { MenuSubTrigger } from '@ui-sdk/svelte/menu';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
-    import { buttonAttributes } from '../_internal/button-attributes';
-    import { getDropdownMenuContext } from './context';
-
-    type SubTriggerProps = {
-        /** Additional classes for the element. */
-        class?: string;
-        /** Content rendered inside. */
-        children?: Snippet;
-        /** Bindable reference to the DOM element. */
-        element?: HTMLButtonElement | HTMLAnchorElement | undefined;
-        /** Called when it is clicked or activated. */
-        onclick?: (event: MouseEvent) => void;
-        /** Called immediately before this trigger opens its submenu. */
-        onopen?: () => void;
-        /** Inline styles for the element. */
-        style?: string;
-    } & Pick<HTMLButtonAttributes, 'disabled' | 'id' | 'aria-label'> &
-        Partial<Record<`data-${string}`, string | boolean | null>>;
+    import type { DropdownMenuSubTriggerProps } from '.';
+    import { getDropdownMenuSubContext } from './context';
 
     let {
         class: className,
         children,
         element = $bindable(),
         onopen,
-        onclick,
+        disabled,
         ...rest
-    }: SubTriggerProps = $props();
+    }: DropdownMenuSubTriggerProps = $props();
 
-    const menu = getDropdownMenuContext();
+    const menu = getDropdownMenuSubContext();
 
     $effect(() => {
         const beforeOpen = onopen;
@@ -49,13 +31,11 @@
     });
 </script>
 
-<MenuPrimitive.SubTrigger id={rest.id ?? undefined} disabled={rest.disabled ?? undefined} {onclick}>
-    {#snippet child({ props })}
+<MenuSubTrigger {...rest} disabled={disabled ?? undefined}>
+    {#snippet render({ props })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...(props as HTMLButtonAttributes) }))}
             bind:element
-            role="menuitem"
-            aria-haspopup="menu"
+            {...props}
             data-collection-item
             class={cn(className, 'mielui-menu-item')}
             unstyled
@@ -68,4 +48,4 @@
             />
         </Button>
     {/snippet}
-</MenuPrimitive.SubTrigger>
+</MenuSubTrigger>

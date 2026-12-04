@@ -1,0 +1,11 @@
+- Themes accept a new `moss` neutral temperature alongside `cool`, `true`, and `warm`.
+- `Tooltip.Provider` takes `delay` and `closeDelay`, which apply to every tooltip inside it.
+- `Toolbar.Button` takes a `render` snippet, so a Select or Dropdown Menu trigger can be a toolbar item, and renders a plain button outside a Toolbar.
+- Date Picker shows "Enter a valid date." when typed text isn't a date. Change it with `labels.invalid`.
+- `mielui add` suggests installing missing peer dependencies at the exact versions the component was built with.
+- Every Command, Combobox, and Dropdown Menu part exports its props type, such as `CommandGroupProps`, `ComboboxResultsProps`, and `DropdownMenuSubTriggerProps`.
+- Alert Dialog exports props types for Trigger, Header, Title, Description, Footer, Close, and Confirm.
+- Color Picker's Trigger accepts the usual trigger props, such as `size`, `disabled`, `onclick`, and `data-*` attributes, supports `bind:element`, and exports `ColorPickerTriggerProps`.
+- Data Table labels include `reset` for the button that clears every filter.
+- Switch takes `onCheckedChange`, called with the new state.
+- `@mielui/svelte/utils` exports `DynamicWidthOptions` and `TravelingHighlightOptions`, and `@mielui/svelte/attachments/morph` exports `MorphOptions`.

@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'pagination',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description: 'Numbered pagination with prev/next buttons, ellipses, and configurable siblings.',
     files: [

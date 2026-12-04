@@ -1,8 +1,8 @@
 <script lang="ts">
     import { pressable } from '@mielui/svelte/utils';
-    import { Toolbar as Primitive } from 'bits-ui';
+    import { ToolbarLink } from '@ui-sdk/svelte/toolbar';
     import type { ToolbarLinkProps } from '.';
-    import { getToolbarVariant } from './context';
+    import { readToolbarContext } from './context';
     import { toolbarActionClass } from './styles';
 
     let {
@@ -11,14 +11,21 @@
         class: className,
         ...rest
     }: ToolbarLinkProps = $props();
-    const variant = getToolbarVariant();
-    const on = $derived((rest as { 'data-state'?: unknown })['data-state'] === 'on');
-    const controlClass = $derived(toolbarActionClass(className, variant(), on));
+    const toolbar = readToolbarContext();
+    const on = $derived(Boolean(rest['aria-current']) && rest['aria-current'] !== 'false');
+    const controlClass = $derived(toolbarActionClass(className, toolbar.variant, on));
 </script>
-<Primitive.Link {...rest} bind:ref={element}>
-    {#snippet child({ props })}
-        <a {...props} use:pressable data-ui="toolbar-link" class={controlClass}>
+
+<ToolbarLink {...rest}>
+    {#snippet render({ props })}
+        <a
+            {...props}
+            bind:this={element}
+            {@attach pressable}
+            data-ui="toolbar-link"
+            class={controlClass}
+        >
             {@render children?.()}
         </a>
     {/snippet}
-</Primitive.Link>
+</ToolbarLink>

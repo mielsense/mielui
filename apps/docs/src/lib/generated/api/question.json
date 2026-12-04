@@ -465,11 +465,11 @@
             },
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when it is clicked or activated.",
+                "description": "Called when it is clicked or activated, before the question cancels.",
                 "inherited": false
             },
             2677,

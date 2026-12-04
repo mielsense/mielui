@@ -1,8 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Drawer as Primitive } from 'vaul-svelte';
+    import { DrawerBackdrop } from '@ui-sdk/svelte/drawer';
     import type { DrawerOverlayProps } from '.';
-    import { getDrawerContext } from './context';
 
     let {
         element = $bindable(null),
@@ -10,26 +9,18 @@
         class: className,
         ...rest
     }: DrawerOverlayProps = $props();
-    const drawer = getDrawerContext();
-    $effect(() => {
-        const current = element;
-        drawer.overlay = current;
-        return () => {
-            if (drawer.overlay === current) {
-                drawer.overlay = null;
-            }
-        };
-    });
 </script>
 
-<Primitive.Overlay
-    {...rest}
-    bind:ref={element}
-    data-ui="drawer-overlay"
-    class={cn(
-        className,
-        'mielui-overlay-scrim fixed inset-0 z-[115] [animation-duration:var(--motion-duration-overlay)]! data-[state=closed]:[animation-fill-mode:forwards]! [transition-duration:var(--motion-duration-overlay)]! motion-reduce:[animation-duration:0ms]! motion-reduce:[transition-duration:0ms]!'
-    )}
->
-    {@render children?.()}
-</Primitive.Overlay>
+<DrawerBackdrop>
+    {#snippet render({ props })}
+        <div
+            {...rest}
+            {...props}
+            bind:this={element}
+            data-ui="drawer-overlay"
+            class={cn(className, 'mielui-overlay-scrim fixed inset-0')}
+        >
+            {@render children?.()}
+        </div>
+    {/snippet}
+</DrawerBackdrop>

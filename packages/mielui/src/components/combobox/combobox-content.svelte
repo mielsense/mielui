@@ -1,129 +1,66 @@
 <script lang="ts">
-    import { cn, inertOutside } from '@mielui/svelte/utils';
-    import { Combobox as ComboboxPrimitive, mergeProps } from 'bits-ui';
+    import { cn } from '@mielui/svelte/utils';
+    import { ComboboxContent } from '@ui-sdk/svelte/combobox';
     import { overlaySurface } from '../_internal/surface';
+    import { placementPosition } from '../popover/placement';
     import type { ComboboxContentProps } from '.';
     import ComboboxSearch from './combobox-search.svelte';
     import { getComboboxContext } from './context';
 
     let {
         children,
-        id,
         class: className,
         surface,
         surfaceClass,
         allowClickOutside = true,
-        dismissLayer = true,
-        portal = true,
         refElement,
-        role = 'none',
-        tabindex = -1,
         lockScroll = true,
         ...rest
     }: ComboboxContentProps = $props();
     const context = getComboboxContext();
     const { state } = context;
-    const side = $derived.by(() => {
-        const placement = refElement ? 'right-start' : context.placement;
-        if (placement.startsWith('top')) {
-            return 'top';
-        }
-        if (placement.startsWith('left')) {
-            return 'left';
-        }
-        if (placement.startsWith('right')) {
-            return 'right';
-        }
-        return 'bottom';
-    });
-    const align = $derived.by(() => {
-        if (refElement || context.placement.endsWith('start')) {
-            return 'start';
-        }
 
-        return context.placement.endsWith('end') ? 'end' : 'center';
-    });
-    const anchor = $derived(
+    context.content = {
+        get allowClickOutside() {
+            return allowClickOutside;
+        },
+        get lockScroll() {
+            return lockScroll;
+        }
+    };
+
+    const position = $derived(
         refElement
             ? {
-                  getBoundingClientRect() {
-                      return DOMRect.fromRect(refElement?.getBoundingClientRect());
-                  }
+                  side: 'right' as const,
+                  align: 'start' as const
               }
-            : context.anchor
+            : placementPosition(context.placement)
     );
-
-    $effect(() => {
-        if (state.open && context.inert && !context.hoverable && context.panel && context.anchor) {
-            return inertOutside([context.panel, context.anchor]);
-        }
-    });
 </script>
 
-<ComboboxPrimitive.Portal disabled={!portal}>
-    {#if state.open && context.inert && !context.hoverable && allowClickOutside && dismissLayer && state.appearance !== 'input'}
-        <div data-overlay-root aria-hidden="true" class="fixed inset-0 z-[129]"></div>
-    {/if}
-    <ComboboxPrimitive.Content
-        {...rest}
-        dir={rest.dir === 'auto' ? undefined : rest.dir ?? undefined}
-        id={id ?? undefined}
-        forceMount
-        {side}
-        {align}
-        sideOffset={6}
-        collisionPadding={8}
-        customAnchor={anchor}
-        preventScroll={state.open && lockScroll && !context.hoverable}
-        onInteractOutside={(event) => {
-            const insideAnchor =
-                event.target instanceof Node && context.anchor?.contains(event.target);
-            if (!allowClickOutside || insideAnchor) {
-                event.preventDefault();
-                return;
-            }
-            context.suppressReturnFocus();
-        }}
+<ComboboxContent
+    {...rest}
+    keepMounted
+    side={position.side}
+    align={position.align}
+    sideOffset={6}
+    collisionPadding={8}
+    anchor={refElement ?? context.anchor}
+    data-ui="combobox-content"
+    data-surface={surface}
+    class={cn(
+        className,
+        overlaySurface(surface),
+        'mielui-popup mielui-motion-panel mielui-float-frame flex max-h-[var(--available-height)] max-w-[var(--available-width)] w-[var(--anchor-width)] min-w-[var(--anchor-width)] flex-col overflow-hidden text-sm text-foreground shadow-[var(--elevation-float)] outline-none motion-reduce:transition-none'
+    )}
+>
+    <div
+        class={cn(surfaceClass, 'mielui-inset-surface flex min-h-0 flex-1 flex-col overflow-hidden p-0')}
     >
-        {#snippet child({ props, wrapperProps, open })}
-            <div
-                {...wrapperProps}
-                data-overlay-root
-                class={cn('z-[130]', !open && 'pointer-events-none!')}
-            >
-                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-                <div
-                    {...mergeProps(props, {
-                        onmouseenter: context.cancelHover,
-                        onmouseleave: context.hoverLeave
-                    })}
-                    bind:this={context.panel}
-                    dir={rest.dir}
-                    {role}
-                    {tabindex}
-                    inert={!open}
-                    aria-hidden={!open || undefined}
-                    data-ui="combobox-content"
-                    data-surface={surface}
-                    class={cn(
-                        className,
-                        overlaySurface(surface),
-                        'mielui-float-frame z-[130] flex max-h-[var(--bits-combobox-content-available-height)] max-w-[var(--bits-combobox-content-available-width)] w-[var(--bits-combobox-anchor-width)] min-w-[var(--bits-combobox-anchor-width)] flex-col overflow-hidden text-sm text-foreground shadow-[var(--elevation-float)] outline-none origin-[var(--bits-combobox-content-transform-origin)] motion-reduce:transition-none',
-                        open
-                            ? 'visible translate-y-0 scale-100 opacity-100 blur-none transition-[opacity,filter,scale,translate] [transition-duration:var(--motion-duration-hover),var(--motion-duration-hover),var(--motion-duration-panel-in),var(--motion-duration-panel-in)] [transition-timing-function:var(--ease-out),var(--ease-out),var(--ease-spring-panel),var(--ease-spring-panel)]'
-                            : 'invisible -translate-y-[var(--motion-menu-y)] data-[side=top]:translate-y-[var(--motion-menu-y)] scale-[var(--motion-menu-scale-start)] opacity-0 blur-[var(--motion-menu-blur)] transition-[opacity,filter,scale,translate,visibility] [transition-duration:var(--motion-duration-panel-out)] ease-[var(--ease-out)]'
-                    )}
-                >
-                    <div
-                        class={cn(surfaceClass, 'mielui-inset-surface flex min-h-0 flex-1 flex-col overflow-hidden p-0')}
-                    >
-                        {#if state.searchPlacement === 'menu'}
-                            <ComboboxSearch />
-                        {/if}
-                        {@render children?.()}
-                    </div>
-                </div>
-            </div>
-        {/snippet}
-    </ComboboxPrimitive.Content>
-</ComboboxPrimitive.Portal>
+        {#if state.searchPlacement === 'menu'}
+            <ComboboxSearch />
+        {/if}
+        {@render children?.()}
+    </div>
+</ComboboxContent>

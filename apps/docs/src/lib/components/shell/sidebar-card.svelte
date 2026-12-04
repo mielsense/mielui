@@ -1,6 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
-    import { fromAction } from 'svelte/attachments';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { allDocPages } from '#lib/docs-pages.js';
     import { page } from '$app/state';
 
@@ -27,10 +26,10 @@
             <span class="sr-only">Page</span>
             <span
                 class="min-w-[3ch] text-end font-medium text-foreground"
-                {@attach fromAction(numberShuffle, () => ({
+                {@attach numberShuffle({
                     value: position,
                     format: (value: number) => String(value)
-                }))}
+                })}
             >
                 {position}
             </span>

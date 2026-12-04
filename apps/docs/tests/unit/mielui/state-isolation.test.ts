@@ -5,23 +5,25 @@ import DropdownMenuContent from '@mielui/svelte/components/dropdown-menu/dropdow
 import PopoverTrigger from '@mielui/svelte/components/popover/popover-trigger.svelte';
 import SelectTrigger from '@mielui/svelte/components/select/select-trigger.svelte';
 import SheetTrigger from '@mielui/svelte/components/sheet/sheet-trigger.svelte';
-import { clickOutside } from '@mielui/svelte/utils';
 import { cleanup, render } from '@testing-library/svelte';
 import type { Component } from 'svelte';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import CollapsibleFixture from '../../fixtures/CollapsibleFixture.svelte';
 
 afterEach(() => {
     cleanup();
-    vi.useRealTimers();
 });
 
 describe('Compound component context boundaries', () => {
     it.each([
-        ['Collapsible', CollapsibleTrigger, 'Context "Collapsible.Root" not found'],
+        ['Collapsible', CollapsibleTrigger, 'A collapsible part must be used inside its root.'],
         ['Combobox', ComboboxTrigger, 'Combobox components must be used within <Combobox.Root>.'],
-        ['ContextMenu', ContextMenuContent, 'Context "Menu.Root | Menu.Sub" not found'],
-        ['DropdownMenu', DropdownMenuContent, 'Context "Menu.Root | Menu.Sub" not found'],
+        ['ContextMenu', ContextMenuContent, 'A menu part must be used inside its root.'],
+        [
+            'DropdownMenu',
+            DropdownMenuContent,
+            'DropdownMenu components must be used within <DropdownMenu.Root>.'
+        ],
         ['Popover', PopoverTrigger, 'Popover components must be used within <Popover.Root>.'],
         ['Select', SelectTrigger, 'Select components must be used within <Select.Root>.'],
         ['Sheet', SheetTrigger, 'Sheet components must be used within <Sheet.Root>.']
@@ -41,18 +43,5 @@ describe('Scoped lifecycle cleanup', () => {
             view.unmount();
             expect(view.container).toBeEmptyDOMElement();
         }
-    });
-
-    it('never installs a click-outside listener after immediate destroy', () => {
-        vi.useFakeTimers();
-        const addListener = vi.spyOn(document, 'addEventListener');
-        const node = document.createElement('div');
-        const action = clickOutside(node, vi.fn());
-
-        action.destroy();
-        vi.runAllTimers();
-
-        expect(addListener).not.toHaveBeenCalledWith('click', expect.any(Function));
-        addListener.mockRestore();
     });
 });

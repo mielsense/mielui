@@ -1,30 +1,52 @@
 <script lang="ts">
     import { pressable } from '@mielui/svelte/utils';
-    import { Toolbar as Primitive } from 'bits-ui';
+    import { ToolbarButton } from '@ui-sdk/svelte/toolbar';
     import type { ToolbarButtonProps } from '.';
-    import { getToolbarVariant } from './context';
+    import { defaultToolbarContext, findToolbarContext } from './context';
     import { toolbarActionClass } from './styles';
 
     let {
         element = $bindable(null),
+        disabled,
         children,
+        render: renderTrigger,
         class: className,
         ...rest
     }: ToolbarButtonProps = $props();
-    const variant = getToolbarVariant();
-    const on = $derived((rest as { 'data-state'?: unknown })['data-state'] === 'on');
-    const controlClass = $derived(toolbarActionClass(className, variant(), on));
+    const found = findToolbarContext();
+    const inToolbar = found !== undefined;
+    const toolbar = found ?? defaultToolbarContext;
+    const on = $derived(rest['aria-pressed'] === true || rest['aria-pressed'] === 'true');
+    const controlClass = $derived(toolbarActionClass(className, toolbar.variant, on));
+    const plainProps = $derived({
+        ...rest,
+        disabled: disabled ?? undefined
+    });
 </script>
-<Primitive.Button {...rest} bind:ref={element}>
-    {#snippet child({ props })}
+
+{#snippet control(props: Record<string, unknown>)}
+    {#if renderTrigger}
+        {@render renderTrigger({ props })}
+    {:else}
         <button
-            type="button"
             {...props}
-            use:pressable
+            bind:this={element}
+            type="button"
+            {@attach pressable}
             data-ui="toolbar-button"
             class={controlClass}
         >
             {@render children?.()}
         </button>
-    {/snippet}
-</Primitive.Button>
+    {/if}
+{/snippet}
+
+{#if inToolbar}
+    <ToolbarButton {...plainProps} focusableWhenDisabled={false}>
+        {#snippet render({ props })}
+            {@render control(props)}
+        {/snippet}
+    </ToolbarButton>
+{:else}
+    {@render control(plainProps)}
+{/if}

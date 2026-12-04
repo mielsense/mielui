@@ -12,13 +12,12 @@
         labels,
         ...rest
     }: KbdProps = $props();
-    let element: HTMLElement;
 
     const parsed = $derived(parseShortcut(shortcut, labels));
     const caps = $derived(parsed?.caps ?? []);
 
-    $effect(() => {
-        return registerShortcut(element, {
+    function listen(node: HTMLElement) {
+        return registerShortcut(node, {
             get shortcut() {
                 return parsed;
             },
@@ -26,11 +25,11 @@
                 return ontrigger;
             }
         });
-    });
+    }
 </script>
 
 <kbd
-    bind:this={element}
+    {@attach listen}
     aria-label={children ? undefined : parsed?.label}
     {...rest}
     class={cn(

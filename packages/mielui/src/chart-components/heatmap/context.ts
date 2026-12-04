@@ -3,7 +3,7 @@ import type { HeatmapLabels } from '.';
 import type { Cell, calendar } from './calendar';
 import type { HeatmapMotion } from './reveal';
 
-type HeatmapContext = {
+export type HeatmapContext = {
     readonly labels: HeatmapLabels | undefined;
     tooltipCount: number;
     hoveredElement: HTMLButtonElement | undefined;

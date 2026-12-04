@@ -2,8 +2,7 @@
     import { Tick02Icon as Check } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { Combobox as ComboboxPrimitive, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { ComboboxItem } from '@ui-sdk/svelte/combobox';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { ComboboxItemProps } from '.';
@@ -22,6 +21,8 @@
         children,
         disabled = false,
         element = $bindable(),
+        onclick,
+        onkeydown,
         ...rest
     }: ComboboxItemProps = $props();
     const item: RegisteredComboboxItem = {
@@ -39,10 +40,16 @@
             return element;
         },
         get disabled() {
-            return disabled;
+            return disabled ?? false;
         }
     };
     const visible = $derived(context.matches(value));
+    const handlers = $derived(
+        buttonAttributes({
+            onclick,
+            onkeydown
+        })
+    );
 
     $effect(() => {
         return context.register(item);
@@ -50,7 +57,7 @@
 </script>
 
 <div
-    data-combobox-result={value}
+    data-ui="combobox-result"
     data-visible={visible}
     aria-hidden={!visible || undefined}
     inert={!visible}
@@ -58,28 +65,27 @@
     style:grid-template-rows={visible ? '1fr' : '0fr'}
 >
     <div class="min-h-0 overflow-hidden">
-        <ComboboxPrimitive.Item
-            id={rest.id ?? optionId}
+        <ComboboxItem
+            onclick={handlers.onclick}
+            onkeydown={handlers.onkeydown}
             {value}
             {label}
-            disabled={disabled || !visible}
-            onHighlight={() => {
-                context.state.activeValue = value;
-            }}
+            disabled={disabled ?? undefined}
         >
-            {#snippet child({ props, selected, highlighted })}
+            {#snippet render({ props, state })}
                 <Button
-                    {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
                     bind:element
+                    {...buttonAttributes(rest)}
+                    {...props}
                     disabled={disabled || !visible}
                     data-collection-item
-                    data-collection-active={highlighted}
-                    data-combobox-value={value}
+                    data-collection-active={state.highlighted}
+                    data-value={value}
                     tabindex={-1}
                     class={cn(
                         className,
                         'mielui-menu-item flex-row gap-3 overflow-hidden text-sm',
-                        selected
+                        state.selected
                             ? '[font-weight:var(--font-weight-label)]'
                             : '[font-weight:var(--font-weight-body)]'
                     )}
@@ -90,13 +96,13 @@
                     {:else}
                         {label}
                     {/if}
-                    {#if selected}
+                    {#if state.selected}
                         <span aria-hidden="true" class="ms-auto text-foreground-muted">
                             <HugeiconsIcon icon={Check} />
                         </span>
                     {/if}
                 </Button>
             {/snippet}
-        </ComboboxPrimitive.Item>
+        </ComboboxItem>
     </div>
 </div>

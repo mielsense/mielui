@@ -169,12 +169,12 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"While open, the popover puts an invisible layer over the page so the first outside press only closes it. Set `dismissLayer={false}` when the trigger has to stay usable while the panel is open, such as a text input that filters the panel. Outside presses still close the popover."}
+                text={"A click popover makes the rest of the page inert and holds page scrolling while it is open. `inert={false}` on Root keeps the page interactive, and `focusTrap` and `lockScroll` on Content decide whether Tab and page scrolling stay inside the panel."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`portal` moves the panel to the end of the document so a parent with clipped overflow cannot cut it off. Set `portal={false}` to render it in place, for example inside a container you style with a container query."}
+                text={"The panel opens in the browser's top layer, so a parent with clipped overflow or a lower stacking context cannot cut it off or cover it. It stays in place in the markup, which keeps it inside forms and container queries."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

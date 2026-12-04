@@ -101,19 +101,12 @@ function observeCalendar(element: HTMLElement) {
     };
 }
 
-export function liveCalendar(element: HTMLElement, enabled: boolean) {
-    let dispose = enabled ? observeCalendar(element) : undefined;
-    return {
-        update(next: boolean) {
-            if (next === enabled) {
-                return;
-            }
-            enabled = next;
-            dispose?.();
-            dispose = enabled ? observeCalendar(element) : undefined;
-        },
-        destroy() {
-            dispose?.();
+export function liveCalendar(enabled: boolean) {
+    return (element: HTMLElement) => {
+        if (!enabled) {
+            return;
         }
+
+        return observeCalendar(element);
     };
 }

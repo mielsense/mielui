@@ -2,14 +2,13 @@
     import { Cancel01Icon as Close } from '@hugeicons/core-free-icons';
     import Button from '@mielui/svelte/components/button';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
-    import { lockBodyScroll } from '@mielui/svelte/utils';
     import type { Snippet } from 'svelte';
     import { stayOnPage } from './stay-on-page';
 
     const TABBABLE =
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     const OPEN_LAYER =
-        '[data-bits-floating-content-wrapper] [data-state="open"], [data-dialog-panel], [data-ui="sheet-content"], [data-ui="popover-content"]';
+        '[data-slot]:not([data-slot="tooltip-content"]):popover-open, [data-dialog-panel], [data-ui="sheet-content"], [data-ui="drawer-content"], [data-ui="popover-content"]';
 
     let {
         open = $bindable(false),
@@ -34,8 +33,22 @@
         };
     }
 
+    function lockPageScroll() {
+        const root = document.documentElement;
+        const previous = root.style.overflow;
+        root.style.overflow = 'hidden';
+
+        return () => {
+            root.style.overflow = previous;
+        };
+    }
+
     function layerIsOpen() {
         return Boolean(document.querySelector(OPEN_LAYER));
+    }
+
+    function modalIsOpen() {
+        return Boolean(dialog?.querySelector('[aria-modal="true"]'));
     }
 
     function containFocus(event: KeyboardEvent) {
@@ -70,13 +83,13 @@
             return;
         }
 
-        const releaseScroll = lockBodyScroll();
+        const releaseScroll = lockPageScroll();
         const returnTo = returnFocus;
 
         function onKeydown(event: KeyboardEvent) {
             if (event.key === 'Escape' && !layerIsOpen()) {
                 open = false;
-            } else if (event.key === 'Tab') {
+            } else if (event.key === 'Tab' && !modalIsOpen()) {
                 containFocus(event);
             }
         }

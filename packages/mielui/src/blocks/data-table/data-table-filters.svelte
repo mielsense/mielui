@@ -24,11 +24,7 @@
     let shown = $state<string[]>([]);
     let opened = $state<string>();
     let pickerOpen = $state(false);
-    let container = $state<HTMLDivElement>();
-    async function restorePicker() {
-        await tick();
-        container?.querySelector<HTMLButtonElement>('[data-dropdown-menu-trigger]')?.focus();
-    }
+    let picker = $state<HTMLButtonElement | HTMLAnchorElement>();
     const available = $derived(
         filters.filter((filter) => {
             const column = table.getColumn(filter.column);
@@ -49,12 +45,19 @@
         )
     );
     const hidden = $derived(available.filter((filter) => !visible.includes(filter)));
+
+    async function restorePicker() {
+        await tick();
+        picker?.focus();
+    }
+
     async function reveal(id: string) {
         shown = [...new Set([...shown, id])];
         pickerOpen = false;
         await tick();
         opened = id;
     }
+
     function reset() {
         for (const filter of filters) {
             const column = table.getColumn(filter.column);
@@ -68,7 +71,6 @@
     }
 </script>
 <div
-    bind:this={container}
     data-ui="data-table-filters"
     class={cn(className, 'flex min-w-0 flex-wrap items-center gap-2')}
 >
@@ -81,7 +83,12 @@
             <Group.Separator />
         {/if}
         <Menu.Root bind:open={pickerOpen}>
-            <Menu.Trigger variant="outline" size="md" disabled={hidden.length === 0}>
+            <Menu.Trigger
+                bind:element={picker}
+                variant="outline"
+                size="md"
+                disabled={hidden.length === 0}
+            >
                 <HugeiconsIcon icon={FilterIcon} size={14} />
                 {labels?.()?.filter ?? 'Filter'}
             </Menu.Trigger>
@@ -89,7 +96,7 @@
                 <Menu.Label>{labels?.()?.filterBy ?? 'Filter by'}</Menu.Label>
                 {#each hidden as filter (filter.column)}
                     <Menu.Item
-                        onclick={() => {
+                        callback={() => {
                             void reveal(filter.column);
                         }}
                     >
@@ -115,7 +122,7 @@
     {/each}
     {#if visible.length > 0}
         <Button variant="ghost" size="md" onclick={reset}>
-            Reset<HugeiconsIcon icon={Cancel01Icon} size={14} />
+            {labels?.()?.reset ?? 'Reset'}<HugeiconsIcon icon={Cancel01Icon} size={14} />
         </Button>
     {/if}
 </div>

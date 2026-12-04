@@ -87,7 +87,10 @@
             observer.observe(body);
         }
         measure();
-        return () => observer.disconnect();
+
+        return () => {
+            observer.disconnect();
+        };
     });
 </script>
 

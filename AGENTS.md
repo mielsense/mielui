@@ -110,6 +110,13 @@ responsive behavior, and visual review.
 Use Tailwind CSS exclusively for styling. Never write raw CSS unless it is
 absolutely required for the implementation.
 
+# ui-sdk
+
+Before using ui-sdk, follow the `ui-sdk` skill if it is installed, and read
+`node_modules/@ui-sdk/svelte/docs/llms.txt`. To build a new component, also
+search `node_modules/@ui-sdk/svelte/docs/core.md` by heading, and read
+`rendering.md` next to it.
+
 # Component Architecture
 
 Before creating or changing a component's exported names, confirm the proposed

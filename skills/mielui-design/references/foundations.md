@@ -176,7 +176,7 @@ Use Hugeicons through `HugeiconsIcon`, with glyphs from `@hugeicons/core-free-ic
 
 - 16px in controls and nav rows, 14px in dense rows and menus, 20px at most for an empty state.
 - Icons go on actions and navigation. They do not go in front of every heading, stat, or feature.
-- An icon-only button needs `aria-label` and a Tooltip. Wrap menu and sheet triggers the same way: `Tooltip.Trigger` around the `DropdownMenu.Trigger`.
+- An icon-only button needs `aria-label` and a Tooltip. To put the Tooltip on a menu or sheet trigger, pass a `render` snippet to `Tooltip.Trigger` and spread its `props` on the `DropdownMenu.Trigger`. Do not nest one trigger inside the other.
 - Menu items are text. Add icons to a menu only when every item has one and they help people scan.
 - Never put an icon on a tinted rounded tile to decorate a card. The only tile in Mielui is the brand mark.
 

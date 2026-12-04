@@ -4,7 +4,6 @@
     import type { DialogConfirmProps } from '.';
     import { getDialogContext } from './context';
 
-    const dialog = getDialogContext();
     let {
         class: className,
         children,
@@ -13,6 +12,8 @@
         variant,
         ...rest
     }: DialogConfirmProps = $props();
+
+    const dialog = getDialogContext();
     const confirmVariant = $derived(variant ?? (dialog.state.error ? 'destructive' : 'primary'));
 </script>
 
@@ -20,7 +21,7 @@
     bind:element
     {...rest}
     variant={confirmVariant}
-    onclick={(event: MouseEvent) => {
+    onclick={(event) => {
         onclick?.(event);
         if (!event.defaultPrevented) {
             dialog.state.open = false;

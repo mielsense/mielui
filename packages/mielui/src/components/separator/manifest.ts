@@ -1,7 +1,7 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 export const manifest: Manifest = {
     name: 'separator',
-    version: '1.0.0',
+    version: '2.0.0',
     visibility: 'public',
     description: 'Semantic or decorative divider in either orientation.',
     files: [
@@ -11,5 +11,10 @@ export const manifest: Manifest = {
     ],
     components: ['_internal/utils'],
     shared: ['utils.cn'],
-    peerDependencies: { 'bits-ui': '^2.19.2', cnfast: '^0.0.8', svelte: '^5.56.0' }
+    peerDependencies: {
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24',
+        cnfast: '^0.0.8',
+        svelte: '^5.56.0'
+    }
 };

@@ -25,7 +25,7 @@ export type TagInputContext = {
     removeValue: (value: string) => void;
 };
 
-const { get: getTagInputContext, set: setTagInputContext } =
+const { set: setTagInputContext, get: getTagInputContext } =
     createContext<TagInputContext>('tag-input');
 
 export { getTagInputContext, setTagInputContext };

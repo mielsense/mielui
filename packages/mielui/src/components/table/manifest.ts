@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'table',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Semantic tables with headers, footers, captions, scrolling, and an inset variant.',
@@ -20,9 +20,8 @@ export const manifest: Manifest = {
         'components/table/manifest.ts'
     ],
     components: ['_internal/utils'],
-    shared: ['components/_internal/inset-layout', 'utils.cn'],
+    shared: ['utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'
     }

@@ -8,12 +8,11 @@ export default defineConfig({
     plugins: [tailwindcss(), sveltekit(kitOptions)],
     optimizeDeps: {
         include: [
-            '@floating-ui/dom',
             '@hugeicons/core-free-icons',
             '@mielui/svelte > @humanspeak/svelte-motion',
             '@scritto/core',
             'axe-core',
-            '@mielui/svelte > bits-ui',
+            '@mielui/svelte > @ui-sdk/core',
             '@mielui/svelte > cnfast',
             '@mielui/svelte > fuse.js',
             '@mielui/svelte > highlight.js/lib/core',

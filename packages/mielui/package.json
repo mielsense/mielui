@@ -69,10 +69,6 @@
             "types": "./dist/svelte/components/input/variants.d.ts",
             "default": "./dist/svelte/components/input/variants.js"
         },
-        "./components/_internal/overlay": {
-            "types": "./dist/svelte/components/_internal/overlay/index.d.ts",
-            "default": "./dist/svelte/components/_internal/overlay/index.js"
-        },
         "./components/_internal/highlight": {
             "types": "./dist/svelte/components/_internal/highlight/index.d.ts",
             "default": "./dist/svelte/components/_internal/highlight/index.js"
@@ -197,17 +193,17 @@
             "svelte": "./dist/svelte/chart-components/heatmap/index.js",
             "default": "./dist/svelte/chart-components/heatmap/index.js"
         },
-        "./actions/morph": {
-            "types": "./dist/svelte/actions/morph/index.d.ts",
-            "default": "./dist/svelte/actions/morph/index.js"
+        "./attachments/morph": {
+            "types": "./dist/svelte/attachments/morph/index.d.ts",
+            "default": "./dist/svelte/attachments/morph/index.js"
         },
-        "./actions/number-shuffle": {
-            "types": "./dist/svelte/actions/number-shuffle/index.d.ts",
-            "default": "./dist/svelte/actions/number-shuffle/index.js"
+        "./attachments/number-shuffle": {
+            "types": "./dist/svelte/attachments/number-shuffle/index.d.ts",
+            "default": "./dist/svelte/attachments/number-shuffle/index.js"
         },
-        "./actions/shimmer": {
-            "types": "./dist/svelte/actions/shimmer/index.d.ts",
-            "default": "./dist/svelte/actions/shimmer/index.js"
+        "./attachments/shimmer": {
+            "types": "./dist/svelte/attachments/shimmer/index.d.ts",
+            "default": "./dist/svelte/attachments/shimmer/index.js"
         },
         "./components/reorder-list": {
             "types": "./dist/svelte/blocks/reorder-list/index.d.ts",
@@ -292,24 +288,21 @@
         "lint": "biome lint ."
     },
     "dependencies": {
-        "@floating-ui/dom": "1.7.6",
         "@fontsource/geist-mono": "5.3.0",
         "@fontsource/inter-tight": "5.3.0",
         "@hugeicons/core-free-icons": "^4.3.3",
         "@humanspeak/svelte-motion": "^1.2.1",
-        "@internationalized/date": "3.12.0",
         "@scritto/core": "0.1.0",
         "@scritto/svelte": "0.1.0",
         "@tanstack/svelte-table": "9.2.4",
-        "bits-ui": "2.19.2",
+        "@ui-sdk/core": "0.1.0-beta.24",
+        "@ui-sdk/svelte": "0.1.0-beta.24",
         "cnfast": "0.0.8",
         "fuse.js": "7.3.0",
         "highlight.js": "11.11.1",
         "layerchart": "2.5.0",
         "marked": "18.0.7",
-        "tailwind-merge": "3.6.0",
-        "tailwind-variants": "3.2.2",
-        "vaul-svelte": "1.0.0-next.7"
+        "tailwind-variants": "3.2.2"
     },
     "peerDependencies": {
         "@sveltejs/kit": "^2.0.0 || ^3.0.0",

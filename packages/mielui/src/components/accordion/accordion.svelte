@@ -1,81 +1,51 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { Accordion as BitsAccordion } from 'bits-ui';
+    import { Accordion as AccordionPrimitive } from '@ui-sdk/svelte/accordion';
     import type { AccordionProps } from '.';
-    import { setAccordionContext } from './context';
 
     let {
         class: className,
         value = $bindable<string | string[] | undefined>(),
         collapsible = true,
         children,
-        ...mode
+        ...rest
     }: AccordionProps = $props();
 
-    const type = $derived(mode.type ?? 'single');
+    const type = $derived(rest.type ?? 'single');
     const attributes = $derived.by(() => {
-        const { type, onValueChange, ...rest } = mode;
-        return rest;
+        const { type, onValueChange, ...forwarded } = rest;
+        return forwarded;
     });
 
-    function isOpen(itemValue: string) {
-        if (type === 'multiple') {
-            return Array.isArray(value) && value.includes(itemValue);
+    const openValues = $derived.by(() => {
+        if (Array.isArray(value)) {
+            return value;
         }
-        return value === itemValue;
-    }
 
-    function singleValue() {
-        return typeof value === 'string' ? value : '';
-    }
+        return value ? [value] : [];
+    });
 
-    function updateValue(next: string | string[]) {
-        if (type === 'single' && next === '' && !collapsible) {
+    function updateValue(next: string[]) {
+        if (rest.type === 'multiple') {
+            value = next;
+            rest.onValueChange?.(next);
             return;
         }
-        if (mode.type === 'multiple') {
-            if (!Array.isArray(next)) {
-                return;
-            }
-            value = next;
-            mode.onValueChange?.(next);
-        } else {
-            if (Array.isArray(next)) {
-                return;
-            }
-            const selected = next === '' ? undefined : next;
-            value = selected;
-            mode.onValueChange?.(selected);
-        }
+        const selected = next[0];
+        value = selected;
+        rest.onValueChange?.(selected);
     }
-
-    setAccordionContext({
-        isOpen,
-        toggle: updateValue
-    });
 </script>
 
-{#if type === 'multiple'}
-    <BitsAccordion.Root
-        type="multiple"
-        value={Array.isArray(value) ? value : []}
-        onValueChange={updateValue}
-        data-ui="accordion"
-        data-type={type}
-        class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
-        {...attributes}
-    >
-        {@render children?.()}
-    </BitsAccordion.Root>
-{:else}
-    <BitsAccordion.Root
-        type="single"
-        bind:value={singleValue, updateValue}
-        data-ui="accordion"
-        data-type={type}
-        class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
-        {...attributes}
-    >
-        {@render children?.()}
-    </BitsAccordion.Root>
-{/if}
+<AccordionPrimitive
+    {...attributes}
+    value={openValues}
+    multiple={type === 'multiple'}
+    {collapsible}
+    onValueChange={updateValue}
+    data-ui="accordion"
+    data-type={type}
+    class={cn(className, 'divide-y-[length:var(--border-size)] divide-border')}
+>
+    {@render children?.()}
+</AccordionPrimitive>

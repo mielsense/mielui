@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Checkbox } from '@mielui/svelte/components/checkbox';
 
     let finalizePricing = $state(true);
@@ -22,7 +22,7 @@
         <span
             class="flex gap-1 text-sm tabular-nums text-foreground-muted [font-weight:var(--font-weight-label,500)]"
         >
-            <span use:numberShuffle={{ value: completedCount }}>{completedCount}</span>
+            <span {@attach numberShuffle({ value: completedCount })}>{completedCount}</span>
             <span>of {totalCount}</span>
         </span>
     </div>

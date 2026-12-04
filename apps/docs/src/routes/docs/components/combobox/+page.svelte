@@ -256,7 +256,7 @@
         <Typography.H2 class="docs-section-heading">Matching typed text</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"The combobox filters with fuzzy matching, so a small typo still finds the option. `threshold` on Trigger sets how forgiving it is, from 0 for an exact match to 1 for nearly anything. The default is 0.28. Lower it for lists of codes or ids where a near miss is a wrong answer."}
+                text={"The combobox filters with fuzzy matching, so a small typo still finds the option. Matching items keep the order you wrote them in, and the best match is highlighted so Enter picks it. `threshold` on Trigger sets how forgiving it is, from 0 for an exact match to 1 for nearly anything. The default is 0.28. Lower it for lists of codes or ids where a near miss is a wrong answer."}
             />
         </Typography.Text>
         <ComponentPreview code={ThresholdExampleSrc}>
@@ -272,7 +272,7 @@
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`hoverable` opens the list when the pointer rests on the trigger, with `delay` and `closeDelay` in milliseconds. `inert` is on by default and makes the rest of the page inert while a click-opened list is showing."}
+                text={"`inert` is on by default: while the list is open, the rest of the page is inert and does not scroll. Set it to `false`, or set `lockScroll={false}` on Content, to keep the page usable while the list is open. The input appearance is a text field, so it always leaves the page usable and its clear button reachable."}
             />
         </Typography.Text>
         <ComponentPreview code={PlacementExampleSrc}>
@@ -283,7 +283,7 @@
         <Typography.H2 class="docs-section-heading">Panel and items</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Content shares its panel with Popover. `allowClickOutside={false}` keeps the list open on an outside press, and `dismissLayer={false}` removes the invisible layer that catches the first outside press, which the input-style trigger relies on to stay typeable. `lockScroll` decides whether page scrolling is held while it is open; Tab is never trapped, so it moves on from the list. `portal={false}` renders the list in place, `refElement` anchors it to another element, and `role` and `tabindex` set the panel's ARIA role and tab index. `surfaceClass` styles the inner surface while `class` styles the frame."}
+                text={"Content shares its panel with Popover and opens in the browser's top layer, in place. `allowClickOutside={false}` keeps the list open on an outside press. `lockScroll` decides whether page scrolling is held while it is open; Tab is never trapped, so it moves on from the list. `refElement` anchors the list to another element. `surfaceClass` styles the inner surface while `class` styles the frame."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

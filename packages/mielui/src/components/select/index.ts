@@ -10,11 +10,6 @@ import Label from './select-label.svelte';
 import Trigger from './select-trigger.svelte';
 import Value from './select-value.svelte';
 
-export type SelectState<Value extends string | string[] = string> = {
-    value: Value;
-    selectedLabel: string;
-};
-
 type SelectRootProps = {
     /** Whether it is open. Bind it to control the state from outside. */
     open?: boolean;
@@ -57,6 +52,8 @@ export type SelectTriggerProps = {
     class?: string;
     /** Button style of the trigger. */
     variant?: ButtonVariant;
+    /** Id of the trigger, so a `<label for>` can name it. */
+    id?: string;
     /** Id of the element that labels the trigger. */
     'aria-labelledby'?: string;
     /** Marks the trigger as invalid for assistive technology and error styling. */

@@ -12,6 +12,47 @@
                 "inherited": false
             },
             {
+                "name": "allowClickOutside",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "true",
+                "description": "Closes when the pointer is pressed outside it. Set false to keep it open until it is dismissed another way.",
+                "inherited": false
+            },
+            {
+                "name": "class",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "children",
+                "type": "Snippet<[]> | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Content rendered inside.",
+                "inherited": false
+            }
+        ]
+    },
+    {
+        "name": "Group",
+        "properties": [
+            {
+                "name": "class",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
                 "name": "children",
                 "type": "Snippet<[]> | undefined",
                 "required": false,
@@ -21,53 +62,12 @@
                 "inherited": false
             },
             {
-                "name": "class",
-                "type": "string | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Classes added to the element.",
-                "inherited": false
-            },
-            {
-                "name": "allowClickOutside",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "true",
-                "description": "Closes when the pointer is pressed outside it. Set false to keep it open until it is dismissed another way.",
-                "inherited": false
-            }
-        ]
-    },
-    {
-        "name": "Group",
-        "properties": [
-            {
-                "name": "children",
-                "type": "Snippet<[]>",
-                "required": true,
-                "bindable": false,
-                "default": null,
-                "description": "Content rendered inside.",
-                "inherited": false
-            },
-            {
-                "name": "class",
-                "type": "string | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Classes added to the element.",
-                "inherited": false
-            },
-            {
                 "name": "heading",
                 "type": "string",
                 "required": true,
                 "bindable": false,
                 "default": null,
-                "description": "Heading shown above the group.",
+                "description": "Names the group. Shown above its items while the search is empty, and always its accessible name.",
                 "inherited": false
             }
         ]
@@ -113,7 +113,7 @@
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Identifier for the item when names repeat.",
+                "description": "Text the search matches instead of `name`, when both are set.",
                 "inherited": false
             },
             {
@@ -764,21 +764,21 @@
         "name": "Separator",
         "properties": [
             {
-                "name": "children",
-                "type": "Snippet<[]> | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Content rendered inside.",
-                "inherited": false
-            },
-            {
                 "name": "class",
                 "type": "string | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "children",
+                "type": "Snippet<[]> | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Content rendered inside.",
                 "inherited": false
             }
         ]
@@ -869,16 +869,16 @@
             },
             {
                 "name": "onclick",
-                "type": "((event: MouseEvent) => void) | undefined",
+                "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Called when the button is activated. Loading and disabled buttons do not call it.",
+                "description": "Called when the button is activated. Loading and disabled buttons do not call it. The event's `currentTarget` is the rendered `<a>` or `<button>`.",
                 "inherited": false
             },
             {
                 "name": "onkeydown",
-                "type": "((event: KeyboardEvent) => void) | undefined",
+                "type": "KeyboardEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,

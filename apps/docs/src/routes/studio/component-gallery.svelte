@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import * as Accordion from '@mielui/svelte/components/accordion';
     import * as Avatar from '@mielui/svelte/components/avatar';
     import { Badge } from '@mielui/svelte/components/badge';
@@ -245,7 +245,7 @@
                     <Card.Description>Plan your next team check-in.</Card.Description>
                 </Card.Header>
                 <Card.Content class="flex min-w-0 justify-center">
-                    <Calendar.Root calendarLabel="Team check-in" class="mx-auto w-fit p-0" />
+                    <Calendar.Root class="mx-auto w-fit p-0" />
                 </Card.Content>
             </Card.Root>
             <Card.Root variant="inset" surface={editor.surface} class={cardClass}>
@@ -262,10 +262,10 @@
                             <span id={`${uid}-volume`}>Volume</span>
                             <span
                                 class="tabular-nums text-foreground-muted"
-                                use:numberShuffle={{
+                                {@attach numberShuffle({
                                     value: volume,
                                     format: (value) => `${value}%`
-                                }}
+                                })}
                             >
                                 {`${volume}%`}
                             </span>
@@ -322,10 +322,10 @@
                         <Menu.Trigger variant="outline">Manage project</Menu.Trigger>
                         <Menu.Content>
                             <Menu.Label>Release workspace</Menu.Label>
-                            <Menu.Item onclick={() => toast.info('Project opened')}>
+                            <Menu.Item callback={() => toast.info('Project opened')}>
                                 Open project
                             </Menu.Item>
-                            <Menu.Item onclick={() => toast.success('Project duplicated')}>
+                            <Menu.Item callback={() => toast.success('Project duplicated')}>
                                 Duplicate
                             </Menu.Item>
                             <Menu.Separator />

@@ -85,7 +85,7 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
-            Arrow keys move between enabled headers; Home and End jump to the first and last header.
+            Tab moves between headers, and Enter or Space opens or closes a section.
         </Typography.Text>
         <Typography.Text variant="supporting">
             <InlineText

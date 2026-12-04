@@ -1,28 +1,22 @@
 <script lang="ts">
-    import type { DateValue } from '@internationalized/date';
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 
-    let value = $state<{
-        start: DateValue | undefined;
-        end: DateValue | undefined;
-    }>({
-        start: undefined,
-        end: undefined
-    });
-    let start = $state('not picked');
-    let end = $state('not picked');
+    let value = $state<[string, string] | null>(null);
+    let changes = $state(0);
+    let lastClose = $state('not closed yet');
 </script>
 
 <div class="flex w-full max-w-lg flex-col gap-3">
     <DateRangePicker.Root
         bind:value
-        calendarLabel="Report period"
-        closeOnRangeSelect={false}
-        onStartValueChange={(date) => {
-            start = date?.toString() ?? 'not picked';
+        closeOnSelect={false}
+        onValueChange={() => {
+            changes += 1;
         }}
-        onEndValueChange={(date) => {
-            end = date?.toString() ?? 'not picked';
+        onOpenChange={(open, details) => {
+            if (!open) {
+                lastClose = details.reason;
+            }
         }}
     >
         <div class="grid gap-2">
@@ -33,9 +27,12 @@
                 <DateRangePicker.Trigger />
             </div>
         </div>
-        <DateRangePicker.Content align="end">
+        <DateRangePicker.Content>
             <DateRangePicker.Calendar />
         </DateRangePicker.Content>
     </DateRangePicker.Root>
-    <p class="text-sm text-foreground-muted">From {start}. To {end}.</p>
+    <p class="text-sm text-foreground-muted">
+        {value ? `From ${value[0]} to ${value[1]}` : 'No range'}. Changed {changes} times. Last
+        closed by {lastClose}.
+    </p>
 </div>

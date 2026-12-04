@@ -2,8 +2,7 @@
     import { Slider } from '@mielui/svelte/components/slider';
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerPlaneProps } from '.';
-    import { getColorPickerContext } from './context';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerContext, getColorPickerController } from './context';
     import { colorPlanePointer } from './pointer';
 
     let { class: className, ...rest }: ColorPickerPlaneProps = $props();
@@ -17,7 +16,7 @@
 <div
     {...rest}
     data-ui="color-picker-plane"
-    use:colorPlanePointer={controller.setPlane}
+    {@attach colorPlanePointer(controller.setPlane)}
     class={cn(
         className,
         'relative h-37 w-full touch-none cursor-crosshair rounded-[var(--radius-md)] bg-[linear-gradient(to_bottom,transparent,var(--picker-black)),linear-gradient(to_right,var(--picker-white),var(--picker-hue))] shadow-[inset_0_0_0_var(--border-size)_var(--color-border)] transition-shadow [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] motion-reduce:transition-none has-[:focus-visible]:shadow-[var(--focus-ring),inset_0_0_0_var(--border-size)_var(--color-border)]'

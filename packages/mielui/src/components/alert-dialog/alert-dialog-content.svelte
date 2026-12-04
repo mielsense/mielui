@@ -1,6 +1,5 @@
 <script lang="ts">
     import * as Dialog from '@mielui/svelte/components/dialog';
-    import { getDialogContext } from '../dialog/context';
     import type { AlertDialogContentProps } from '.';
 
     let {
@@ -11,8 +10,6 @@
         children,
         ...rest
     }: AlertDialogContentProps = $props();
-
-    getDialogContext().role = 'alertdialog';
 </script>
 
 <Dialog.Content

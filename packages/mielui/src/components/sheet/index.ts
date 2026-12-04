@@ -1,5 +1,6 @@
 import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
+import type { TriggerButtonProps } from '../_internal/button-attributes';
 import type { ButtonProps } from '../button';
 import Root from './sheet.svelte';
 import Close from './sheet-close.svelte';
@@ -29,7 +30,7 @@ export type SheetProps = {
     children?: Snippet;
 };
 
-export type SheetTriggerProps = ButtonProps;
+export type SheetTriggerProps = TriggerButtonProps;
 export type SheetTitleProps = DefaultProps;
 export type SheetHeaderProps = DefaultProps & {
     /** Shows the close button in the corner. Defaults to true. */
@@ -53,7 +54,6 @@ export type SheetCloseProps = ButtonProps;
 
 export type SheetState = {
     open: boolean;
-    triggerRef?: HTMLElement | null;
 };
 
 export { Close, Content, Description, Footer, Header, Root, Title, Trigger };

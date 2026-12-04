@@ -1,7 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
     import type { AvatarProps } from '.';
-    import { setAvatarContext } from './context';
+    import { type AvatarContext, setAvatarContext } from './context';
     import { avatar } from './variants';
 
     let {
@@ -12,8 +12,9 @@
         ...rest
     }: AvatarProps = $props();
 
-    const ctx = $state({ loadedImages: {} as Record<string, boolean> });
-    setAvatarContext(ctx);
+    const context = $state<AvatarContext>({ loadedImages: {} });
+
+    setAvatarContext(context);
 </script>
 
 <span data-ui="avatar" class={cn(className, avatar({ size, shape }))} {...rest}>

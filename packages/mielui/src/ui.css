@@ -1,3 +1,4 @@
+@import '@ui-sdk/core/layer.css';
 @import '@fontsource/inter-tight/latin-300.css';
 @import '@fontsource/inter-tight/latin-400.css';
 @import '@fontsource/inter-tight/latin-500.css';
@@ -20,22 +21,20 @@
     --chart-3: #8bc7f5;
     --chart-4: #8ed8b0;
     --chart-5: #f2d77d;
-    --mielui-border-inset-scale: 0;
     --mielui-surface: solid;
-    --mielui-inset-position: bottom;
 
     --font-sans: 'Inter Tight', sans-serif;
     --font-mono: 'Geist Mono', monospace;
     --font-header: var(--font-sans);
 
     --mielui-neutral-0: #ffffff;
-    --mielui-neutral-10: #f6f6f6;
-    --mielui-neutral-50: #f1f1f1;
-    --mielui-neutral-100: #e9e9e9;
-    --mielui-neutral-150: #e3e3e3;
-    --mielui-neutral-300: #cfcfcf;
-    --mielui-neutral-500: #6d6d6d;
-    --mielui-neutral-900: #292929;
+    --mielui-neutral-10: #f3f2ec;
+    --mielui-neutral-50: #eeede6;
+    --mielui-neutral-100: #e6e5dd;
+    --mielui-neutral-150: #dfded5;
+    --mielui-neutral-300: #cbcac0;
+    --mielui-neutral-500: #646b60;
+    --mielui-neutral-900: #161814;
     --mielui-blue-50: color-mix(in srgb, var(--color-primary) 12%, white);
     --mielui-blue-500: var(--color-primary);
     --mielui-success: hsl(148.7 42.2% 42.7%);
@@ -249,7 +248,7 @@
     --color-border-strong: color-mix(in srgb, var(--color-foreground) 22%, transparent);
     --color-input: color-mix(in srgb, var(--color-foreground) 14%, transparent);
     --color-wash: color-mix(in srgb, var(--color-foreground) 5%, transparent);
-    --color-primary: #ba7ca5;
+    --color-primary: #e5808a;
     --color-primary-hover: color-mix(in srgb, var(--color-primary) 88%, white);
     --color-on-primary: #21151e;
     --color-button-foreground: var(--color-foreground);
@@ -307,14 +306,14 @@
 /* Dark is the same recipe re-inked: hairlines rise two points, the plate is the
    darkest surface, and the stage and insets sit one step lighter around it. */
 .dark {
-    --mielui-neutral-0: #131313;
-    --mielui-neutral-10: #1a1a1a;
-    --mielui-neutral-50: #1e1e1e;
-    --mielui-neutral-100: #262626;
-    --mielui-neutral-150: #2c2c2c;
-    --mielui-neutral-300: #3d3d3d;
-    --mielui-neutral-500: #969696;
-    --mielui-neutral-900: #ededed;
+    --mielui-neutral-0: #0b0d0a;
+    --mielui-neutral-10: #10120f;
+    --mielui-neutral-50: #151714;
+    --mielui-neutral-100: #1c1f1a;
+    --mielui-neutral-150: #222520;
+    --mielui-neutral-300: #333730;
+    --mielui-neutral-500: #858d80;
+    --mielui-neutral-900: #ececea;
     --mielui-blue-50: color-mix(in srgb, var(--color-primary) 12%, black);
     --mielui-blue-500: var(--color-primary);
     --mielui-success: hsl(149.7 39.4% 49.2%);
@@ -486,17 +485,17 @@
         box-shadow: var(--elevation-1);
     }
 
-    /* Two layers: a white frame holding a recessed inset in the stage color.
-       Inner radius = outer - border - gutter, so the corners stay concentric.
-       These frames hold controls in their chrome (footer and header strips two
-       spacing units from the edge), so the frame radius is the control radius
-       plus that gap, capped at the plate radius. A strip that keeps the two-unit
-       gap puts its buttons on the same centre as the frame corner. */
+    /* A frame in the card color holding a surface in the stage color. The
+       surface fills the frame, so its radius is the frame radius less the
+       border. These frames hold controls in their chrome (footer and header
+       strips two spacing units from the edge), so the frame radius is the
+       control radius plus that gap, capped at the plate radius. A strip that
+       keeps the two-unit gap puts its buttons on the same centre as the frame
+       corner. */
     .mielui-card-frame,
     .mielui-modal-frame,
     .mielui-inset-frame,
     .mielui-float-frame {
-        --mielui-modal-inset: calc(var(--spacing) * var(--mielui-border-inset-scale, 1));
         --mielui-plate-radius: calc(
             min(
                 var(--radius-2xl),
@@ -507,8 +506,6 @@
             ) *
             var(--mielui-squircle, 1)
         );
-        gap: var(--mielui-modal-inset);
-        padding: var(--mielui-modal-inset);
         border: var(--border-size) solid var(--color-border);
         border-radius: var(--mielui-plate-radius);
         corner-shape: squircle;
@@ -516,7 +513,6 @@
     }
 
     .mielui-card-frame {
-        --mielui-modal-inset: calc(var(--spacing) * 0.5 * var(--mielui-border-inset-scale, 1));
         --mielui-plate-radius: calc(var(--radius-xl) * var(--mielui-squircle, 1));
     }
 
@@ -524,7 +520,6 @@
        tooltips. Rows sit one spacing unit inside, so the panel radius is the
        row radius plus that gap and the border. */
     .mielui-float-frame {
-        --mielui-border-inset-scale: 0;
         --mielui-plate-radius: min(
             var(--radius-xl),
             calc(var(--radius-control) + var(--spacing) + var(--border-size))
@@ -540,15 +535,9 @@
     .mielui-card-surface,
     .mielui-modal-frame > [data-ui='dialog-surface'],
     .mielui-inset-surface {
-        border-radius: calc(
-            var(--mielui-plate-radius, var(--radius-2xl)) -
-            var(--border-size) -
-            var(--mielui-modal-inset, var(--spacing))
-        );
+        border-radius: calc(var(--mielui-plate-radius, var(--radius-2xl)) - var(--border-size));
         corner-shape: squircle;
         background-color: var(--color-background);
-        box-shadow: inset 0 0 0 calc(var(--border-size) * var(--mielui-border-inset-scale, 1))
-            var(--color-border);
     }
 
     .mielui-float-frame > .mielui-inset-surface {
@@ -683,12 +672,12 @@
     /* Lit hover fades in more light. Flat hover shifts the whole fill toward the ink
        at once, and press shifts it further. */
     .mielui-glow:hover:not(:disabled):not([aria-disabled='true']),
-    .mielui-glow[data-state='open'] {
+    .mielui-glow[data-open] {
         --mielui-glow-tone: calc(0.06 * (1 - var(--mielui-glow-on)));
     }
 
     .mielui-glow:hover::before,
-    .mielui-glow[data-state='open']::before {
+    .mielui-glow[data-open]::before {
         opacity: var(--mielui-glow-on);
     }
 
@@ -712,14 +701,8 @@
         opacity: 0;
     }
 
-    /* The single shared tooltip bubble and its off-screen width twin, both built
-	   imperatively in shared-tooltip.ts. */
-    .mielui-tooltip,
-    .mielui-tooltip-measure {
-        pointer-events: none;
-        position: fixed;
-        top: 0;
-        left: 0;
+    /* The tooltip bubble. Tooltip.Content adds its motion and origin classes. */
+    .mielui-tooltip {
         box-sizing: border-box;
         white-space: nowrap;
         padding-inline: calc(var(--spacing) * 2);
@@ -728,26 +711,16 @@
         font-weight: var(--font-weight-label);
         letter-spacing: var(--tracking-label);
         line-height: var(--leading-label);
-    }
-
-    .mielui-tooltip {
-        z-index: 140;
         max-width: calc(var(--spacing) * 72);
-        transform-origin: center;
         border-radius: var(--radius-md);
         background-color: var(--color-tooltip);
         color: var(--color-tooltip-foreground);
-        opacity: 0;
         box-shadow:
             0 0 0 var(--border-size) color-mix(in srgb, var(--color-foreground) 12%, transparent),
             var(--elevation-float);
         transition-property: opacity, transform;
         transition-duration: var(--motion-duration-hover), var(--motion-duration-panel);
         transition-timing-function: var(--ease-out);
-    }
-
-    .mielui-tooltip-measure {
-        visibility: hidden;
     }
 
     .mielui-tooltip-label {
@@ -762,18 +735,98 @@
         transform: translateZ(0);
     }
 
-    [data-dialog-panel] {
-        transition-property: scale;
-        transition-duration: var(--motion-duration-spring);
-        transition-timing-function: var(--ease-spring-layout);
-    }
-
-    [data-dialog-panel][data-stacked='behind'] {
-        scale: 0.925;
+    [data-dialog-panel][data-nested-open] {
+        transform: scale(0.925);
     }
 
     [data-ui='dialog-overlay'][data-nested] {
         --overlay-blur: 0px;
+    }
+
+    /* Overlay motion for ui-sdk popups. ui-sdk sets data-starting-style on the first frame
+       and keeps the element mounted through data-ending-style, so enter and exit are plain
+       CSS transitions. Movement springs while opacity and blur finish early, so an
+       overshoot never brightens the panel. */
+    :where(.mielui-popup) {
+        margin: 0;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    .mielui-motion-panel {
+        transform-origin: var(--transform-origin);
+        transition-property: opacity, filter, translate, scale;
+        transition-duration:
+            calc(var(--motion-duration-panel-in) / 2.2),
+            calc(var(--motion-duration-panel-in) / 2.2), var(--motion-duration-panel-in),
+            var(--motion-duration-panel-in);
+        transition-timing-function:
+            var(--ease-out), var(--ease-out), var(--ease-spring-panel), var(--ease-spring-panel);
+    }
+
+    .mielui-motion-panel:is([data-starting-style], [data-ending-style]) {
+        opacity: var(--motion-opacity-start);
+        filter: blur(var(--motion-menu-blur));
+        translate: 0 calc(-1 * var(--motion-menu-y));
+        scale: var(--motion-menu-scale-start);
+    }
+
+    .mielui-motion-panel[data-side='top']:is([data-starting-style], [data-ending-style]) {
+        translate: 0 var(--motion-menu-y);
+    }
+
+    .mielui-motion-panel[data-ending-style] {
+        transition-duration: var(--motion-duration-panel-out);
+        transition-timing-function: var(--ease-out);
+    }
+
+    .mielui-motion-modal {
+        transition-property: opacity, filter, translate, scale, transform;
+        transition-duration:
+            calc(var(--motion-duration-modal-in) / 2.2),
+            calc(var(--motion-duration-modal-in) / 2.2), var(--motion-duration-modal-in),
+            var(--motion-duration-modal-in), var(--motion-duration-spring);
+        transition-timing-function:
+            var(--ease-out), var(--ease-out), var(--ease-spring-pop), var(--ease-spring-pop),
+            var(--ease-spring-layout);
+    }
+
+    .mielui-motion-modal:is([data-starting-style], [data-ending-style]) {
+        opacity: var(--motion-opacity-start);
+        filter: blur(var(--motion-modal-blur));
+        translate: 0 var(--motion-modal-y);
+        scale: var(--motion-modal-scale-start);
+    }
+
+    .mielui-motion-modal[data-ending-style] {
+        transition-duration: var(--motion-duration-modal-out);
+        transition-timing-function: var(--ease-out);
+    }
+
+    .mielui-motion-scrim {
+        transition: opacity var(--motion-duration-overlay) linear;
+    }
+
+    .mielui-motion-scrim:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+    }
+
+    .mielui-motion-sheet {
+        transition: translate var(--motion-duration-sheet) var(--ease-drawer);
+    }
+
+    .mielui-motion-sheet:is([data-starting-style], [data-ending-style]) {
+        translate: 100% 0;
+    }
+
+    .mielui-motion-sheet[data-side='left']:is([data-starting-style], [data-ending-style]) {
+        translate: -100% 0;
+    }
+
+    .mielui-motion-sheet[data-ending-style] {
+        transition-duration: var(--motion-duration-sheet-out);
     }
 
     .mielui-menu-label {
@@ -818,40 +871,6 @@
         translate: 0 calc(var(--border-size) * -1);
         scale: 1;
         opacity: 1;
-    }
-}
-
-/* Inset strips before hydration. insetLayout() moves each strip to the theme's
-   edge once scripts run and then marks it with data-inset-position. Until then,
-   flex order puts it there so server-rendered cards and code blocks do not jump.
-   The selector list matches the strips in _internal/inset-layout.ts. */
-@container style(--mielui-inset-position: bottom) {
-    :is(
-        [data-ui='card-footer'],
-        [data-ui='code-block-header'],
-        [data-ui='file-diff-top-bar'],
-        [data-ui='toast-footer'],
-        [data-ui='dialog-frame-header'],
-        [data-ui='dialog-footer'],
-        [data-ui='composer-toolbar'][data-variant='inset'],
-        [data-ui='composer-footer']
-    ):not([data-inset-position]) {
-        order: 1;
-    }
-}
-
-@container style(--mielui-inset-position: top) {
-    :is(
-        [data-ui='card-footer'],
-        [data-ui='code-block-header'],
-        [data-ui='file-diff-top-bar'],
-        [data-ui='toast-footer'],
-        [data-ui='dialog-frame-header'],
-        [data-ui='dialog-footer'],
-        [data-ui='composer-toolbar'][data-variant='inset'],
-        [data-ui='composer-footer']
-    ):not([data-inset-position]) {
-        order: -1;
     }
 }
 
@@ -900,10 +919,8 @@
 
     .mielui-menu-item,
     .mielui-item-highlight,
-    .mielui-tooltip,
     .mielui-error-notice,
-    .mielui-glow::before,
-    [data-dialog-panel] {
+    .mielui-glow::before {
         transition: none;
     }
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import type { HeatmapSummaryProps } from '.';
     import { countUnit } from './calendar';
@@ -18,10 +18,10 @@
         {context.labels?.summaryPending ?? 'Activity'}
     {:else}
         <span
-            use:numberShuffle={{
+            {@attach numberShuffle({
                 value: context.model.total,
                 format: (value) => formatter.format(value)
-            }}
+            })}
         >
             {formatter.format(context.model.total)}
         </span>

@@ -1,9 +1,7 @@
 import { createContext } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 
-type DrawerContext = {
-    close: () => void;
-    overlay: HTMLDivElement | null;
+export type DrawerContext = {
     footer: Snippet | undefined;
 };
 

@@ -1,6 +1,5 @@
 <script lang="ts">
     import { Cancel01Icon } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { FileUploadButtonProps } from '.';
@@ -18,28 +17,26 @@
 </script>
 
 <Tooltip.Root>
-    <Tooltip.Trigger>
-        <Button
-            variant="ghost"
-            size="icon"
-            {...rest}
-            type="button"
-            aria-label={`${label}: ${item().file.name}`}
-            disabled={disabled || root.disabled}
-            onclick={(event) => {
-                onclick?.(event);
+    <Tooltip.Trigger
+        variant="ghost"
+        size="icon"
+        {...rest}
+        type="button"
+        aria-label={`${label}: ${item().file.name}`}
+        disabled={disabled || root.disabled}
+        onclick={(event) => {
+            onclick?.(event);
 
-                if (!event.defaultPrevented) {
-                    root.remove(item().id);
-                }
-            }}
-        >
-            {#if children}
-                {@render children()}
-            {:else}
-                <HugeiconsIcon icon={Cancel01Icon} size={16} />
-            {/if}
-        </Button>
+            if (!event.defaultPrevented) {
+                root.remove(item().id);
+            }
+        }}
+    >
+        {#if children}
+            {@render children()}
+        {:else}
+            <HugeiconsIcon icon={Cancel01Icon} size={16} />
+        {/if}
     </Tooltip.Trigger>
     <Tooltip.Content>{label}</Tooltip.Content>
 </Tooltip.Root>

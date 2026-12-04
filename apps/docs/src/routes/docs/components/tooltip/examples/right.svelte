@@ -1,11 +1,8 @@
 <script lang="ts">
-    import { Button } from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
 </script>
 
 <Tooltip.Root placement="right">
-    <Tooltip.Trigger>
-        <Button variant="outline">Right</Button>
-    </Tooltip.Trigger>
+    <Tooltip.Trigger variant="outline">Right</Tooltip.Trigger>
     <Tooltip.Content>Appears to the right</Tooltip.Content>
 </Tooltip.Root>

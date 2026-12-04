@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { ContextMenu as MenuPrimitive } from 'bits-ui';
-    import type { Snippet } from 'svelte';
+    import { MenuSub } from '@ui-sdk/svelte/menu';
+    import type { ContextMenuSubProps } from '.';
 
-    let { children }: { children?: Snippet } = $props();
+    let { children }: ContextMenuSubProps = $props();
 </script>
 
-<MenuPrimitive.Sub> {@render children?.()} </MenuPrimitive.Sub>
+<MenuSub> {@render children?.()} </MenuSub>

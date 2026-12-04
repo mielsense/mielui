@@ -2,6 +2,7 @@ import type { DefaultProps } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { MenuRowButtonProps } from '../_internal/button-attributes';
+import type { PopoverContentProps, PopoverTriggerProps } from '../popover';
 import Root from './dropdown-menu.svelte';
 import CheckboxItem from './dropdown-menu-checkbox-item.svelte';
 import Content from './dropdown-menu-content.svelte';
@@ -23,6 +24,49 @@ export type DropdownMenuProps = {
     /** Content rendered inside. */
     children?: Snippet;
 };
+
+export type DropdownMenuTriggerProps = PopoverTriggerProps;
+
+export type DropdownMenuContentProps = {
+    /** Sizes the panel to its widest item instead of the trigger. */
+    dynamic?: boolean;
+    /** Trap Tab focus inside the menu while open. Defaults to `false`. */
+    focusTrap?: boolean;
+    /** Lock document scrolling while the menu is open. Defaults to `false`. */
+    lockScroll?: boolean;
+} & Omit<PopoverContentProps, 'surfaceClass' | 'focusTrap' | 'lockScroll'>;
+
+export type DropdownMenuLabelProps = DefaultProps;
+
+export type DropdownMenuSeparatorProps = DefaultProps;
+
+export type DropdownMenuSubProps = {
+    /** Content rendered inside. */
+    children?: Snippet;
+};
+
+export type DropdownMenuSubTriggerProps = {
+    /** Additional classes for the element. */
+    class?: string;
+    /** Content rendered inside. */
+    children?: Snippet;
+    /** Bindable reference to the DOM element. */
+    element?: HTMLButtonElement | HTMLAnchorElement | undefined;
+    /** Called when it is clicked or activated. */
+    onclick?: (event: MouseEvent) => void;
+    /** Called immediately before this trigger opens its submenu. */
+    onopen?: () => void;
+    /** Inline styles for the element. */
+    style?: string;
+} & Pick<HTMLButtonAttributes, 'disabled' | 'aria-label'> &
+    Partial<Record<`data-${string}`, string | boolean | null>>;
+
+export type DropdownMenuSubContentProps = {
+    /** Surface treatment. Omit it to inherit `--mielui-surface` from the theme. */
+    surface?: 'solid' | 'glass';
+    /** Sizes the panel to its widest item instead of the trigger. */
+    dynamic?: boolean;
+} & DefaultProps;
 
 export type DropdownMenuItemProps = {
     /** Called when the item is chosen. */

@@ -2,7 +2,7 @@
     lang="ts"
     generics="TFeatures extends import('@tanstack/svelte-table').TableFeatures, TData extends import('@tanstack/svelte-table').RowData"
 >
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import { Button } from '../../components/button';
     import Pagination from '../../components/pagination';
@@ -37,10 +37,10 @@
                 {labels?.()?.page?.(page, pageCount >= 0 ? pageCount : undefined)}
             {:else}
                 {'Page '}
-                <span use:numberShuffle={{ value: page }}>{page}</span>
+                <span {@attach numberShuffle({ value: page })}>{page}</span>
                 {#if pageCount >= 0}
                     {' of '}
-                    <span use:numberShuffle={{ value: pageCount }}>{pageCount}</span>
+                    <span {@attach numberShuffle({ value: pageCount })}>{pageCount}</span>
                 {/if}
             {/if}
         </span>

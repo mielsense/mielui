@@ -75,7 +75,7 @@
     {...rest}
 >
     <button
-        use:pressable
+        {@attach pressable}
         type="button"
         aria-label={labels?.previous ?? 'Previous page'}
         disabled={currentPage <= 1}
@@ -95,7 +95,7 @@
             </span>
         {:else}
             <button
-                use:pressable
+                {@attach pressable}
                 type="button"
                 aria-label={labels?.page?.(p)}
                 aria-current={p === currentPage ? 'page' : undefined}
@@ -114,7 +114,7 @@
     {/each}
 
     <button
-        use:pressable
+        {@attach pressable}
         type="button"
         aria-label={labels?.next ?? 'Next page'}
         disabled={currentPage >= totalPages}

@@ -5,7 +5,7 @@ export const SUPPORTED_THEME_VERSIONS = [2, 3, 4] as const;
 
 export type SupportedThemeVersion = (typeof SUPPORTED_THEME_VERSIONS)[number];
 
-export const neutralTemperatures = ['cool', 'true', 'warm'] as const;
+export const neutralTemperatures = ['cool', 'true', 'warm', 'moss'] as const;
 export const radiusScales = ['sharp', 'default', 'rounded'] as const;
 export const densities = ['compact', 'default', 'comfortable'] as const;
 export const motionFeels = ['none', 'subtle', 'default', 'expressive'] as const;
@@ -62,7 +62,6 @@ export type ThemeChrome = {
      * Defaults to 0, the flat look. Any value above 0 lights `.mielui-glow` fills.
      */
     edgeHighlight?: number;
-    borders?: 'double' | 'single';
     /** Shadows on cards, floating menus, and other surfaces (`--elevation-1`, `--elevation-float`). */
     surfaceShadows?: boolean;
     /** Shadows on inputs, buttons, and similar controls (`--elevation-control`, `--elevation-button-outline`). */
@@ -113,10 +112,10 @@ export const DEFAULT_THEME: Theme = {
     version: THEME_VERSION,
     slug: 'default',
     name: 'Default',
-    description: 'The Mielui default. White plates on a grey stage, drawn in one ink.',
+    description: 'The Mielui default. Plates on a moss-black stage, drawn in one ink.',
     publisher: 'mielui',
-    brand: '#ba7ca5',
-    neutral: 'true',
+    brand: '#e5808a',
+    neutral: 'moss',
     radius: 'default',
     density: 'default',
     motion: 'default',
@@ -124,7 +123,6 @@ export const DEFAULT_THEME: Theme = {
     fontMono: "'Geist Mono', monospace",
     fontHeader: 'var(--font-sans)',
     chrome: {
-        borders: 'single',
         edgeHighlight: 0,
         surfaceShadows: false,
         controlShadows: false,
@@ -133,8 +131,7 @@ export const DEFAULT_THEME: Theme = {
     },
     tokens: {
         shared: {
-            '--mielui-surface': 'solid',
-            '--mielui-inset-position': 'bottom'
+            '--mielui-surface': 'solid'
         }
     }
 };

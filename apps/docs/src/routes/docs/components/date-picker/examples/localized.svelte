@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { CalendarDate } from '@internationalized/date';
     import type { DatePickerLabels } from '@mielui/svelte/components/date-picker';
     import * as DatePicker from '@mielui/svelte/components/date-picker';
 
@@ -10,13 +9,7 @@
     };
 </script>
 
-<DatePicker.Root
-    locale="fr-FR"
-    placeholder={new CalendarDate(2026, 9, 17)}
-    weekStartsOn={1}
-    calendarLabel="Date du rendez-vous"
-    {labels}
->
+<DatePicker.Root locale="fr-FR" defaultMonth="2026-09" weekStartsOn={1} {labels}>
     <div class="grid w-full max-w-sm gap-2">
         <DatePicker.Label>Date du rendez-vous</DatePicker.Label>
         <div class="flex items-center gap-2">
@@ -24,7 +17,7 @@
             <DatePicker.Trigger />
         </div>
     </div>
-    <DatePicker.Content align="end">
+    <DatePicker.Content>
         <DatePicker.Calendar />
     </DatePicker.Content>
 </DatePicker.Root>

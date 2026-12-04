@@ -73,6 +73,7 @@
 <nav
     bind:this={nav}
     aria-label="Documentation"
+    data-sveltekit-preload-code="viewport"
     style:--nav-background={background}
     class="relative isolate flex flex-col gap-5 px-3 pt-1 pb-10 lg:pt-0"
 >

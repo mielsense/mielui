@@ -2,7 +2,6 @@
     import * as Tabs from '@mielui/svelte/components/tabs';
     import { cn } from '@mielui/svelte/utils';
     import { untrack } from 'svelte';
-    import { insetLayout } from '../../components/_internal/inset-layout';
     import type { CodeBlockProps, CodeBlockTab } from '.';
     import Actions from './code-block-actions.svelte';
     import Content from './code-block-content.svelte';
@@ -66,7 +65,7 @@
     });
     value ??= initialValue;
 
-    function highLevelOrder() {
+    const highLevelOrder = $derived.by(() => {
         if (resolvedTabs.length > 0) {
             return resolvedTabs.map((tab) => tab.value as string);
         }
@@ -74,7 +73,7 @@
             return [SINGLE];
         }
         return [];
-    }
+    });
 
     const codeBlock = createCodeBlockRegistry({
         get value() {
@@ -90,7 +89,7 @@
             return isHighLevel;
         },
         get highLevelOrder() {
-            return highLevelOrder();
+            return highLevelOrder;
         },
         get theme() {
             return theme;
@@ -107,14 +106,14 @@
         if (!isHighLevel) {
             return;
         }
-        const available = highLevelOrder();
-        if (available.length > 0 && !available.includes(value ?? '')) {
-            value = available[0];
+        if (highLevelOrder.length > 0 && !highLevelOrder.includes(value ?? '')) {
+            value = highLevelOrder[0];
         }
     });
 </script>
 
 <div
+    {...rest}
     bind:this={element}
     data-ui="code-block"
     class={cn(
@@ -123,52 +122,49 @@
         // token-lint-disable-next-line no-literal-length: code-block geometry contract
         '[--mielui-plate-radius:calc(min(var(--radius-xl),var(--radius-control)+var(--spacing)+var(--border-size))*var(--mielui-squircle,1))] [--code-block-gutter:var(--color-foreground-muted)] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] [--code-block-line-height:1.7] [--code-block-max-height:min(32rem,70vh)] [--code-block-slide:1.25rem]'
     )}
-    {...rest}
 >
     <Tabs.Root bind:value variant="ghost" class="contents">
-        <div class="contents" use:insetLayout>
-            {#if isHighLevel}
-                {#if hasTabRow || actions || copy === 'actionbar'}
-                    <Header>
-                        {#if hasTabRow}
-                            <List>
-                                {#each resolvedTabs as t (t.value)}
-                                    <Trigger value={t.value as string}>{t.label}</Trigger>
-                                {/each}
-                            </List>
-                        {/if}
-                        <Actions copy={copy === 'actionbar'}> {@render actions?.()} </Actions>
-                    </Header>
-                {/if}
-                {#if hasTabRow || code != null}
-                    <div
-                        data-ui="code-block-surface"
-                        class="mielui-inset-surface relative flex min-h-0 w-full flex-1 self-stretch overflow-auto"
-                    >
-                        {#if hasTabRow}
+        {#if isHighLevel}
+            {#if hasTabRow || actions || copy === 'actionbar'}
+                <Header>
+                    {#if hasTabRow}
+                        <List>
                             {#each resolvedTabs as t (t.value)}
-                                <Content
-                                    value={t.value as string}
-                                    code={t.code}
-                                    lang={t.lang}
-                                    {showLineNumbers}
-                                    copyPlacement={bodyCopy}
-                                />
+                                <Trigger value={t.value as string}>{t.label}</Trigger>
                             {/each}
-                        {:else if code != null}
+                        </List>
+                    {/if}
+                    <Actions copy={copy === 'actionbar'}> {@render actions?.()} </Actions>
+                </Header>
+            {/if}
+            {#if hasTabRow || code != null}
+                <div
+                    data-ui="code-block-surface"
+                    class="mielui-inset-surface relative flex min-h-0 w-full flex-1 self-stretch overflow-auto"
+                >
+                    {#if hasTabRow}
+                        {#each resolvedTabs as t (t.value)}
                             <Content
-                                value={SINGLE}
-                                {code}
-                                {lang}
+                                value={t.value as string}
+                                code={t.code}
+                                lang={t.lang}
                                 {showLineNumbers}
                                 copyPlacement={bodyCopy}
                             />
-                        {/if}
-                    </div>
-                {/if}
-            {:else}
-                {@render children?.()}
+                        {/each}
+                    {:else if code != null}
+                        <Content
+                            value={SINGLE}
+                            {code}
+                            {lang}
+                            {showLineNumbers}
+                            copyPlacement={bodyCopy}
+                        />
+                    {/if}
+                </div>
             {/if}
-        </div>
+        {:else}
+            {@render children?.()}
+        {/if}
     </Tabs.Root>
 </div>

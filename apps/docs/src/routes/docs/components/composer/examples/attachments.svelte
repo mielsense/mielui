@@ -2,6 +2,7 @@
     import * as Attachment from '@mielui/svelte/components/attachment';
     import * as Composer from '@mielui/svelte/components/composer';
     import * as Select from '@mielui/svelte/components/select';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
 
     const models = ['Mielui 3.1', 'Mielui Mini'];
     const skyImage = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8d4fb"/><stop offset="1" stop-color="#7cc0f5"/></linearGradient></defs><rect width="40" height="40" fill="url(#g)"/></svg>`;
@@ -42,9 +43,17 @@
                     <Attachment.Trigger variant="outline" />
 
                     <Select.Root bind:value={model}>
-                        <Select.Trigger variant="outline" class="w-auto max-w-40">
-                            <span class="truncate">{model}</span>
-                        </Select.Trigger>
+                        <Toolbar.Button>
+                            {#snippet render({ props })}
+                                <Select.Trigger
+                                    {...props}
+                                    variant="outline"
+                                    class="w-auto max-w-40"
+                                >
+                                    <span class="truncate">{model}</span>
+                                </Select.Trigger>
+                            {/snippet}
+                        </Toolbar.Button>
                         <Select.Content dynamic>
                             <Select.Label>Model</Select.Label>
                             {#each models as option (option)}

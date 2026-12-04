@@ -11,7 +11,7 @@ const manifests = import.meta.glob<{ manifest: CatalogManifest }>(
 );
 
 const pageSources = import.meta.glob<string>(
-    '../../routes/docs/{components,actions}/*/+page.svelte',
+    '../../routes/docs/{components,attachments}/*/+page.svelte',
     {
         eager: true,
         query: '?raw',

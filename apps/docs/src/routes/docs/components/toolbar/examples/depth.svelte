@@ -9,7 +9,7 @@
         SquareIcon,
         TextFontIcon
     } from '@hugeicons/core-free-icons';
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import Kbd from '@mielui/svelte/components/kbd';
     import * as Toolbar from '@mielui/svelte/components/toolbar';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
@@ -87,19 +87,22 @@
             {#each tools as tool (tool.id)}
                 <Tooltip.Root placement="top" delay={300}>
                     <Tooltip.Trigger>
-                        <Toolbar.Item
-                            value={tool.id}
-                            aria-label={tool.label}
-                            class="size-8 shrink-0 p-0"
-                        >
-                            <HugeiconsIcon
-                                icon={tool.icon}
-                                size={16}
-                                class="size-4"
-                                aria-hidden="true"
-                            />
-                            <span class="sr-only"><Kbd shortcut={tool.shortcut} /></span>
-                        </Toolbar.Item>
+                        {#snippet render({ props })}
+                            <Toolbar.Item
+                                {...props}
+                                value={tool.id}
+                                aria-label={tool.label}
+                                class="size-8 shrink-0 p-0"
+                            >
+                                <HugeiconsIcon
+                                    icon={tool.icon}
+                                    size={16}
+                                    class="size-4"
+                                    aria-hidden="true"
+                                />
+                                <span class="sr-only"><Kbd shortcut={tool.shortcut} /></span>
+                            </Toolbar.Item>
+                        {/snippet}
                     </Tooltip.Trigger>
                     <Tooltip.Content
                         rich
@@ -132,7 +135,7 @@
                 class="h-8 min-w-16 bg-none bg-background font-mono text-xs tabular-nums shadow-[var(--mielui-toolbar-pressed)]"
                 onclick={resetZoom}
             >
-                <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>
+                <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}>
                     {zoom}%
                 </span>
             </Toolbar.Button>
@@ -149,7 +152,9 @@
     <p role="status" class="text-sm text-foreground-muted">
         {activeLabel}
         selected ·
-        <span use:numberShuffle={{ value: zoom, format: (value) => `${value}%` }}>{zoom}%</span>
+        <span {@attach numberShuffle({ value: zoom, format: (value) => `${value}%` })}
+            >{zoom}%</span
+        >
         zoom
     </p>
 </div>

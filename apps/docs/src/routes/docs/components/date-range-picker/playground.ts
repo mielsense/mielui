@@ -1,8 +1,6 @@
 import {
     constraintAttributes,
     contentAttributes,
-    dateImport,
-    hasTime,
     pickerAttributes,
     pickerControls,
     rangeAttributes,
@@ -20,11 +18,9 @@ export const controls = {
 type Values = PlaygroundValues<typeof controls>;
 
 export function code(values: Values): string {
-    const withTime = hasTime(values);
     const root = tag(
         'DateRangePicker.Root',
         {
-            calendarLabel: 'Travel dates',
             ...pickerAttributes(values),
             ...constraintAttributes(values),
             ...rangeAttributes(values)
@@ -40,10 +36,9 @@ export function code(values: Values): string {
         : '';
 
     return `<script lang="ts">
-${dateImport(values, withTime)}
     import * as DateRangePicker from '@mielui/svelte/components/date-range-picker';
 
-${script(values, [rangeDeclaration(withTime)])}
+${script(values, [rangeDeclaration()])}
 </script>
 
 <div class="w-full max-w-lg">

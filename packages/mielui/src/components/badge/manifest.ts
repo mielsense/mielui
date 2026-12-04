@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'badge',
-    version: '1.0.0',
+    version: '1.0.1',
     visibility: 'public',
     description:
         'Inline status pill with optional dot marker. 9 variants (5 intents + 4 statuses). Optionally renders as anchor when href is provided.',
@@ -15,9 +15,7 @@ export const manifest: Manifest = {
     components: ['_internal/utils'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         cnfast: '^0.0.8',
-        'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',
         svelte: '^5.56.0'
     }

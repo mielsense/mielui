@@ -4,8 +4,6 @@ import { readThemeAppearance } from '../../src/routes/studio/editor/appearance';
 import { createThemeEditorState } from '../../src/routes/studio/editor/state.svelte';
 
 const defaults = {
-    borders: 'single',
-    insetPosition: 'bottom',
     edgeHighlight: 0,
     surfaceShadows: false,
     controlShadows: false,
@@ -33,7 +31,6 @@ describe('Studio appearance hydration', () => {
             readThemeAppearance({
                 ...DEFAULT_THEME,
                 chrome: {
-                    borders: 'double',
                     edgeHighlight: 0.5,
                     surfaceShadows: true,
                     controlShadows: true,
@@ -42,15 +39,12 @@ describe('Studio appearance hydration', () => {
                 },
                 tokens: {
                     shared: {
-                        '--mielui-surface': 'glass',
-                        '--mielui-inset-position': 'top'
+                        '--mielui-surface': 'glass'
                     }
                 }
             })
         ).toEqual({
             ...defaults,
-            borders: 'double',
-            insetPosition: 'top',
             edgeHighlight: 0.5,
             surfaceShadows: true,
             controlShadows: true,

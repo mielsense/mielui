@@ -74,7 +74,7 @@
         {#if current}
             <Menu.Separator />
             <Menu.Item
-                onclick={() => {
+                callback={() => {
                     api.setSorting?.([]);
                 }}
             >

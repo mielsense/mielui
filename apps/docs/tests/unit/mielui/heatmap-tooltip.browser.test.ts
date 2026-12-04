@@ -25,3 +25,22 @@ it('retains native titles when the optional tooltip part is omitted', async () =
         '12 contributions'
     );
 });
+
+it('starts live cell motion and tears it down when live animation turns off', async () => {
+    function liveAnimations() {
+        return document
+            .getAnimations()
+            .filter((animation) => animation.effect?.getTiming().iterations === Infinity);
+    }
+
+    const { rerender } = render(HeatmapTooltipFixture, { animation: 'live' });
+    const cells = document.querySelectorAll('[data-ui="heatmap-cell"]').length;
+    expect(cells).toBeGreaterThan(0);
+    await expect.poll(() => liveAnimations().length).toBe(cells);
+
+    await rerender({ animation: 'none' });
+    await expect.poll(() => liveAnimations().length).toBe(0);
+
+    await rerender({ animation: 'live' });
+    await expect.poll(() => liveAnimations().length).toBe(cells);
+});

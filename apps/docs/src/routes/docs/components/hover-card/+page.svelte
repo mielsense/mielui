@@ -77,7 +77,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"Put the link or label in Trigger and the preview in Content. The card opens on hover or keyboard focus and stays open while the pointer moves into it. Give Trigger an `href` to render a link; without one it renders a button that toggles the card. Bind `open` on Root to control it from outside."}
+                text={"Put the link or label in Trigger and the preview in Content. The card opens after `delay` on hover or keyboard focus, stays open while the pointer moves into it, and Escape closes it. Give Trigger an `href` to render a link; without one it renders a button that also opens and closes the card on click or tap. Bind `open` on Root to control it from outside."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

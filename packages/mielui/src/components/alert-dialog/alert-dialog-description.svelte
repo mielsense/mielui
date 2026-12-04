@@ -1,22 +1,8 @@
 <script lang="ts">
-    import { cn, type DefaultProps } from '@mielui/svelte/utils';
-    import { getDialogContext } from '../dialog/context';
-    import { descriptionClasses } from '../typography/variants';
+    import * as Dialog from '@mielui/svelte/components/dialog';
+    import type { AlertDialogDescriptionProps } from '.';
 
-    let { class: className, children, ...rest }: DefaultProps = $props();
-
-    const dialog = getDialogContext();
-    const id = `${dialog.id}-desc`;
-    $effect(() => {
-        dialog.descriptionId = id;
-        return () => {
-            if (dialog.descriptionId === id) {
-                dialog.descriptionId = undefined;
-            }
-        };
-    });
+    let { class: className, children, ...rest }: AlertDialogDescriptionProps = $props();
 </script>
 
-<p {...rest} {id} class={cn(className, descriptionClasses)}>
-    {@render children?.()}
-</p>
+<Dialog.Description {...rest} class={className}>{@render children?.()}</Dialog.Description>

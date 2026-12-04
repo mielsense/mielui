@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import NestedOverlayFixture from '../../fixtures/NestedOverlayFixture.svelte';
+import { pageScrollLocked } from '../../test-utils';
 
 async function flush() {
     await tick();
@@ -25,13 +26,13 @@ describe('Sibling Dialog + Popover body lock', () => {
 
         await expect.element(page.getByText('Sibling dialog')).toBeInTheDocument();
         await expect.element(page.getByTestId('popover-body')).toBeInTheDocument();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await view.rerender({ modalOpen: false, popoverOpen: true });
         await flush();
         await expect.element(page.getByText('Sibling dialog')).not.toBeInTheDocument();
         await expect.element(page.getByTestId('popover-body')).toBeInTheDocument();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
     });
 
     it('unlocks body only after both layers close', async () => {
@@ -39,17 +40,17 @@ describe('Sibling Dialog + Popover body lock', () => {
         await flush();
         await expect.element(page.getByText('Sibling dialog')).toBeInTheDocument();
         await expect.element(page.getByTestId('popover-body')).toBeInTheDocument();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await view.rerender({ modalOpen: false, popoverOpen: true });
         await flush();
         await expect.element(page.getByText('Sibling dialog')).not.toBeInTheDocument();
         await expect.element(page.getByTestId('popover-body')).toBeInTheDocument();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await userEvent.keyboard('{Escape}');
         await flush();
         await expect.element(page.getByTestId('popover-body')).not.toBeInTheDocument();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
     });
 });

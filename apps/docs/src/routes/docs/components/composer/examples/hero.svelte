@@ -10,6 +10,7 @@
     import { Button } from '@mielui/svelte/components/button';
     import * as Composer from '@mielui/svelte/components/composer';
     import * as Select from '@mielui/svelte/components/select';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
     import { onDestroy } from 'svelte';
 
@@ -65,10 +66,19 @@
                 <Attachment.Trigger />
 
                 <Select.Root bind:value={permission}>
-                    <Select.Trigger variant="ghost" aria-label="Permission" class="w-auto">
-                        <HugeiconsIcon icon={Hand} size={16} aria-hidden="true" />
-                        <span class="truncate">{permission}</span>
-                    </Select.Trigger>
+                    <Toolbar.Button>
+                        {#snippet render({ props })}
+                            <Select.Trigger
+                                {...props}
+                                variant="ghost"
+                                aria-label="Permission"
+                                class="w-auto"
+                            >
+                                <HugeiconsIcon icon={Hand} size={16} aria-hidden="true" />
+                                <span class="truncate">{permission}</span>
+                            </Select.Trigger>
+                        {/snippet}
+                    </Toolbar.Button>
                     <Select.Content dynamic>
                         <Select.Label>Permission</Select.Label>
                         {#each permissions as option (option)}
@@ -80,9 +90,18 @@
 
             <div class="ms-auto flex shrink-0 items-center gap-1">
                 <Select.Root bind:value={model}>
-                    <Select.Trigger variant="ghost" aria-label="Model" class="w-auto">
-                        <span class="truncate">{model}</span>
-                    </Select.Trigger>
+                    <Toolbar.Button>
+                        {#snippet render({ props })}
+                            <Select.Trigger
+                                {...props}
+                                variant="ghost"
+                                aria-label="Model"
+                                class="w-auto"
+                            >
+                                <span class="truncate">{model}</span>
+                            </Select.Trigger>
+                        {/snippet}
+                    </Toolbar.Button>
                     <Select.Content dynamic>
                         <Select.Label>Model</Select.Label>
                         {#each models as option (option)}
@@ -91,9 +110,13 @@
                     </Select.Content>
                 </Select.Root>
 
-                <Button variant="ghost" size="icon" aria-label="Dictate">
-                    <HugeiconsIcon icon={Microphone} size={17} aria-hidden="true" />
-                </Button>
+                <Toolbar.Button>
+                    {#snippet render({ props })}
+                        <Button {...props} variant="ghost" size="icon" aria-label="Dictate">
+                            <HugeiconsIcon icon={Microphone} size={17} aria-hidden="true" />
+                        </Button>
+                    {/snippet}
+                </Toolbar.Button>
 
                 <Composer.Submit />
             </div>

@@ -4,6 +4,8 @@
     let { delay = 200, closeDelay = 150, triggerHref = undefined as string | undefined } = $props();
 </script>
 
+<button type="button" data-testid="before">Before</button>
+
 <HoverCard.Root {delay} {closeDelay}>
     <HoverCard.Trigger href={triggerHref}>
         <span data-testid="hovercard-trigger">@username</span>

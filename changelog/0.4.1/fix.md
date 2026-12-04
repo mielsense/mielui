@@ -1,3 +1,0 @@
-- Dark-mode colors from a theme, such as Background and On brand in the Theme Studio, now apply instead of being overridden by the default dark palette.
-- The docs site now runs SvelteKit 3.1.1 and patched Vercel and Node adapters, which fix several published security advisories.
-- The docs build, the browser test runner, and the theme registry now use patched tar, ws, cross-spawn, and effect, which fix several published security advisories.

@@ -3,7 +3,7 @@
     import { mergeDescriptionIds } from '../_internal/field-metadata';
     import type { TagInputInputProps } from '.';
     import { getTagInputContext } from './context';
-    import { splitTags } from './controller.svelte';
+    import { splitTags } from './split-tags';
 
     let {
         placeholder = 'Add a tag…',

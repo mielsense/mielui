@@ -1,10 +1,16 @@
 <script lang="ts">
-    import { DropdownMenu as MenuPrimitive } from 'bits-ui';
+    import { MenuRadioGroup } from '@ui-sdk/svelte/menu';
     import type { DropdownMenuRadioGroupProps } from '.';
 
     let { value = $bindable(''), onValueChange, children }: DropdownMenuRadioGroupProps = $props();
 </script>
 
-<MenuPrimitive.RadioGroup bind:value {onValueChange}>
+<MenuRadioGroup
+    value={value === '' ? null : value}
+    onValueChange={(next) => {
+        value = next;
+        onValueChange?.(next);
+    }}
+>
     {@render children?.()}
-</MenuPrimitive.RadioGroup>
+</MenuRadioGroup>

@@ -1,6 +1,9 @@
 import { onDestroy } from 'svelte';
 import type { NotchProps } from '.';
 
+/** Controls inside the notch that keep their own pointer behavior instead of starting a swipe. */
+export const interactiveSelector = 'button, a, input, textarea, select, [contenteditable="true"]';
+
 type SwipeOptions = {
     readonly open: boolean;
     readonly side: NonNullable<NotchProps['side']>;
@@ -26,10 +29,7 @@ export function createNotchSwipe(options: SwipeOptions) {
             !options.open ||
             event.button !== 0 ||
             pointer ||
-            (event.target instanceof Element &&
-                event.target.closest(
-                    'button, a, input, textarea, select, [contenteditable="true"]'
-                ))
+            (event.target instanceof Element && event.target.closest(interactiveSelector))
         ) {
             return;
         }

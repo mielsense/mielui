@@ -135,7 +135,7 @@ body { font-size: var(--font-size-body); font-weight: var(--font-weight-body); l
 .showcase-link[aria-current='page'] { color: var(--color-foreground); background: var(--color-secondary); font-weight: 600; }
 .showcase-main { min-width: 0; padding: 40px clamp(24px, 6vw, 72px) 80px; }
 .component-page { width: min(760px, 100%); margin: 0 auto; }
-.component-eyebrow { margin: 0 0 8px; color: var(--color-primary); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.component-eyebrow { margin: 0 0 8px; color: var(--color-primary); font-size: 13px; font-weight: 500; }
 .component-title { margin: 0; color: var(--color-foreground); font-family: var(--font-header); font-size: 30px; font-weight: var(--font-weight-header); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
 .component-description { max-width: 620px; margin: 8px 0 0; color: var(--color-foreground-muted); font-size: 16px; font-weight: var(--font-weight-description); line-height: 1.5; text-wrap: pretty; }
 .demo-frame { min-height: 320px; display: grid; place-items: center; margin-top: 40px; padding: 40px; border-radius: 14px; background: var(--color-panel); box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 1px 2px -1px rgb(0 0 0 / 6%); overflow: visible; }

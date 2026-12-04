@@ -1,10 +1,9 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown, Cancel01Icon as X } from '@hugeicons/core-free-icons';
     import { cn } from '@mielui/svelte/utils';
-    import { Combobox as ComboboxPrimitive } from 'bits-ui';
-    import { tick, untrack } from 'svelte';
+    import { ComboboxClear, ComboboxInput, ComboboxTrigger } from '@ui-sdk/svelte/combobox';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
-    import { button } from '../button/variants';
+    import { button, inheritsVariantText } from '../button/variants';
     import { input } from '../input/variants';
     import type { ComboboxTriggerProps } from '.';
     import { findComboboxLabels, getComboboxContext } from './context';
@@ -39,15 +38,13 @@
             variant === 'destructive' ||
             variant === 'glow'
     );
-    const inheritsText = $derived(
-        variant === 'primary' || variant === 'destructive' || variant === 'glow'
-    );
+    const inheritsText = $derived(inheritsVariantText(variant));
     const frameClasses = $derived.by(() => {
         if (isInputAppearance) {
             return 'items-center gap-2 has-[input:focus-visible]:border-primary has-[input:focus-visible]:shadow-[var(--focus-ring)]';
         }
         if (variant === 'outline') {
-            return 'px-[calc(var(--spacing)*3.5)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] data-[state=open]:border-[var(--color-border-strong)] data-[state=open]:bg-[var(--color-field)] has-[:focus-visible]:border-primary has-[:focus-visible]:shadow-[var(--focus-ring)]';
+            return 'px-[calc(var(--spacing)*3.5)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-field)] data-open:border-[var(--color-border-strong)] data-open:bg-[var(--color-field)] has-[:focus-visible]:border-primary has-[:focus-visible]:shadow-[var(--focus-ring)]';
         }
         if (isLit) {
             return 'has-[:focus-visible]:shadow-[var(--focus-ring),var(--mielui-glow-shadow)]';
@@ -75,14 +72,26 @@
         )
     );
 
-    $effect(() => {
-        combobox.searchPlacement = searchPlacement;
-        combobox.threshold = threshold;
-        combobox.appearance = appearance;
-        context.disabled = !!disabled;
-        context.name = name ?? undefined;
-        context.beforeOpen = onopen;
-    });
+    context.triggerSettings = {
+        get searchPlacement() {
+            return searchPlacement;
+        },
+        get threshold() {
+            return threshold;
+        },
+        get appearance() {
+            return appearance;
+        },
+        get disabled() {
+            return !!disabled;
+        },
+        get name() {
+            return name ?? undefined;
+        },
+        get onopen() {
+            return onopen;
+        }
+    };
 
     let inputRef = $state<HTMLInputElement | null>(null);
     let triggerRef = $state<HTMLButtonElement | null>(null);
@@ -95,37 +104,22 @@
             context.input = inputRef;
         }
         return () => {
-            untrack(() => {
-                if (context.trigger === current) {
-                    context.trigger = null;
-                }
-                if (context.input === current) {
-                    context.input = null;
-                }
-            });
+            if (context.trigger === current) {
+                context.trigger = null;
+            }
+            if (context.input === current) {
+                context.input = null;
+            }
         };
     });
-
-    function show() {
-        context.setOpen(true);
-    }
-
-    async function clearSearch() {
-        context.clearSelection();
-        context.setOpen(true);
-        await tick();
-        context.input?.focus({ preventScroll: true });
-    }
 </script>
 
 <div
     bind:this={context.anchor}
     data-ui="combobox-trigger"
     data-size={size}
-    data-state={combobox.open ? 'open' : 'closed'}
+    data-open={combobox.open || undefined}
     data-appearance={appearance}
-    onmouseenter={context.hoverEnter}
-    onmouseleave={context.hoverLeave}
     role="presentation"
     class={cn(
         className,
@@ -138,74 +132,74 @@
     )}
 >
     {#if searchPlacement === 'menu'}
-        <ComboboxPrimitive.Trigger
+        <ComboboxTrigger
             {...rest}
             id={id ?? undefined}
-            bind:ref={triggerRef}
-            {disabled}
             aria-label={ariaLabel ?? placeholder}
-            aria-controls={`combobox-${context.id}-listbox`}
-            aria-expanded={combobox.open}
             {onclick}
-            class={cn(inputClasses, 'inline-flex w-full items-center truncate')}
         >
-            {context.selectionLabel || placeholder}
-        </ComboboxPrimitive.Trigger>
+            {#snippet render({ props })}
+                <button
+                    {...props}
+                    type="button"
+                    bind:this={triggerRef}
+                    class={cn(inputClasses, 'inline-flex w-full items-center truncate')}
+                >
+                    {context.selectionLabel || placeholder}
+                </button>
+            {/snippet}
+        </ComboboxTrigger>
     {:else}
-        <ComboboxPrimitive.Input
+        <ComboboxInput
             {...rest}
             id={id ?? undefined}
-            bind:ref={inputRef}
-            type="text"
-            {disabled}
             {placeholder}
-            readonly={!combobox.open && !isInputAppearance}
-            autocomplete="off"
             aria-label={ariaLabel ?? placeholder}
-            aria-haspopup="listbox"
-            aria-controls={`combobox-${context.id}-listbox`}
             onclick={(event) => {
                 onclick?.(event);
-                if (event.defaultPrevented || disabled) {
+                if (event.defaultPrevented || disabled || isInputAppearance || !combobox.open) {
                     return;
                 }
-                if (isInputAppearance) {
-                    show();
-                } else {
-                    context.setOpen(!combobox.open);
-                }
+                event.preventDefault();
+                context.setOpen(false);
             }}
             onfocus={() => {
-                if (isInputAppearance) {
-                    show();
+                if (isInputAppearance && !combobox.open) {
+                    context.setOpen(true);
                 }
             }}
-            oninput={context.handleInput}
-            onkeydown={context.handleKeydown}
-            class={inputClasses}
         >
-            {#snippet child({ props })}
-                <input {...props} value={context.inputValue} />
+            {#snippet render({ props, state })}
+                <input
+                    {...props}
+                    bind:this={inputRef}
+                    readonly={!state.open && !isInputAppearance}
+                    class={inputClasses}
+                />
             {/snippet}
-        </ComboboxPrimitive.Input>
+        </ComboboxInput>
     {/if}
     {#if isInputAppearance && (combobox.searchContent !== '' || combobox.selected)}
-        <button
-            type="button"
-            aria-label={labels?.()?.clear ?? 'Clear search'}
-            {disabled}
-            data-ui="combobox-trigger-clear"
-            class="-me-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-[var(--radius-control)] text-foreground-muted outline-none hover:bg-[var(--color-wash)] hover:text-foreground focus-visible:shadow-[var(--focus-ring)] [&_svg]:size-4 [&_svg]:shrink-0"
-            onmousedown={(event) => {
-                event.preventDefault();
-            }}
+        <ComboboxClear
+            keepMounted
             onclick={(event) => {
                 event.stopPropagation();
-                void clearSearch();
+                context.setOpen(true);
             }}
         >
-            <HugeiconsIcon icon={X} size={16} aria-hidden="true" />
-        </button>
+            {#snippet render({ props })}
+                <button
+                    {...props}
+                    type="button"
+                    aria-label={labels?.()?.clear ?? 'Clear search'}
+                    {disabled}
+                    data-ui="combobox-trigger-clear"
+                    class="-me-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-[var(--radius-control)] text-foreground-muted outline-none hover:bg-[var(--color-wash)] hover:text-foreground focus-visible:shadow-[var(--focus-ring)] [&_svg]:size-4 [&_svg]:shrink-0"
+                >
+                    <HugeiconsIcon icon={X} size={16} aria-hidden="true" />
+                </button>
+            {/snippet}
+        </ComboboxClear>
     {:else if trailing}
         <span
             data-ui="combobox-trigger-trailing"

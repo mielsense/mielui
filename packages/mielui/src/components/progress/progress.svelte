@@ -1,5 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
+    import { Progress as ProgressPrimitive } from '@ui-sdk/svelte/progress';
     import { motionLoop } from '../_internal/motion-loop';
     import type { ProgressProps } from '.';
 
@@ -16,14 +17,12 @@
     const pct = $derived((clamped / safeMax) * 100);
 </script>
 
-<div
-    data-ui="progress"
-    role="progressbar"
-    aria-valuemin={0}
-    aria-valuemax={safeMax}
-    aria-valuenow={indeterminate ? undefined : clamped}
-    class={cn(className, 'relative h-1.5 w-full overflow-hidden rounded-full bg-secondary')}
+<ProgressPrimitive
     {...rest}
+    value={indeterminate ? null : clamped}
+    max={safeMax}
+    data-ui="progress"
+    class={cn(className, 'relative h-1.5 w-full overflow-hidden rounded-full bg-secondary')}
 >
     {#if indeterminate}
         <div
@@ -36,7 +35,7 @@
             style:--mielui-progress-offset={`${pct - 100}%`}
         ></div>
     {/if}
-</div>
+</ProgressPrimitive>
 
 <style>
     :global {

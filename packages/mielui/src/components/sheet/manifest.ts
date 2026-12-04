@@ -1,9 +1,9 @@
 import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 /**
- * Sheet -- side-anchored slide-in panel. Composes `_internal/overlay` for
- * the shared focus-trap / click-outside / Escape / body-scroll-lock
- * concerns and uses Svelte transitions for its directional enter/exit motion.
+ * Sheet -- side-anchored slide-in panel built on ui-sdk's Dialog. ui-sdk owns
+ * the top layer, focus, dismissal, inert page, and scroll lock; the slide is a
+ * CSS transition on `data-starting-style` and `data-ending-style`.
  *
  * Version history:
  *   1.0.0 -- initial manifest. Sheet-content consumes `_internal/overlay`
@@ -11,10 +11,15 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *           Trigger, Title, Description, Header, Footer, Close) and the
  *           `side`/`allowClickOutside` props are stable.
  *   1.1.1 -- the panel takes the modal elevation, like Dialog and Drawer.
+ *   1.2.0 -- Built on ui-sdk's Dialog. The panel opens in the top layer
+ *           without a portal.
+ *   2.0.0 -- Trigger no longer takes `id`; ui-sdk assigns it for the panel's
+ *           ARIA references. An outside press closes through `onOpenChange`,
+ *           like Dialog.
  */
 export const manifest: Manifest = {
     name: 'sheet',
-    version: '1.1.1',
+    version: '2.0.0',
     visibility: 'public',
     description:
         'Modal panel that slides in from the left or right edge, with focus trap, inert background, nested-overlay coordination, and a footer on the outer frame.',
@@ -32,21 +37,20 @@ export const manifest: Manifest = {
         'components/sheet/index.ts',
         'components/sheet/manifest.ts'
     ],
-    components: ['_internal/utils', 'button', '_internal/overlay', 'typography'],
+    components: ['_internal/utils', 'button', 'typography'],
     shared: [
         'components/_internal/button-attributes',
         'components/_internal/overlay-close',
         'components/_internal/surface',
         'hugeicons-icon',
         'utils.cn',
-        'utils.createContext',
-        'transition'
+        'utils.createContext'
     ],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
-        'bits-ui': '^2.19.2',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
-        svelte: '^5.56.0'
+        svelte: '^5.56.0',
+        '@ui-sdk/core': '0.1.0-beta.24',
+        '@ui-sdk/svelte': '0.1.0-beta.24'
     }
 };

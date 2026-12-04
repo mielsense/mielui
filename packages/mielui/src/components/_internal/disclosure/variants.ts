@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from 'tailwind-variants/lite';
 
 export const DISCLOSURE_ICON_SIZE = 14;
 
@@ -28,4 +28,8 @@ export const disclosureChevron = tv({
             false: ''
         }
     }
+});
+
+export const disclosurePanel = tv({
+    base: 'overflow-hidden transition-[height,padding-block,margin-block] [transition-duration:var(--motion-duration-spring)] ease-[var(--ease-spring-layout)] motion-reduce:transition-none data-starting-style:my-0 data-starting-style:h-0 data-starting-style:py-0 data-ending-style:my-0 data-ending-style:h-0 data-ending-style:py-0'
 });

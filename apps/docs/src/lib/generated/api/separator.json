@@ -13,29 +13,13 @@
             7,
             8,
             9,
-            {
-                "name": "id",
-                "type": "string | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Id of the element.",
-                "inherited": false
-            },
+            10,
             11,
             12,
             13,
             14,
             15,
-            {
-                "name": "style",
-                "type": "string | StyleProperties | null | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Inline styles for the element.",
-                "inherited": false
-            },
+            16,
             17,
             18,
             19,
@@ -450,11 +434,11 @@
             428,
             {
                 "name": "orientation",
-                "type": "Orientation | undefined",
+                "type": "\"horizontal\" | \"vertical\" | undefined",
                 "required": false,
                 "bindable": false,
                 "default": "'horizontal'",
-                "description": "The orientation of the separator.",
+                "description": "Direction of the line.",
                 "inherited": false
             },
             {
@@ -462,8 +446,8 @@
                 "type": "boolean | undefined",
                 "required": false,
                 "bindable": false,
-                "default": null,
-                "description": "Whether the separator is decorative and should be hidden from assistive technologies.",
+                "default": "false",
+                "description": "Hides the line from assistive technology when it is purely visual.",
                 "inherited": false
             },
             {

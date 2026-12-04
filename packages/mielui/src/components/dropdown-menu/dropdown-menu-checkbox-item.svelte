@@ -2,8 +2,7 @@
     import { Tick02Icon as Check } from '@hugeicons/core-free-icons';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
-    import { DropdownMenu as MenuPrimitive, mergeProps } from 'bits-ui';
-    import type { HTMLButtonAttributes } from 'svelte/elements';
+    import { MenuCheckboxItem } from '@ui-sdk/svelte/menu';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { buttonAttributes } from '../_internal/button-attributes';
     import type { DropdownMenuCheckboxItemProps } from '.';
@@ -12,38 +11,51 @@
         children,
         class: className,
         disabled = false,
-        onclick: userOnclick,
         element = $bindable(),
+        onclick,
+        onkeydown,
         checked = $bindable(false),
         onCheckedChange,
         ...rest
     }: DropdownMenuCheckboxItemProps = $props();
+
+    const value = $props.id();
+
+    const handlers = $derived(
+        buttonAttributes({
+            onclick,
+            onkeydown
+        })
+    );
 </script>
 
-<MenuPrimitive.CheckboxItem
-    id={rest.id ?? undefined}
-    bind:checked
-    {onCheckedChange}
+<MenuCheckboxItem
+    onclick={handlers.onclick}
+    onkeydown={handlers.onkeydown}
+    {value}
     disabled={disabled ?? undefined}
-    onclick={(event) => {
-        buttonAttributes({ onclick: userOnclick }).onclick?.(event);
+    {checked}
+    closeOnSelect
+    onCheckedChange={(next) => {
+        checked = next;
+        onCheckedChange?.(next);
     }}
 >
-    {#snippet child({ props })}
+    {#snippet render({ props, state })}
         <Button
-            {...buttonAttributes(mergeProps(rest, { ...props as HTMLButtonAttributes }))}
             bind:element
-            disabled={disabled ?? undefined}
+            {...buttonAttributes(rest)}
+            {...props}
             data-collection-item
             class={cn(className, 'mielui-menu-item flex-row text-sm')}
             unstyled
         >
             <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
-                {#if checked}
+                {#if state.checked}
                     <HugeiconsIcon icon={Check} size={13} strokeWidth={2.25} />
                 {/if}
             </span>
             {@render children?.()}
         </Button>
     {/snippet}
-</MenuPrimitive.CheckboxItem>
+</MenuCheckboxItem>

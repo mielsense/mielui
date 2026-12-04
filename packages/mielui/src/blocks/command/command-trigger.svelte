@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { ButtonProps } from '@mielui/svelte/components/button';
     import * as Dialog from '@mielui/svelte/components/dialog';
+    import type { CommandTriggerProps } from '.';
 
-    let { children, ...rest }: ButtonProps = $props();
+    let { children, ...rest }: CommandTriggerProps = $props();
 </script>
 
 <Dialog.Trigger {...rest}> {@render children?.()} </Dialog.Trigger>

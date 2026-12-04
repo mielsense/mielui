@@ -2,7 +2,9 @@ import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import DropdownMenuCheckableFixture from '../../fixtures/DropdownMenuCheckableFixture.svelte';
 import DropdownMenuFixture from '../../fixtures/DropdownMenuFixture.svelte';
+import DropdownMenuUnboundFixture from '../../fixtures/DropdownMenuUnboundFixture.svelte';
 
 /*
  * Browser-runner justified per strategy Sec.7.1: popover-based open/close,
@@ -61,11 +63,7 @@ describe('DropdownMenu -- open and close', () => {
         outside.style.top = '8px';
         document.body.append(outside);
         try {
-            await page
-                .elementLocator(
-                    document.querySelector('[data-overlay-root][aria-hidden="true"]') as HTMLElement
-                )
-                .click({ position: { x: 5, y: 5 } });
+            await userEvent.click(outside);
             await expect.element(page.getByTestId('item-1')).not.toBeInTheDocument();
         } finally {
             outside.remove();
@@ -150,9 +148,56 @@ describe('DropdownMenu -- reopening while it closes', () => {
             await expect
                 .element(page.getByRole('button', { name: 'Open menu' }))
                 .toHaveAttribute('aria-expanded', 'true');
-            expect(content()?.dataset.state).toBe('open');
+            expect(content()?.hasAttribute('data-open')).toBe(true);
         } finally {
             restorePanel();
         }
+    });
+});
+
+describe('DropdownMenu -- checkable items', () => {
+    it('shows bound values changed from outside while the menu was closed', async () => {
+        render(DropdownMenuCheckableFixture, {});
+        await flush();
+
+        await openMenu();
+        await page.getByTestId('checkbox-item').click();
+        await flush();
+        await openMenu();
+        await page.getByTestId('radio-bottom').click();
+        await flush();
+        await expect.element(page.getByTestId('radio-bottom')).not.toBeInTheDocument();
+
+        await page.getByTestId('external-reset').click();
+        await flush();
+
+        await openMenu();
+        await expect
+            .element(page.getByTestId('checkbox-item'))
+            .toHaveAttribute('aria-checked', 'false');
+        await expect.element(page.getByTestId('radio-top')).toHaveAttribute('aria-checked', 'true');
+        await expect
+            .element(page.getByTestId('radio-bottom'))
+            .toHaveAttribute('aria-checked', 'false');
+    });
+
+    it('remembers unbound items across openings', async () => {
+        render(DropdownMenuUnboundFixture, {});
+        await flush();
+
+        await openMenu();
+        await page.getByTestId('checkbox-item').click();
+        await flush();
+        await openMenu();
+        await page.getByTestId('radio-bottom').click();
+        await flush();
+
+        await openMenu();
+        await expect
+            .element(page.getByTestId('checkbox-item'))
+            .toHaveAttribute('aria-checked', 'true');
+        await expect
+            .element(page.getByTestId('radio-bottom'))
+            .toHaveAttribute('aria-checked', 'true');
     });
 });

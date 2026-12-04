@@ -1,7 +1,7 @@
 import Switch from '@mielui/svelte/components/switch/switch.svelte';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { required } from '../../test-utils';
 
 describe('Switch -- rendering', () => {
@@ -34,9 +34,10 @@ describe('Switch -- checked state', () => {
         expect(screen.getByRole('switch').getAttribute('aria-checked')).toBe('true');
     });
 
-    it('exposes data-state matching checked', () => {
+    it('exposes data-checked while checked', () => {
         render(Switch, { props: { checked: true } });
-        expect(screen.getByRole('switch').getAttribute('data-state')).toBe('checked');
+        expect(screen.getByRole('switch')).toHaveAttribute('data-checked');
+        expect(screen.getByRole('switch')).not.toHaveAttribute('data-unchecked');
     });
 });
 
@@ -69,6 +70,16 @@ describe('Switch -- toggle interaction', () => {
         const user = userEvent.setup();
         await user.click(button);
         expect(button.getAttribute('aria-checked')).toBe('false');
+    });
+    it('calls onCheckedChange with only the next state', async () => {
+        const onCheckedChange = vi.fn();
+        render(Switch, { props: { checked: false, onCheckedChange } });
+
+        const user = userEvent.setup();
+        await user.click(screen.getByRole('switch'));
+        await user.click(screen.getByRole('switch'));
+
+        expect(onCheckedChange.mock.calls).toEqual([[true], [false]]);
     });
 });
 

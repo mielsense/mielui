@@ -1,9 +1,10 @@
 import { tick } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SelectFixture from '../../fixtures/SelectFixture.svelte';
 import SelectScrollableFixture from '../../fixtures/SelectScrollableFixture.svelte';
+import SelectTextLabelFixture from '../../fixtures/SelectTextLabelFixture.svelte';
 
 async function flush() {
     await tick();
@@ -162,4 +163,60 @@ it('connects the select-only combobox to its labelled listbox with a custom trig
     const listbox = document.querySelector('[role="listbox"]');
     expect(listbox?.getAttribute('aria-labelledby')).toBe('choose-fruit');
     expect(trigger?.getAttribute('aria-controls')).toBe(listbox?.id);
+});
+
+describe('Select -- trigger text', () => {
+    it('shows the text of an item without a label prop', async () => {
+        render(SelectTextLabelFixture, {});
+        await flush();
+        const trigger = page.getByRole('combobox', { name: 'Region' });
+        await expect.element(trigger).toHaveTextContent('Pick a region');
+
+        await trigger.click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        await expect.element(trigger).toHaveTextContent('Europe');
+        await expect.element(trigger).not.toHaveTextContent('●');
+    });
+
+    it('joins every chosen label with commas in a multiple select', async () => {
+        render(SelectTextLabelFixture, { type: 'multiple' });
+        await flush();
+        const trigger = page.getByRole('combobox', { name: 'Region' });
+
+        await trigger.click();
+        await page.getByRole('option', { name: 'United States' }).click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        await expect.element(trigger).toHaveTextContent('United States, Europe');
+    });
+});
+
+describe('Select -- value changes', () => {
+    it('reports the chosen value in a single select', async () => {
+        const onSingleChange = vi.fn();
+        render(SelectTextLabelFixture, { onSingleChange });
+        await flush();
+
+        await page.getByRole('combobox', { name: 'Region' }).click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        expect(onSingleChange).toHaveBeenCalledTimes(1);
+        expect(onSingleChange).toHaveBeenCalledWith('eu');
+    });
+
+    it('reports every chosen value in a multiple select', async () => {
+        const onMultipleChange = vi.fn();
+        render(SelectTextLabelFixture, {
+            type: 'multiple',
+            onMultipleChange
+        });
+        await flush();
+
+        await page.getByRole('combobox', { name: 'Region' }).click();
+        await page.getByRole('option', { name: 'United States' }).click();
+        await page.getByRole('option', { name: 'Europe' }).click();
+
+        expect(onMultipleChange).toHaveBeenLastCalledWith(['us', 'eu']);
+    });
 });

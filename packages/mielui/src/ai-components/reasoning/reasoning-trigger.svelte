@@ -1,6 +1,6 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { buttonAttributes } from '../../components/_internal/button-attributes';
@@ -45,7 +45,7 @@
         <span class="flex items-center gap-1.5">
             <span class="[font-weight:var(--font-weight-label)]">
                 {#if reasoning.streaming}
-                    <span use:shimmer class="inline-block">
+                    <span {@attach shimmer} class="inline-block">
                         {labels?.()?.thinking ?? 'Thinking'}
                     </span>
                 {:else if duration && thoughtFor}
@@ -63,7 +63,7 @@
                 icon={ChevronDown}
                 size={DISCLOSURE_ICON_SIZE}
                 aria-hidden="true"
-                class={disclosureChevron({ open: reasoning.open })}
+                class={cn(disclosureChevron({ open: reasoning.open }))}
             />
         </span>
         {#if !reasoning.open}

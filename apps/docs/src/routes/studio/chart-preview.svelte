@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Button } from '@mielui/svelte/components/button';
     import * as Card from '@mielui/svelte/components/card';
     import * as Chart from '@mielui/svelte/components/chart';
@@ -113,7 +113,7 @@
                     <Card.Content class="flex min-w-0 flex-col">
                         <p class="m-0 mb-5 text-3xl font-medium tabular-nums tracking-tight">
                             <span
-                                use:numberShuffle={{ value: total, format: (value) => money.format(value) }}
+                                {@attach numberShuffle({ value: total, format: (value) => money.format(value) })}
                             >
                                 {money.format(total)}
                             </span>

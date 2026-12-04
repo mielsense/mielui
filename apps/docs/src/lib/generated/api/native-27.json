@@ -963,15 +963,6 @@
         "inherited": true
     },
     {
-        "name": "orientation",
-        "type": "string | number | null | undefined",
-        "required": false,
-        "bindable": false,
-        "default": null,
-        "description": "",
-        "inherited": true
-    },
-    {
         "name": "className",
         "type": "string | null | undefined",
         "required": false,
@@ -2053,6 +2044,15 @@
     },
     {
         "name": "orient",
+        "type": "string | number | null | undefined",
+        "required": false,
+        "bindable": false,
+        "default": null,
+        "description": "",
+        "inherited": true
+    },
+    {
+        "name": "orientation",
         "type": "string | number | null | undefined",
         "required": false,
         "bindable": false,

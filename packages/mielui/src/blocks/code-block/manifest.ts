@@ -2,7 +2,7 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'code-block',
-    version: '2.0.2',
+    version: '2.2.0',
     visibility: 'public',
     description:
         'Code block with syntax-highlighted snippets, a multi-language tab switcher, built-in copy button, and an actions slot. Highlighting via highlight.js with a built-in GitHub palette; theme="custom" skips the token colors for any highlight.js theme stylesheet.',
@@ -22,9 +22,8 @@ export const manifest: Manifest = {
         'components/code-block/manifest.ts'
     ],
     components: ['_internal/utils', 'tabs', 'copy-button', '_internal/highlight'],
-    shared: ['components/_internal/inset-layout', 'utils.cn', 'utils.createContext'],
+    shared: ['utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@floating-ui/dom': '1.7.6',
         'highlight.js': '^11.0.0',
         cnfast: '^0.0.8',
         svelte: '^5.56.0'

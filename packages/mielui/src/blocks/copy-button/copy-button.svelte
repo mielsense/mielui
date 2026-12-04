@@ -1,8 +1,6 @@
 <script lang="ts">
     import { Tick02Icon as Check, Copy01Icon as Copy } from '@hugeicons/core-free-icons';
-    import { Button } from '@mielui/svelte/components/button';
     import * as Tooltip from '@mielui/svelte/components/tooltip';
-    import { cn } from '@mielui/svelte/utils';
     import { onDestroy } from 'svelte';
     import { buttonAttributes } from '../../components/_internal/button-attributes';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
@@ -17,9 +15,10 @@
         class: className,
         children,
         oncopy,
-        onclick,
         ...rest
     }: CopyButtonProps = $props();
+
+    const attributes = $derived(buttonAttributes(rest));
 
     let copied = $state(false);
     const label = $derived(copied ? (labels?.copied ?? 'Copied') : (labels?.copy ?? 'Copy'));
@@ -53,7 +52,7 @@
     }
 
     async function copy(event: MouseEvent) {
-        onclick?.(event as MouseEvent & { currentTarget: EventTarget & HTMLButtonElement });
+        attributes.onclick?.(event);
         if (event.defaultPrevented) {
             return;
         }
@@ -93,37 +92,37 @@
 </script>
 
 <Tooltip.Root placement="top" delay={125} closeDelay={80}>
-    <Tooltip.Trigger showOnClick class={cn(className, '[&_button]:w-full')}>
-        <Button
-            {...buttonAttributes(rest)}
-            type="button"
-            {variant}
-            {size}
-            aria-label={label}
-            onclick={copy}
-        >
-            <span class="relative grid size-4 place-items-center">
-                <HugeiconsIcon
-                    icon={Copy}
-                    size={15}
-                    class={`col-start-1 row-start-1 transition-[scale,opacity,filter] [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none ${
-                        // token-lint-disable-next-line no-literal-length: icon swap blur is a fixed optical amount
-                        copied ? 'scale-90 opacity-0 blur-[2px]' : 'blur-none scale-100 opacity-100'
-                    }`}
-                />
-                <HugeiconsIcon
-                    icon={Check}
-                    size={15}
-                    class={`col-start-1 row-start-1 text-[var(--mielui-success-text)] transition-[scale,opacity,filter] [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none ${
-                        // token-lint-disable-next-line no-literal-length: icon swap blur is a fixed optical amount
-                        copied ? 'blur-none scale-100 opacity-100' : 'scale-90 opacity-0 blur-[2px]'
-                    }`}
-                />
-            </span>
-            {#if children}
-                {@render children()}
-            {/if}
-        </Button>
+    <Tooltip.Trigger
+        showOnClick
+        {...attributes}
+        class={className}
+        type="button"
+        {variant}
+        {size}
+        aria-label={label}
+        onclick={copy}
+    >
+        <span class="relative grid size-4 place-items-center">
+            <HugeiconsIcon
+                icon={Copy}
+                size={15}
+                class={`col-start-1 row-start-1 transition-[scale,opacity,filter] [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none ${
+                    // token-lint-disable-next-line no-literal-length: icon swap blur is a fixed optical amount
+                    copied ? 'scale-90 opacity-0 blur-[2px]' : 'blur-none scale-100 opacity-100'
+                }`}
+            />
+            <HugeiconsIcon
+                icon={Check}
+                size={15}
+                class={`col-start-1 row-start-1 text-[var(--mielui-success-text)] transition-[scale,opacity,filter] [transition-duration:var(--motion-duration-flick)] ease-[var(--ease-spring-flick)] motion-reduce:transition-none ${
+                    // token-lint-disable-next-line no-literal-length: icon swap blur is a fixed optical amount
+                    copied ? 'blur-none scale-100 opacity-100' : 'scale-90 opacity-0 blur-[2px]'
+                }`}
+            />
+        </span>
+        {#if children}
+            {@render children()}
+        {/if}
     </Tooltip.Trigger>
     <Tooltip.Content>{label}</Tooltip.Content>
 </Tooltip.Root>

@@ -374,7 +374,6 @@ const daydreamTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         edgeHighlight: 0,
         surfaceShadows: false,
         controlShadows: false,
@@ -878,7 +877,6 @@ export const profitableTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         surfaceShadows: false,
         controlShadows: false,
         dialogShadows: true,
@@ -963,7 +961,6 @@ export const ravenTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         surfaceShadows: false,
         controlShadows: false,
         dialogShadows: true,
@@ -1071,7 +1068,6 @@ export const clawdTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         surfaceShadows: false,
         controlShadows: false,
         dialogShadows: true,
@@ -1149,7 +1145,6 @@ export const inspirationTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         surfaceShadows: true,
         controlShadows: true,
         dialogShadows: true,
@@ -1237,7 +1232,6 @@ export const governmentTheme: Theme = {
         }
     },
     chrome: {
-        borders: 'single',
         surfaceShadows: false,
         controlShadows: false,
         dialogShadows: false,

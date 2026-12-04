@@ -30,10 +30,8 @@ it('removes dismissed notifications from active state while the host finishes it
     expect(document.querySelectorAll('[aria-label="Notifications"]')).toHaveLength(1);
 });
 
-it.each([0, 1])('follows the border setting at border scale %s', async (scale) => {
+it('fills the frame with its surface in both themes', async () => {
     const root = document.documentElement;
-    const previous = root.style.getPropertyValue('--mielui-border-inset-scale');
-    root.style.setProperty('--mielui-border-inset-scale', String(scale));
     try {
         render(ToasterFixture);
         toast.success('Payment recorded', {
@@ -60,19 +58,10 @@ it.each([0, 1])('follows the border setting at border scale %s', async (scale) =
                 frame.bottom - surface.bottom - border
             ];
             for (const gutter of gutters) {
-                if (scale === 0) {
-                    expect(Math.abs(gutter)).toBeLessThan(0.5);
-                } else {
-                    expect(gutter).toBeGreaterThan(1);
-                }
+                expect(Math.abs(gutter)).toBeLessThan(0.5);
             }
         }
     } finally {
         root.classList.remove('dark');
-        if (previous) {
-            root.style.setProperty('--mielui-border-inset-scale', previous);
-        } else {
-            root.style.removeProperty('--mielui-border-inset-scale');
-        }
     }
 });

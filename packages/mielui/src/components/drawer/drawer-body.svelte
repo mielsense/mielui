@@ -1,13 +1,13 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import type { DrawerRegionProps } from '.';
+    import type { DrawerBodyProps } from '.';
 
     let {
         element = $bindable(null),
         children,
         class: className,
         ...rest
-    }: DrawerRegionProps = $props();
+    }: DrawerBodyProps = $props();
 </script>
 
 <div

@@ -463,30 +463,14 @@
             14,
             15,
             16,
-            {
-                "name": "tabindex",
-                "type": "number | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Tab index of the panel.",
-                "inherited": false
-            },
+            17,
             18,
             19,
             20,
             21,
             22,
             23,
-            {
-                "name": "role",
-                "type": "\"dialog\" | \"alertdialog\" | \"menu\" | \"listbox\" | \"none\" | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "ARIA role of the panel.",
-                "inherited": false
-            },
+            24,
             25,
             26,
             27,
@@ -919,30 +903,12 @@
                 "inherited": false
             },
             {
-                "name": "dismissLayer",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Render the full-viewport dismiss layer under the panel while open. Defaults to `true`. Set to `false` for triggers that must stay clickable while open (e.g. an input-style combobox trigger); outside pointer dismissal still applies via `allowClickOutside`.",
-                "inherited": false
-            },
-            {
-                "name": "portal",
-                "type": "boolean | undefined",
-                "required": false,
-                "bindable": false,
-                "default": null,
-                "description": "Moves the panel to the end of the document so ancestors cannot clip it. Set false to render it in place.",
-                "inherited": false
-            },
-            {
                 "name": "refElement",
-                "type": "VirtualElement | undefined",
+                "type": "Element | { getBoundingClientRect(): DOMRect; } | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
-                "description": "Positions the panel against this element or virtual element instead of the trigger. The panel then opens to the right of it, as a submenu does.",
+                "description": "Positions the panel against this element, or anything with `getBoundingClientRect()`, instead of the trigger. The panel then opens to the right of it, as a submenu does.",
                 "inherited": false
             },
             {
@@ -3230,21 +3196,80 @@
         "name": "Trigger",
         "properties": [
             {
-                "name": "variant",
-                "type": "\"outline\" | \"secondary\" | \"ghost\" | undefined",
-                "required": false,
-                "bindable": false,
-                "default": "'outline'",
-                "description": "Trigger style -- matches Button variants. Defaults to outlined.",
-                "inherited": false
-            },
-            {
                 "name": "class",
                 "type": "string | undefined",
                 "required": false,
                 "bindable": false,
                 "default": null,
                 "description": "Classes added to the element.",
+                "inherited": false
+            },
+            {
+                "name": "style",
+                "type": "string | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Inline styles for the element.",
+                "inherited": false
+            },
+            17,
+            {
+                "name": "onclick",
+                "type": "((event: MouseEvent) => void) | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Called when it is clicked or activated.",
+                "inherited": false
+            },
+            3974,
+            2995,
+            1069,
+            1070,
+            {
+                "name": "size",
+                "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Control height of the trigger.",
+                "inherited": false
+            },
+            {
+                "name": "element",
+                "type": "HTMLButtonElement | HTMLAnchorElement | undefined",
+                "required": false,
+                "bindable": true,
+                "default": null,
+                "description": "Bindable reference to the DOM element.",
+                "inherited": false
+            },
+            {
+                "name": "unstyled",
+                "type": "boolean | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Forwarded to Button: render with `class` alone, skipping variant/size.",
+                "inherited": false
+            },
+            {
+                "name": "onopen",
+                "type": "(() => void) | undefined",
+                "required": false,
+                "bindable": false,
+                "default": null,
+                "description": "Called immediately before this trigger opens its popover.",
+                "inherited": false
+            },
+            {
+                "name": "variant",
+                "type": "\"outline\" | \"secondary\" | \"ghost\" | undefined",
+                "required": false,
+                "bindable": false,
+                "default": "'outline'",
+                "description": "Trigger style, matching the Button variant of the same name. Defaults to `outline`.",
                 "inherited": false
             }
         ]

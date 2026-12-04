@@ -4,7 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import CommandFixture from '../../fixtures/CommandFixture.svelte';
 import DialogFixture from '../../fixtures/DialogFixture.svelte';
-import { required } from '../../test-utils';
+import { pageScrollLocked, required } from '../../test-utils';
 
 async function flush() {
     await tick();
@@ -118,11 +118,11 @@ describe('Command -- open and close', () => {
         trigger.focus();
         trigger.click();
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         await userEvent.keyboard('{Escape}');
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
         expect(document.activeElement).toBe(trigger);
     });
 
@@ -145,11 +145,11 @@ describe('Command -- open and close', () => {
         before.focus();
         const view = render(CommandFixture, { open: true });
         await flush();
-        expect(document.body.style.overflow).toBe('hidden');
+        await expect.poll(pageScrollLocked).toBe(true);
 
         view.unmount();
         await flush();
-        expect(document.body.style.overflow).toBe('');
+        await expect.poll(pageScrollLocked).toBe(false);
         expect(document.activeElement).toBe(before);
         before.remove();
     });
@@ -177,6 +177,22 @@ describe('Command -- item activation', () => {
         await flush();
         expect(onDisabled).not.toHaveBeenCalled();
         await expect.element(page.getByTestId('cmd-profile')).toBeInTheDocument();
+    });
+});
+
+describe('Command -- group', () => {
+    it('puts class and data attributes on the group, not its heading', async () => {
+        render(CommandFixture, {
+            open: true,
+            groupClass: 'custom-group'
+        });
+        await flush();
+
+        const group = page.getByRole('group', { name: 'Account' }).element();
+        const heading = page.getByText('Account', { exact: true }).element();
+        expect(group).toHaveClass('custom-group');
+        expect(group).toHaveAttribute('data-testid', 'account-group');
+        expect(heading).not.toHaveClass('custom-group');
     });
 });
 
@@ -221,7 +237,7 @@ describe('Command -- search input', () => {
             document.getElementById(required(search.getAttribute('aria-activedescendant')))
         ).toContainElement(page.getByTestId('cmd-logout').element());
 
-        await userEvent.keyboard('{Home}{Enter}');
+        await userEvent.keyboard('{ArrowUp}{ArrowUp}{Enter}');
         await flush();
         expect(onProfile).toHaveBeenCalledTimes(1);
         expect(onLogout).not.toHaveBeenCalled();
@@ -256,6 +272,25 @@ describe('Command -- search input', () => {
         await expect.element(page.getByTestId('command-open-state')).toHaveTextContent('false');
     });
 
+    it('closes from an outside press while a filtered result is highlighted', async () => {
+        render(CommandFixture, { open: true });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('logout');
+        await flush();
+        await expect.element(page.getByTestId('cmd-logout')).toBeVisible();
+        await userEvent.click(document.documentElement, {
+            position: {
+                x: 5,
+                y: 5
+            }
+        });
+        await flush();
+
+        await expect.element(page.getByTestId('cmd-logout')).not.toBeInTheDocument();
+        await expect.element(page.getByTestId('command-open-state')).toHaveTextContent('false');
+    });
+
     it('matches one-character queries', async () => {
         render(CommandFixture, { open: true });
         await flush();
@@ -264,6 +299,37 @@ describe('Command -- search input', () => {
         await flush();
         await expect.element(page.getByTestId('cmd-profile')).toBeVisible();
         await expect.element(page.getByTestId('cmd-logout')).not.toBeVisible();
+    });
+
+    it('matches an item by value instead of name when both are set', async () => {
+        render(CommandFixture, {
+            open: true,
+            profileValue: 'account'
+        });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('account');
+        await flush();
+        await expect.element(page.getByTestId('cmd-profile')).toBeVisible();
+
+        await page.getByPlaceholder('Search commands').fill('profile');
+        await flush();
+        await expect.element(page.getByTestId('cmd-profile')).not.toBeVisible();
+    });
+
+    it('does not read destroyed state when unmounted during a search', async () => {
+        const warn = vi.spyOn(console, 'warn');
+        const view = render(CommandFixture, { open: true });
+        await flush();
+
+        await page.getByPlaceholder('Search commands').fill('p');
+        await flush();
+        view.unmount();
+        await flush();
+
+        const inert = warn.mock.calls.filter((call) => String(call[0]).includes('derived_inert'));
+        warn.mockRestore();
+        expect(inert).toHaveLength(0);
     });
 
     it('keeps short unrelated queries from matching every item', async () => {

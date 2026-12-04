@@ -5,7 +5,7 @@
         ThumbsUpIcon as ThumbsUp,
         WorkflowSquare01Icon as Workflow
     } from '@hugeicons/core-free-icons';
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
     import * as Attachment from '@mielui/svelte/components/attachment';
     import * as Avatar from '@mielui/svelte/components/avatar';
     import { Badge } from '@mielui/svelte/components/badge';
@@ -33,6 +33,7 @@
     import * as Tabs from '@mielui/svelte/components/tabs';
     import { type TaskStep, TaskSteps } from '@mielui/svelte/components/task-steps';
     import * as Tool from '@mielui/svelte/components/tool';
+    import * as Toolbar from '@mielui/svelte/components/toolbar';
     import * as Typography from '@mielui/svelte/components/typography';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
 
@@ -257,10 +258,14 @@
                 <Composer.Actions>
                     <Attachment.Trigger variant="outline" />
                     <Select.Root value="Plan">
-                        <Select.Trigger variant="outline" class="w-auto">
-                            <HugeiconsIcon icon={Workflow} size={14} aria-hidden="true" />
-                            Plan
-                        </Select.Trigger>
+                        <Toolbar.Button>
+                            {#snippet render({ props })}
+                                <Select.Trigger {...props} variant="outline" class="w-auto">
+                                    <HugeiconsIcon icon={Workflow} size={14} aria-hidden="true" />
+                                    Plan
+                                </Select.Trigger>
+                            {/snippet}
+                        </Toolbar.Button>
                     </Select.Root>
                 </Composer.Actions>
                 <Composer.Submit class="ml-auto" />
@@ -328,8 +333,8 @@
     <span class="text-4xl tabular-nums">1,284</span>
 {:else if slug === 'shimmer'}
     <div class="flex w-56 flex-col gap-3">
-        <div use:shimmer class="size-10 rounded-full bg-secondary"></div>
-        <div use:shimmer class="h-3 rounded-[var(--radius-md)] bg-secondary"></div>
-        <div use:shimmer class="h-3 w-2/3 rounded-[var(--radius-md)] bg-secondary"></div>
+        <div {@attach shimmer} class="size-10 rounded-full bg-secondary"></div>
+        <div {@attach shimmer} class="h-3 rounded-[var(--radius-md)] bg-secondary"></div>
+        <div {@attach shimmer} class="h-3 w-2/3 rounded-[var(--radius-md)] bg-secondary"></div>
     </div>
 {/if}

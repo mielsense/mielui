@@ -60,32 +60,24 @@ afterEach(() => {
 describe('dynamicWidth', () => {
     it('sizes the panel to the largest item plus a 16px buffer', async () => {
         const { panel, surface } = setup([100, 140, 80]);
-        const action = dynamicWidth(surface, { enabled: true });
+        const detach = dynamicWidth()(surface);
         await settle();
         expect(panel.style.width).toBe('156px');
-        action.destroy?.();
+        detach?.();
     });
 
     it('skips hidden items when measuring', async () => {
         const { panel, surface, items } = setup([200, 100]);
         items[0]?.setAttribute('hidden', '');
-        const action = dynamicWidth(surface, { enabled: true });
+        const detach = dynamicWidth()(surface);
         await settle();
         expect(panel.style.width).toBe('116px');
-        action.destroy?.();
-    });
-
-    it('writes no width while disabled', async () => {
-        const { panel, surface } = setup([140]);
-        const action = dynamicWidth(surface, { enabled: false });
-        await settle();
-        expect(panel.style.width).toBe('');
-        action.destroy?.();
+        detach?.();
     });
 
     it('re-measures when items are added', async () => {
         const { panel, surface } = setup([100]);
-        const action = dynamicWidth(surface, { enabled: true });
+        const detach = dynamicWidth()(surface);
         await settle();
         expect(panel.style.width).toBe('116px');
 
@@ -95,18 +87,16 @@ describe('dynamicWidth', () => {
         surface.append(extra);
         await settle();
         expect(panel.style.width).toBe('216px');
-        action.destroy?.();
+        detach?.();
     });
 
-    it('clears the width when disabled through update', async () => {
+    it('clears the width when detached', async () => {
         const { panel, surface } = setup([140]);
-        const action = dynamicWidth(surface, { enabled: true });
+        const detach = dynamicWidth()(surface);
         await settle();
         expect(panel.style.width).toBe('156px');
 
-        action.update?.({ enabled: false });
-        await settle();
+        detach?.();
         expect(panel.style.width).toBe('');
-        action.destroy?.();
     });
 });

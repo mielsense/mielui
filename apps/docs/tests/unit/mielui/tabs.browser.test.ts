@@ -1,6 +1,6 @@
 import { tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import TabsFixture from '../../fixtures/TabsFixture.svelte';
 
@@ -13,7 +13,7 @@ async function settleLayout() {
 }
 
 function getHighlight(list: Element) {
-    const highlight = list.querySelector<HTMLElement>('div[aria-hidden="true"]');
+    const highlight = list.querySelector<HTMLElement>('[data-ui="tabs-indicator"]');
     if (!highlight) {
         throw new Error('Expected Tabs to render a highlight');
     }
@@ -67,7 +67,7 @@ describe('Tabs -- vertical layout', () => {
         await expectMatchingBounds(highlight, second.element());
     });
 
-    it('remeasures the focused ghost tab after a runtime orientation change', async () => {
+    it('remeasures the selected ghost tab after a runtime orientation change', async () => {
         const view = render(TabsFixture, {
             value: 'one',
             orientation: 'horizontal',
@@ -79,7 +79,8 @@ describe('Tabs -- vertical layout', () => {
         const first = page.getByRole('tab', { name: 'One' }).element();
         const second = page.getByRole('tab', { name: 'Two' });
         const highlight = getHighlight(list);
-        second.element().focus();
+        first.focus();
+        await userEvent.keyboard('{ArrowRight}');
         await settleLayout();
         await expectMatchingBounds(highlight, second.element());
         expect(second.element().getBoundingClientRect().left).toBeGreaterThan(
@@ -87,7 +88,7 @@ describe('Tabs -- vertical layout', () => {
         );
 
         await view.rerender({
-            value: 'one',
+            value: 'two',
             orientation: 'vertical',
             variant: 'ghost'
         });

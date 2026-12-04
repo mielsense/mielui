@@ -1,0 +1,17 @@
+- Color Picker shows its channel letters and hex value in lowercase instead of capitals.
+- Dark-mode colors from a theme, such as Background and On brand in the Theme Studio, now apply instead of being overridden by the default dark palette.
+- The docs site now runs SvelteKit 3.1.1 and patched Vercel and Node adapters, which fix several published security advisories.
+- The docs build, the browser test runner, and the theme registry now use patched tar, ws, cross-spawn, and effect, which fix several published security advisories.
+- Components no longer depend on `tailwind-merge`. Variants merge through `cn`, so a single small component such as Button, Badge, or Input ships 20–35% less JavaScript.
+- Tooltip loads its rolling-label animation only when it first needs it, which cuts about 11 KB gzip from every page that uses Tooltip.
+- Command and Combobox load the smaller `fuse.js/basic` build, which ranks results the same way.
+- File Upload's progress bar uses your `aria-label` when you pass one, instead of always announcing the built-in name.
+- Dialog's Close button keeps to the start of the footer in right-to-left layouts.
+- Code Block and File Diff load only the web languages up front (JavaScript, TypeScript, Svelte, HTML, CSS, JSON, and shell). The 31 other languages load the first time a block needs them, so a page that shows only web code downloads about 34 KB gzip less.
+- A bound Context Menu checkbox shows its current value after the value changes while the menu is closed.
+- `class` and `data-*` attributes on `Command.Group` style the group instead of its heading.
+- Command no longer logs `derived_inert` warnings when it closes or unmounts during a search.
+- Combobox applies the trigger's `disabled`, `name`, `appearance`, and `searchPlacement` from the first render.
+- Code Block, File Diff, Folder Card, Tool, Reasoning, and Response Stream keep their own `data-ui` and state attributes when the same attributes are passed as props. Response Stream still takes your `aria-live`.
+- Question and Attachment triggers type their `onclick` event with the button as `currentTarget`.
+- Response Stream's waiting caret follows the theme's motion speed, like the Markdown and OTP Field carets.

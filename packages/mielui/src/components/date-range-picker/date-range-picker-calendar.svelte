@@ -1,48 +1,8 @@
 <script lang="ts">
-    import { cn, type WithElement } from '@mielui/svelte/utils';
-    import { DateRangePicker as DatePickerPrimitive } from 'bits-ui';
-    import Header from '../calendar/calendar-header.svelte';
-    import Heading from '../calendar/calendar-heading.svelte';
-    import NextButton from '../calendar/calendar-next-button.svelte';
-    import PrevButton from '../calendar/calendar-prev-button.svelte';
-    import { getDatePickerContext } from '../date-picker/context';
-    import { dateCalendarClasses } from '../date-picker/variants';
-    import Month from '../range-calendar/range-calendar-month.svelte';
+    import type { ComponentProps } from 'svelte';
+    import Calendar from '../date-picker/date-picker-calendar.svelte';
 
-    let {
-        class: className,
-        children: content,
-        element = $bindable(null),
-        ...rest
-    }: WithElement<Omit<DatePickerPrimitive.CalendarProps, 'child'>> = $props();
-    const context = getDatePickerContext();
+    let { element = $bindable(null), ...rest }: ComponentProps<typeof Calendar> = $props();
 </script>
 
-<DatePickerPrimitive.Calendar
-    {...rest}
-    bind:ref={element}
-    data-ui="date-range-picker-calendar"
-    class={cn(className, dateCalendarClasses)}
->
-    {#snippet children(data)}
-        {#if content}
-            {@render content(data)}
-        {:else}
-            <Header>
-                <PrevButton />
-                <Heading />
-                <NextButton />
-            </Header>
-            <div class="flex max-w-full flex-wrap justify-center gap-3">
-                {#each data.months as month (month.value.toString())}
-                    <Month
-                        {month}
-                        weekdays={data.weekdays}
-                        locale={context.locale}
-                        showHeading={data.months.length > 1}
-                    />
-                {/each}
-            </div>
-        {/if}
-    {/snippet}
-</DatePickerPrimitive.Calendar>
+<Calendar {...rest} bind:element data-ui="date-range-picker-calendar" />

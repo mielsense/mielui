@@ -1,10 +1,9 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Skeleton } from '@mielui/svelte/components/skeleton';
     import { getCssDuration } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
     import { onMount, untrack } from 'svelte';
-    import { fromAction } from 'svelte/attachments';
     import { cubicOut } from 'svelte/easing';
     import { Tween } from 'svelte/motion';
     import { observeThemeChanges } from '../../components/_internal/theme-changes';
@@ -172,7 +171,7 @@
         {:else if children}
             {@render children()}
         {:else}
-            <span {@attach fromAction(numberShuffle, () => shuffle)}>
+            <span {@attach numberShuffle(shuffle)}>
                 {clamped}
             </span>
         {/if}
