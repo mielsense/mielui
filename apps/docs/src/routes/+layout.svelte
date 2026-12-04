@@ -32,7 +32,10 @@
     const studio = $state({ mode: 'components', width: 'wide', glassBackdrop: false });
     setStudioContext(studio);
 
-    const search = $state({ open: false });
+    const search = $state({
+        open: false,
+        mounted: false
+    });
     setSearch(search);
     setShell(createShell());
 

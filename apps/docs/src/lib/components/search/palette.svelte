@@ -43,6 +43,14 @@
     afterNavigate(() => {
         search.open = false;
     });
+
+    $effect(() => {
+        search.mounted = true;
+
+        return () => {
+            search.mounted = false;
+        };
+    });
 </script>
 
 <Command.Root bind:open={search.open} labels={{ palette: 'Search documentation' }}>
