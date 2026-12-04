@@ -209,8 +209,8 @@ are flat and uniform, and one spring family moves it all.
    no fill.
 5. **One spring family.** Panel 550/38, layout 550/40, pop 400/26, flick 900/50.
    Do not invent another curve.
-6. **Weight stops at 500.** The default theme sets Inter Tight at 400 and 500
-   and Geist Mono for code; the docs site defaults to the system SF stack.
+6. **Weight stops at 500.** The default theme sets Manrope at 400 and 500
+   and Geist Mono for code, and the docs site uses the same default.
    Hierarchy comes from size, color, and spacing, never from heaviness. The
    only serif is one accent word in a landing display headline.
 7. **One accent, spent in one place.** The primary color belongs to the primary
@@ -259,7 +259,7 @@ the same contracts; a visual exception must have a specific functional reason.
 
 ### Type
 
-- Inter Tight is the interface face and Geist Mono the code face. Both ship with
+- Manrope is the interface face and Geist Mono the code face. Both ship with
   the package. `font-semibold` and `font-bold` resolve to 500, so do not use
   them to create hierarchy. Use size, `text-foreground` against
   `text-foreground-muted`, and spacing.

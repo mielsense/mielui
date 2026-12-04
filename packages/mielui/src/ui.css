@@ -1,7 +1,7 @@
 @import '@ui-sdk/core/layer.css';
-@import '@fontsource/inter-tight/latin-300.css';
-@import '@fontsource/inter-tight/latin-400.css';
-@import '@fontsource/inter-tight/latin-500.css';
+@import '@fontsource/manrope/latin-300.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
 @import '@fontsource/geist-mono/latin-400.css';
 @import '@fontsource/geist-mono/latin-500.css';
 @import 'tailwindcss';
@@ -23,7 +23,7 @@
     --chart-5: #f2d77d;
     --mielui-surface: solid;
 
-    --font-sans: 'Inter Tight', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
     --font-mono: 'Geist Mono', monospace;
     --font-header: var(--font-sans);
 

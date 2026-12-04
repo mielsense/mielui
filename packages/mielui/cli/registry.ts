@@ -9,7 +9,7 @@ export const BASE_PEER_DEPENDENCIES = [
     'tailwindcss',
     'cnfast',
     '@ui-sdk/core',
-    '@fontsource/inter-tight',
+    '@fontsource/manrope',
     '@fontsource/geist-mono'
 ];
 

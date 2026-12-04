@@ -1,2 +1,1 @@
 - The docs sidebar's hover highlight now has the same word-sized shape as the current-page pill.
-- The docs use Manrope as their default font. System and the other families stay available in the font picker.

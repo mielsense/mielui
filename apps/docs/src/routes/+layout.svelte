@@ -20,12 +20,7 @@
     import '../app.css';
     import { inject as injectAnalytics } from '@vercel/analytics';
     import { onMount, type Snippet, untrack } from 'svelte';
-    import {
-        createDocsFontState,
-        DEFAULT_FONT,
-        fonts,
-        MANROPE_STYLESHEET
-    } from '#lib/fonts.svelte.js';
+    import { createDocsFontState, DEFAULT_FONT, fonts } from '#lib/fonts.svelte.js';
     import { hydration } from '#lib/hydration.js';
     import { themeBootScript } from '#lib/theme-boot.js';
     import { dev } from '$app/env';
@@ -209,9 +204,6 @@
 <svelte:head>
     <!-- Trusted, built from constants: applies the saved theme before the first paint. -->
     {@html themeBootScript}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="stylesheet" href={MANROPE_STYLESHEET} />
     {#if isPreview}
         <title>Mielui · Preview</title>
     {/if}

@@ -119,7 +119,7 @@ export const DEFAULT_THEME: Theme = {
     radius: 'default',
     density: 'default',
     motion: 'default',
-    fontSans: "'Inter Tight', sans-serif",
+    fontSans: "'Manrope', sans-serif",
     fontMono: "'Geist Mono', monospace",
     fontHeader: 'var(--font-sans)',
     chrome: {

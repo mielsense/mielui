@@ -1,0 +1,1 @@
+- The default theme's sans font is now Manrope instead of Inter Tight. The package ships Manrope at weights 300 to 500 and no longer depends on `@fontsource/inter-tight`.

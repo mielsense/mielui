@@ -79,7 +79,7 @@ describe('Studio draft fonts', () => {
         const state = createThemeEditorState();
 
         expect(state.selectedSans).toBe(findSansKey(DEFAULT_THEME.fontSans));
-        expect(state.selectedSans).toBe('inter-tight');
+        expect(state.selectedSans).toBe('manrope');
         expect(state.selectedHeader).toBe(findHeaderKey(DEFAULT_THEME.fontHeader));
         expect(state.selectedMono).toBe(findMonoKey(DEFAULT_THEME.fontMono));
     });

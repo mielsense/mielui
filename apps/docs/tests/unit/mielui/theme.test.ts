@@ -16,7 +16,7 @@ describe('DEFAULT_THEME', () => {
             radius: 'default',
             density: 'default',
             motion: 'default',
-            fontSans: "'Inter Tight', sans-serif",
+            fontSans: "'Manrope', sans-serif",
             fontMono: "'Geist Mono', monospace"
         });
     });
@@ -26,7 +26,7 @@ describe('themeToCss', () => {
     const css = themeToCss(DEFAULT_THEME);
 
     it('emits fonts, radii, density, brand, motion, and mode-specific neutrals', () => {
-        expect(css).toContain("--font-sans: 'Inter Tight', sans-serif");
+        expect(css).toContain("--font-sans: 'Manrope', sans-serif");
         expect(css).toContain('--radius-lg: 16px');
         expect(css).toContain('--radius-2xl: 28px');
         expect(css).toContain('--radius-control: 14px');

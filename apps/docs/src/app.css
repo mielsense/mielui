@@ -214,12 +214,8 @@ pre {
     src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
 }
 
-/* In the base layer, so it beats ui.css's @theme default but loses to a live Studio theme
-   and to the font picker's inline style. Manrope is DEFAULT_FONT in $lib/fonts.svelte.ts. */
 @layer base {
     :root {
-        --font-sans:
-            'Manrope', -apple-system, BlinkMacSystemFont, 'Inter Tight', system-ui, sans-serif;
         --font-serif: 'Instrument Serif', Georgia, serif;
         --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     }
