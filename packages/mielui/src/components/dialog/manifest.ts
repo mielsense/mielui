@@ -43,6 +43,7 @@ export const manifest: Manifest = {
         'components/dialog/dialog-close.svelte',
         'components/dialog/dialog-confirm.svelte',
         'components/dialog/context.ts',
+        'components/dialog/theme-color.ts',
         'components/dialog/index.ts',
         'components/dialog/manifest.ts'
     ],

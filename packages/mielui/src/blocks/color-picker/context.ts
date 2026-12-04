@@ -1,5 +1,6 @@
 import { createContext } from '@mielui/svelte/utils';
 import type { ColorPickerLabels } from '.';
+import type { createColorPickerController } from './controller.svelte';
 
 export type ColorOption = {
     label: string;
@@ -20,7 +21,17 @@ export type ColorPickerContext = {
     apply: (hex: string) => void;
 };
 
+export type ColorPickerController = ReturnType<typeof createColorPickerController>;
+
 const { set: setColorPickerContext, get: getColorPickerContext } =
     createContext<ColorPickerContext>('color-picker');
 
-export { getColorPickerContext, setColorPickerContext };
+const { set: setColorPickerController, get: getColorPickerController } =
+    createContext<ColorPickerController>('color-picker-controller');
+
+export {
+    getColorPickerContext,
+    getColorPickerController,
+    setColorPickerContext,
+    setColorPickerController
+};

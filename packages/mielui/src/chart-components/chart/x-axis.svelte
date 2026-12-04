@@ -2,7 +2,7 @@
     import type { ChartXAxisProps } from '.';
     import Axis from './axis.svelte';
 
-    let props: ChartXAxisProps = $props();
+    let { ...rest }: ChartXAxisProps = $props();
 </script>
 
-<Axis axis="x" {...props} />
+<Axis axis="x" {...rest} />

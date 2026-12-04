@@ -6,10 +6,10 @@
     import { createTabIndicators } from './indicators.svelte';
 
     let { children, class: className, ...rest }: TabsListProps = $props();
-    const tabsState = getTabsContext();
+    const context = getTabsContext();
 
-    const variant = $derived(tabsState.variant);
-    const vertical = $derived(tabsState.orientation === 'vertical');
+    const variant = $derived(context.variant);
+    const vertical = $derived(context.orientation === 'vertical');
     let listEl = $state<HTMLDivElement | null>(null);
     let keyboardDriven = $state(false);
     const indicators = createTabIndicators({
@@ -17,9 +17,9 @@
             return listEl;
         },
         get state() {
-            return tabsState;
+            return context;
         },
-        select: tabsState.select
+        select: context.select
     });
 
     const settle = $derived(keyboardDriven ? 'none' : undefined);
@@ -55,7 +55,7 @@
     onfocusout={indicators.handleMouseLeave}
 >
     {#snippet render({ props, state, children: content })}
-        <div {...props} aria-orientation={tabsState.orientation} bind:this={listEl}>
+        <div {...props} aria-orientation={context.orientation} bind:this={listEl}>
             {@render content?.(state)}
         </div>
     {/snippet}

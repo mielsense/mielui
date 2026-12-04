@@ -8,6 +8,7 @@ export const manifest: Manifest = {
         'Typed date field and top-layer calendar popup on ui-sdk with ISO date values, locale parsing, validation, and form support.',
     files: [
         'components/date-picker/context.ts',
+        'components/date-picker/controller.svelte.ts',
         'components/date-picker/date-input.svelte',
         'components/date-picker/date-picker-calendar.svelte',
         'components/date-picker/date-picker-content.svelte',

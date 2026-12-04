@@ -52,7 +52,7 @@
     placeholder={placeholder ?? context.placeholder}
 >
     {#snippet render({ props, state })}
-        {@const invalid = state.invalid}
+        {const invalid = $derived(state.invalid)}
         <input
             data-ui="date-picker-input"
             {...props}

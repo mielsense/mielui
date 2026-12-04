@@ -4,6 +4,6 @@ export type AvatarContext = {
     loadedImages: Record<string, boolean>;
 };
 
-const { get: getAvatarContext, set: setAvatarContext } = createContext<AvatarContext>('avatar');
+const { set: setAvatarContext, get: getAvatarContext } = createContext<AvatarContext>('avatar');
 
 export { getAvatarContext, setAvatarContext };

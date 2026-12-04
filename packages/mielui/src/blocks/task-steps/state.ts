@@ -1,4 +1,4 @@
-import type { TaskStep, TaskStepsLabels, TaskStepsState } from '.';
+import type { TaskStep, TaskStepStatus, TaskStepsLabels, TaskStepsState } from '.';
 
 function summarize(
     steps: TaskStep[],
@@ -26,6 +26,17 @@ function summarize(
     );
 }
 
+function stepStatus(index: number, active: number, failure: boolean): TaskStepStatus {
+    if (index < active) {
+        return 'done';
+    }
+    if (index > active) {
+        return 'pending';
+    }
+
+    return failure ? 'error' : 'active';
+}
+
 export function deriveTaskSteps(
     steps: TaskStep[],
     current: number,
@@ -39,14 +50,7 @@ export function deriveTaskSteps(
     const active = failure ? Math.min(position, steps.length - 1) : position;
     const rows = steps.map((step, index) => ({
         ...step,
-        status:
-            index < active
-                ? ('done' as const)
-                : index === active
-                  ? failure
-                      ? ('error' as const)
-                      : ('active' as const)
-                  : ('pending' as const)
+        status: stepStatus(index, active, failure)
     }));
     const completed = rows.filter((row) => row.status === 'done').length;
     const sentence = summarize(steps, active, position, failure, labels);

@@ -20,6 +20,17 @@
     const labels = findDataTableLabels();
     const selectionApi = $derived(selection(table));
     const canSelect = $derived(selectable && !!selectionApi.toggleAllPageRowsSelected);
+
+    function ariaSort(sorted: false | 'asc' | 'desc' | undefined) {
+        if (sorted === 'asc') {
+            return 'ascending';
+        }
+        if (sorted === 'desc') {
+            return 'descending';
+        }
+
+        return undefined;
+    }
 </script>
 <Table.Header {...rest} class={cn(className, '[&_th]:py-1.5')}>
     {#each table.getHeaderGroups() as group, groupIndex (group.id)}
@@ -40,10 +51,7 @@
             {#each group.headers as header (header.id)}
                 {const column = $derived(sortableColumn(header.column))}
                 {const sorted = $derived(column.getIsSorted?.())}
-                <Table.Head
-                    colspan={header.colSpan}
-                    aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined}
-                >
+                <Table.Head colspan={header.colSpan} aria-sort={ariaSort(sorted)}>
                     {#if !header.isPlaceholder}
                         {#if content}
                             {@render content(header)}

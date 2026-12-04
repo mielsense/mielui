@@ -22,12 +22,12 @@
             aria-label={`${label}: ${item().file.name}`}
             disabled={disabled || root.disabled}
             onclick={(event) => {
-                    onclick?.(event);
+                onclick?.(event);
 
-                    if (!event.defaultPrevented) {
-                        root.retry(item().id);
-                    }
-                }}
+                if (!event.defaultPrevented) {
+                    root.retry(item().id);
+                }
+            }}
         >
             {#if children}
                 {@render children()}

@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { datePattern } from '@ui-sdk/core/date';
     import { DatePicker as DatePickerPrimitive } from '@ui-sdk/svelte/date-picker';
     import Day from '../calendar/calendar-day.svelte';
     import { setCalendarContext } from '../calendar/context';
     import { toDate } from '../calendar/value';
     import type { DatePickerProps } from '.';
-    import { type DatePickerField, setDatePickerContext } from './context';
+    import { setDatePickerContext } from './context';
+    import { createDatePickerController } from './controller.svelte';
 
     let {
         value = $bindable(),
@@ -24,30 +24,22 @@
     }: DatePickerProps = $props();
 
     const id = $props.id();
-    let field = $state<DatePickerField>();
-
-    setDatePickerContext({
-        get labels() {
-            return labels ?? {};
+    const controller = createDatePickerController({
+        get id() {
+            return id;
         },
-        get placeholder() {
-            return datePattern(locale).placeholder.toLowerCase();
+        get labels() {
+            return labels;
+        },
+        get locale() {
+            return locale;
         },
         get disabled() {
             return disabled;
-        },
-        get labelFor() {
-            return field?.id ?? `${id}-start`;
-        },
-        inputId(type) {
-            return `${id}-${type}`;
-        },
-        setField(type, next) {
-            if (type === 'start') {
-                field = next;
-            }
         }
     });
+
+    setDatePickerContext(controller.context);
     setCalendarContext({
         Day,
         get months() {
@@ -69,8 +61,8 @@
     }}
     bind:month
     bind:open
-    name={field?.name}
-    form={field?.form}
+    name={controller.start?.name}
+    form={controller.start?.form}
     {locale}
     {disabled}
     {months}

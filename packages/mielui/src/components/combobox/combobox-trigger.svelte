@@ -2,7 +2,6 @@
     import { ArrowDown01Icon as ChevronDown, Cancel01Icon as X } from '@hugeicons/core-free-icons';
     import { cn } from '@mielui/svelte/utils';
     import { ComboboxClear, ComboboxInput, ComboboxTrigger } from '@ui-sdk/svelte/combobox';
-    import { untrack } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { button } from '../button/variants';
     import { input } from '../input/variants';
@@ -95,14 +94,12 @@
             context.input = inputRef;
         }
         return () => {
-            untrack(() => {
-                if (context.trigger === current) {
-                    context.trigger = null;
-                }
-                if (context.input === current) {
-                    context.input = null;
-                }
-            });
+            if (context.trigger === current) {
+                context.trigger = null;
+            }
+            if (context.input === current) {
+                context.input = null;
+            }
         };
     });
 </script>

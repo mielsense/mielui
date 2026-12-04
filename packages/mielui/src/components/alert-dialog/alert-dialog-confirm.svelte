@@ -2,10 +2,8 @@
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { getDialogContext } from '../dialog/context';
-
     import type { AlertDialogActionProps } from '.';
 
-    const dialog = getDialogContext();
     let {
         class: className,
         children,
@@ -15,6 +13,8 @@
         variant,
         ...rest
     }: AlertDialogActionProps = $props();
+
+    const dialog = getDialogContext();
     const confirmVariant = $derived(variant ?? (dialog.state.error ? 'destructive' : 'primary'));
 
     function handleClick(event: MouseEvent) {

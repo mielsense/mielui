@@ -43,11 +43,9 @@
         }
         untrack(registerFooter);
         return () => {
-            untrack(() => {
-                if (card.footerSlot === footerSlot) {
-                    card.footerSlot = undefined;
-                }
-            });
+            if (card.footerSlot === footerSlot) {
+                card.footerSlot = undefined;
+            }
         };
     });
 </script>

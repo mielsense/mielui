@@ -2,7 +2,7 @@ import { createContext } from '@mielui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { DialogFooterProps, DialogLabels, DialogState } from '.';
 
-export type DialogFooterSlot = {
+export type DialogFrameSlot = {
     children?: Snippet;
     className?: string;
     rest: Omit<DialogFooterProps, 'class' | 'children'>;
@@ -21,8 +21,8 @@ export type DialogContext = {
     motion?: 'none';
     state: DialogState;
     dismissal: DialogDismissal;
-    headerSlot: DialogFooterSlot | undefined;
-    footerSlot: DialogFooterSlot | undefined;
+    headerSlot: DialogFrameSlot | undefined;
+    footerSlot: DialogFrameSlot | undefined;
 };
 
 const { set: setDialogContext, get: getDialogContext } = createContext<DialogContext>('dialog');

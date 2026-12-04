@@ -3,18 +3,11 @@
     import { getCssDuration } from '@mielui/svelte/transition';
     import { cn } from '@mielui/svelte/utils';
     import { onMount } from 'svelte';
-    import { persistentLayer } from '../../components/_internal/overlay/persistent-layer';
     import { overlaySurface } from '../../components/_internal/surface';
-    import { observeThemeChanges } from '../../components/_internal/theme-changes';
     import { Button } from '../../components/button';
     import type { NotchSideActionProps } from '.';
-    import {
-        closePopover,
-        getNotchContext,
-        notchSatelliteHandlers,
-        openPopover,
-        spacingInPixels
-    } from './context';
+    import { getNotchContext, notchSatelliteHandlers, spacingInPixels } from './context';
+    import { createNotchSatellite } from './satellite.svelte';
     import { sideActionArc, sideActionOrigin } from './shape';
 
     let {
@@ -30,18 +23,25 @@
     const handlers = notchSatelliteHandlers(context);
     const reduced = useReducedMotion();
     let host = $state<HTMLElement | null>(null);
-    let ready = $state(false);
-    let shown = $state(false);
     let revealed = $state(false);
     let duration = $state(0);
     let easing = $state<[number, number, number, number]>([0.23, 1, 0.32, 1]);
+    let actionWidth = $state(32);
+    let actionHeight = $state(32);
+    let gap = $state(4);
+    const satellite = createNotchSatellite({
+        context,
+        get host() {
+            return host;
+        },
+        get instant() {
+            return reduced.current || duration === 0;
+        }
+    });
     const unfoldTransition = $derived({
         duration: reduced.current ? 0 : duration,
         ease: easing
     });
-    let actionWidth = $state(32);
-    let actionHeight = $state(32);
-    let gap = $state(4);
     const horizontal = $derived(context.side === 'top' || context.side === 'bottom');
     const position = $derived(
         horizontal
@@ -56,6 +56,7 @@
         const actionSpan = horizontal ? actionWidth : actionHeight;
         const along = direction * (span / 2 - 12 + actionSpan / 2 + gap * 2);
         const outward = edgeDirection * gap * 2;
+
         return horizontal ? { x: along, y: outward } : { x: outward, y: along };
     });
     const arcRotation = $derived(sideActionArc[context.side][side]);
@@ -86,23 +87,13 @@
         if (!host) {
             return;
         }
-        const node = host;
-        const unregister = context.register(node, true);
-        const layer = persistentLayer(node);
-
-        updateMotion();
+        const stopObserving = satellite.observe(host, updateMotion, true);
         const resize = new ResizeObserver(updateMotion);
-        resize.observe(node);
-        const stopThemeChanges = observeThemeChanges(node.parentElement, updateMotion);
-        ready = true;
+        resize.observe(host);
+
         return () => {
-            if (node.contains(document.activeElement)) {
-                context.returnFocus?.focus({ preventScroll: true });
-            }
-            unregister();
-            layer.destroy();
+            stopObserving();
             resize.disconnect();
-            stopThemeChanges();
         };
     });
 
@@ -118,28 +109,10 @@
         const timer = setTimeout(() => {
             revealed = false;
         }, 160);
+
         return () => {
             clearTimeout(timer);
         };
-    });
-
-    function finishExit() {
-        if (!context.open && host) {
-            closePopover(host);
-            shown = false;
-        }
-    }
-    $effect(() => {
-        if (!ready || !host) {
-            return;
-        }
-        if (context.open) {
-            host.hidden = false;
-            openPopover(host);
-            shown = true;
-        } else if (reduced.current || duration === 0) {
-            finishExit();
-        }
     });
 </script>
 
@@ -149,7 +122,7 @@
     role="group"
     data-ui="notch-side-action"
     data-side={side}
-    hidden={!shown}
+    hidden={!satellite.shown}
     inert={!context.open}
     aria-hidden={!context.open}
     initial={false}
@@ -160,7 +133,7 @@
         y: placement.y
     }}
     transition={{ duration: reduced.current ? 0 : Math.min(duration, 0.16) }}
-    onAnimationComplete={finishExit}
+    onAnimationComplete={satellite.finishExit}
     onfocusin={handlers.focusin}
     onfocusout={handlers.focusout}
     onpointerenter={handlers.pointerenter}

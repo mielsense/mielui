@@ -5,7 +5,7 @@
     import { getToggleGroupContext } from './context';
 
     let { class: className, value, disabled, children, ...rest }: ToggleGroupItemProps = $props();
-    const ctx = getToggleGroupContext();
+    const context = getToggleGroupContext();
 
     const sizes = {
         sm: 'h-[var(--size-control-sm)] px-3 [font-size:var(--font-size-label)]',
@@ -16,18 +16,18 @@
 
 <Toggle {...rest} {value} {disabled}>
     {#snippet render({ props, state })}
-        {@const traveling = ctx.type === 'single' && !state.disabled}
+        {const traveling = $derived(context.type === 'single' && !state.disabled)}
         <button
             {...props}
             type="button"
             use:pressable
             data-ui="toggle-group-item"
             data-collection-item
-            data-collection-active={ctx.type === 'single' && state.pressed}
+            data-collection-active={context.type === 'single' && state.pressed}
             class={cn(
                 className,
                 'mielui-press relative z-10 inline-flex select-none items-center justify-center gap-1.5 rounded-[min(calc(var(--radius-control)-var(--spacing)),calc(var(--mielui-toggle-group-item)/2))] hover:cursor-[var(--ui-cursor-interactive)] [font-weight:var(--font-weight-label)] [letter-spacing:var(--tracking-label)] leading-none transition-[color,box-shadow,transform,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none focus-visible:outline-none data-disabled:cursor-not-allowed data-disabled:opacity-[var(--opacity-disabled)] [&_svg]:pointer-events-none [&_svg]:shrink-0',
-                sizes[ctx.size],
+                sizes[context.size],
                 state.pressed
                     ? 'text-foreground'
                     : 'bg-transparent text-foreground-muted hover:text-foreground',

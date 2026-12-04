@@ -2,10 +2,12 @@ import { onDestroy } from 'svelte';
 import type { FileUploadEntry, FileUploadProps } from '.';
 
 type ControllerOptions = {
-    disabled: () => boolean;
-    onUpload: () => FileUploadProps['onUpload'];
-    constraints: () => Pick<FileUploadProps, 'accept' | 'maxSize' | 'maxFiles'>;
-    labels: () => FileUploadProps['labels'];
+    readonly disabled: boolean;
+    readonly onUpload: FileUploadProps['onUpload'];
+    readonly accept: FileUploadProps['accept'];
+    readonly maxSize: FileUploadProps['maxSize'];
+    readonly maxFiles: FileUploadProps['maxFiles'];
+    readonly labels: FileUploadProps['labels'];
 };
 
 function matchesRule(file: File, rule: string) {
@@ -39,11 +41,12 @@ export function createFileUploadController(options: ControllerOptions) {
     async function upload(id: string) {
         const item = items.find((item) => item.id === id);
 
-        if (!item || options.disabled() || requests.has(id)) {
+        if (!item || options.disabled || requests.has(id)) {
             return;
         }
 
         const controller = new AbortController();
+        const onUpload = options.onUpload;
 
         requests.set(id, controller);
         update(id, {
@@ -53,7 +56,7 @@ export function createFileUploadController(options: ControllerOptions) {
         });
 
         try {
-            await options.onUpload()(item.file, {
+            await onUpload(item.file, {
                 signal: controller.signal,
                 onProgress(percent) {
                     if (
@@ -79,7 +82,7 @@ export function createFileUploadController(options: ControllerOptions) {
                     error:
                         error instanceof Error
                             ? error.message
-                            : (options.labels()?.uploadFailed ?? 'Upload failed. Try again.')
+                            : (options.labels?.uploadFailed ?? 'Upload failed. Try again.')
                 });
             }
         } finally {
@@ -90,18 +93,18 @@ export function createFileUploadController(options: ControllerOptions) {
     }
 
     function add(incoming: FileList) {
-        if (options.disabled()) {
+        if (options.disabled) {
             return;
         }
 
-        const { accept, maxSize, maxFiles } = options.constraints();
+        const { accept, maxSize, maxFiles } = options;
         const rules =
             accept
                 ?.toLowerCase()
                 .split(',')
                 .map((rule) => rule.trim())
                 .filter(Boolean) ?? [];
-        const labels = options.labels();
+        const labels = options.labels;
 
         for (const file of incoming) {
             let error: string | undefined;
@@ -155,7 +158,7 @@ export function createFileUploadController(options: ControllerOptions) {
     }
 
     function remove(id: string) {
-        if (options.disabled()) {
+        if (options.disabled) {
             return;
         }
 

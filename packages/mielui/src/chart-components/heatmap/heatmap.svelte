@@ -3,6 +3,7 @@
     import type { HeatmapProps } from '.';
     import { calendar } from './calendar';
     import { setHeatmapContext } from './context';
+    import { createHeatmapController } from './controller.svelte';
     import Calendar from './heatmap-calendar.svelte';
     import Detail from './heatmap-detail.svelte';
     import Footer from './heatmap-footer.svelte';
@@ -13,7 +14,6 @@
     import Summary from './heatmap-summary.svelte';
     import Tooltip from './heatmap-tooltip.svelte';
     import WeekdayLabels from './heatmap-weekday-labels.svelte';
-    import { type HeatmapMotion, watchHeatmapMotion } from './reveal';
 
     let {
         days,
@@ -31,19 +31,19 @@
     }: HeatmapProps = $props();
     const model = $derived(calendar(days, weeks, endDate, weekStartsOn, locale, labels?.unit));
     const empty = $derived(days.length === 0);
-    const ready = $derived(!loading && !empty);
-    let tooltipCount = $state(0);
-    let hoveredElement = $state<HTMLButtonElement>();
-    let focusedElement = $state<HTMLButtonElement>();
-    let activeDate = $state('');
-    let focusedDate = $state('');
-    let motion = $state<HeatmapMotion>();
-    const active = $derived(
-        model.cells.find((day) => day.date === activeDate) ?? model.cells.at(-1)
-    );
-    setHeatmapContext({
+    const phase = $derived.by(() => {
+        if (loading) {
+            return 'loading';
+        }
+
+        return empty ? 'empty' : 'ready';
+    });
+    const heatmap = createHeatmapController({
         get labels() {
             return labels;
+        },
+        get model() {
+            return model;
         },
         get loading() {
             return loading;
@@ -51,79 +51,25 @@
         get empty() {
             return empty;
         },
-        get ready() {
-            return ready;
-        },
-        get tooltipCount() {
-            return tooltipCount;
-        },
-        set tooltipCount(value) {
-            tooltipCount = value;
-        },
-        get hoveredElement() {
-            return ready && hoveredElement?.isConnected ? hoveredElement : undefined;
-        },
-        set hoveredElement(value) {
-            hoveredElement = value;
-        },
-        get focusedElement() {
-            return ready && focusedElement?.isConnected ? focusedElement : undefined;
-        },
-        set focusedElement(value) {
-            focusedElement = value;
-        },
         get animation() {
             return animation;
-        },
-        get motion() {
-            return motion;
-        },
-        get model() {
-            return model;
-        },
-        get active() {
-            return ready ? active : undefined;
-        },
-        get focused() {
-            return model.cells.some((day) => day.date === focusedDate)
-                ? focusedDate
-                : (model.cells.at(-1)?.date ?? '');
         },
         get locale() {
             return locale;
         },
-        activate(date) {
-            if (!ready) {
-                return;
-            }
-            activeDate = date;
-        },
-        focus(date) {
-            if (!ready) {
-                return;
-            }
-            focusedDate = date;
-            activeDate = date;
-        },
-        select(day) {
-            if (!ready) {
-                return;
-            }
-            activeDate = day.date;
-            onDaySelect?.(day);
+        get onDaySelect() {
+            return onDaySelect;
         }
     });
+
+    setHeatmapContext(heatmap.context);
 </script>
 
 <div
     {...rest}
-    {@attach (node) => {
-        return watchHeatmapMotion(node, (next) => {
-            motion = next;
-        });
-    }}
+    {@attach heatmap.observeMotion}
     aria-busy={loading}
-    data-state={loading ? 'loading' : empty ? 'empty' : 'ready'}
+    data-state={phase}
     data-ui="heatmap"
     class={cn(className, 'relative flex w-full min-w-0 flex-col gap-4')}
 >

@@ -11,19 +11,18 @@
         disabled = false,
         class: className,
         element = $bindable<HTMLButtonElement | undefined>(),
-        onclick: userOnclick,
-        id: suppliedId,
+        id,
         name,
         value,
         form,
         ...rest
     }: SwitchProps = $props();
 
-    const id = $props.id();
+    const generatedId = $props.id();
     const metadata = $derived(
         fieldMetadata({
-            id: suppliedId ?? id,
-            metadataId: id,
+            id: id ?? generatedId,
+            metadataId: generatedId,
             label,
             description,
             ariaLabel: rest['aria-label'],
@@ -49,7 +48,6 @@
         name={name ?? undefined}
         value={value === undefined || value === null ? undefined : String(value)}
         form={form ?? undefined}
-        onclick={userOnclick}
     >
         {#snippet render({ props, state })}
             <button
@@ -89,7 +87,12 @@
     {#if label || description}
         <label
             for={metadata.controlId}
-            class={`flex min-w-0 flex-col gap-0.5 select-none ${disabled ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : 'cursor-[var(--ui-cursor-interactive)]'}`}
+            class={cn(
+                'flex min-w-0 flex-col gap-0.5 select-none',
+                disabled
+                    ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]'
+                    : 'cursor-[var(--ui-cursor-interactive)]'
+            )}
         >
             {#if label}
                 <span

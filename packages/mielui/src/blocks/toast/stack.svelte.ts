@@ -10,14 +10,14 @@ const FALLBACK_HEIGHT = 72;
 /** Toasts beyond this many hide behind the stack until it expands. */
 export const MAX_VISIBLE = 3;
 
-/**
- * Layout for the toast stack: newest first, fanned behind each other at rest and
- * spread out by measured height while the pointer or focus is inside.
- */
 type StackOptions = {
     readonly toasts: readonly Toast[];
 };
 
+/**
+ * Layout for the toast stack: newest first, fanned behind each other at rest and
+ * spread out by measured height while the pointer or focus is inside.
+ */
 export function createToastStack(options: StackOptions) {
     let hovered = $state(false);
     let focused = $state(false);

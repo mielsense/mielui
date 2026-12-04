@@ -4,7 +4,7 @@
     import OverlayClose from '../_internal/overlay-close.svelte';
     import { overlaySurface } from '../_internal/surface';
     import type { DialogContentProps } from '.';
-    import { type DialogFooterSlot, getDialogContext } from './context';
+    import { type DialogFrameSlot, getDialogContext } from './context';
 
     let {
         class: className,
@@ -41,7 +41,7 @@
     const isDestructiveAlert = $derived(dialog.role === 'alertdialog' && dialog.state.error);
 </script>
 
-{#snippet strip(slot: DialogFooterSlot, part: string, classes: string)}
+{#snippet strip(slot: DialogFrameSlot, part: string, classes: string)}
     <div {...slot.rest} data-ui={part} class={cn(slot.className, classes)}>
         {@render slot.children?.()}
     </div>

@@ -1,7 +1,6 @@
 <script lang="ts">
     import { Search01Icon as Search } from '@hugeicons/core-free-icons';
     import { ComboboxInput } from '@ui-sdk/svelte/combobox';
-    import { untrack } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { findComboboxLabels, getComboboxContext } from './context';
 
@@ -14,11 +13,9 @@
         const current = input;
         context.input = current;
         return () => {
-            untrack(() => {
-                if (context.input === current) {
-                    context.input = null;
-                }
-            });
+            if (context.input === current) {
+                context.input = null;
+            }
         };
     });
 </script>

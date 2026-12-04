@@ -21,6 +21,13 @@ export function createCommandController(id: string) {
     const ranked = $derived(rankCommandItems(state.items, query, threshold));
     const results: CommandItem[] = $derived(ranked.map((match) => match.item));
     const scores = $derived(scoreCommandMatches(ranked));
+    const navigable = $derived.by(() => {
+        if (query === '') {
+            return state.items.filter((item) => !item.disabled);
+        }
+        const matches = new Set(results.map((item) => item.id));
+        return state.items.filter((item) => !item.disabled && matches.has(item.id));
+    });
 
     const filter: ListFilter<string> = $derived.by(() => {
         const searchable = state.items.map((item) => {
@@ -75,6 +82,14 @@ export function createCommandController(id: string) {
         },
         set threshold(value: number) {
             threshold = value;
+        },
+        /** Items eligible for keyboard navigation, in rendered order: the active result set minus disabled rows. */
+        get navigable() {
+            return navigable;
+        },
+        reset() {
+            state.searchContent = '';
+            state.activeId = navigable[0]?.id;
         },
         register(item: CommandItem) {
             state.items.push(item);

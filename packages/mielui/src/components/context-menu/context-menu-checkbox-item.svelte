@@ -22,22 +22,22 @@
         value,
         ...rest
     }: ContextMenuCheckboxItemProps = $props();
+
     const { state: menuState } = getContextMenuContext();
-    let internalChecked = $state(untrack(() => menuState.checkboxItems.get(value) ?? checked));
-    let syncedChecked = $state(untrack(() => checked));
+    const storedChecked = untrack(() => menuState.checkboxItems.get(value));
+
+    let internalChecked = $derived(checked);
+    if (storedChecked !== undefined) {
+        internalChecked = storedChecked;
+    }
 
     $effect(() => {
-        if (checked !== syncedChecked) {
-            syncedChecked = checked;
-            internalChecked = checked;
-        }
         menuState.checkboxItems.set(value, internalChecked);
     });
 
     function updateChecked(next: boolean) {
         internalChecked = next;
         checked = next;
-        syncedChecked = next;
         menuState.checkboxItems.set(value, next);
     }
 

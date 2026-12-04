@@ -35,7 +35,8 @@
             return element;
         }
     });
-    const context = setPieChartContext(pie.context);
+    const context = pie.context;
+    setPieChartContext(context);
 
     onMount(() => {
         if (element) {

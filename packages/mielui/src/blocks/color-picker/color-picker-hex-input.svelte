@@ -4,8 +4,7 @@
     import { onMount } from 'svelte';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { ColorPickerHexInputProps } from '.';
-    import { getColorPickerContext } from './context';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerContext, getColorPickerController } from './context';
 
     type EyeDropper = new () => {
         open: () => Promise<{

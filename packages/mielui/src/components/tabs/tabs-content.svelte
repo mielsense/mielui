@@ -13,18 +13,18 @@
         ...rest
     }: TabsContentProps = $props();
 
-    const tabsState = getTabsContext();
+    const context = getTabsContext();
 </script>
 
 <TabsPanel {...rest} {value} keepMounted={forceMount}>
     {#snippet render({ props })}
         <div
             {...props}
-            aria-labelledby={tabTriggerId(tabsState.id, value)}
+            aria-labelledby={tabTriggerId(context.id, value)}
             data-ui="tabs-content"
             class={cn(
                 className,
-                tabsState.orientation === 'vertical' && 'min-w-0 flex-1',
+                context.orientation === 'vertical' && 'min-w-0 flex-1',
                 'rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]'
             )}
         >

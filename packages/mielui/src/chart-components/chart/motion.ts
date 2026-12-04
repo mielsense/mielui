@@ -8,25 +8,24 @@ export function reveal(element: SVGElement, chart: ChartContext, kind: 'bar' | '
         return;
     }
     const easing = getComputedStyle(element).getPropertyValue('--ease-out').trim() || 'ease-out';
-    const animation =
+    const keyframes: Keyframe[] =
         kind === 'line'
-            ? element.animate(
-                  [
-                      { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-                      { opacity: 1, clipPath: 'inset(0 0% 0 0)' }
-                  ],
-                  { duration: 500 * chart.motionScale, easing }
-              )
-            : element.animate(
-                  [
-                      {
-                          opacity: 0,
-                          transform: chart.orientation === 'horizontal' ? 'scaleX(0)' : 'scaleY(0)'
-                      },
-                      { opacity: 1, transform: 'scale(1)' }
-                  ],
-                  { duration: 500 * chart.motionScale, easing }
-              );
+            ? [
+                  { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+                  { opacity: 1, clipPath: 'inset(0 0% 0 0)' }
+              ]
+            : [
+                  {
+                      opacity: 0,
+                      transform: chart.orientation === 'horizontal' ? 'scaleX(0)' : 'scaleY(0)'
+                  },
+                  { opacity: 1, transform: 'scale(1)' }
+              ];
+    const animation = element.animate(keyframes, {
+        duration: 500 * chart.motionScale,
+        easing
+    });
+
     return () => {
         animation.cancel();
     };

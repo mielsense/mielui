@@ -8,13 +8,13 @@
         value = $bindable<string | string[] | undefined>(),
         collapsible = true,
         children,
-        ...mode
+        ...rest
     }: AccordionProps = $props();
 
-    const type = $derived(mode.type ?? 'single');
+    const type = $derived(rest.type ?? 'single');
     const attributes = $derived.by(() => {
-        const { type, onValueChange, ...rest } = mode;
-        return rest;
+        const { type, onValueChange, ...forwarded } = rest;
+        return forwarded;
     });
 
     const openValues = $derived.by(() => {
@@ -26,14 +26,14 @@
     });
 
     function updateValue(next: string[]) {
-        if (mode.type === 'multiple') {
+        if (rest.type === 'multiple') {
             value = next;
-            mode.onValueChange?.(next);
+            rest.onValueChange?.(next);
             return;
         }
         const selected = next[0];
         value = selected;
-        mode.onValueChange?.(selected);
+        rest.onValueChange?.(selected);
     }
 </script>
 

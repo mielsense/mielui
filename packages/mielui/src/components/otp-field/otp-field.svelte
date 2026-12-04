@@ -133,7 +133,7 @@
         </div>
     {/snippet}
     {#snippet children(state)}
-        {@const cells = cellsOf(state.slots)}
+        {const cells = $derived(cellsOf(state.slots))}
         {#if content}
             {@render content({ cells, isFocused: state.focused })}
         {:else}

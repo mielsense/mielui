@@ -24,20 +24,32 @@
     const resolvedLang = $derived(lang ?? context?.lang ?? '');
     const showLineNumbers = $derived(context?.showLineNumbers ?? true);
     const html = $derived(highlight(code, resolvedLang));
-    const sign = $derived(type === 'add' ? '+' : type === 'remove' ? '−' : ' ');
+    const sign = $derived.by(() => {
+        if (type === 'add') {
+            return '+';
+        }
+        if (type === 'remove') {
+            return '−';
+        }
+
+        return ' ';
+    });
     // token-lint-disable-next-line no-literal-length: sign column width
     const numberedColumns = 'grid-cols-[var(--size-touch)_var(--size-touch)_1.5rem_minmax(0,1fr)]';
     // token-lint-disable-next-line no-literal-length: sign column width
     const plainColumns = 'grid-cols-[1.5rem_minmax(0,1fr)]';
     const columns = $derived(showLineNumbers ? numberedColumns : plainColumns);
     const spokenLine = $derived(type === 'remove' ? (oldLine ?? newLine) : (newLine ?? oldLine));
-    const spokenChange = $derived(
-        type === 'add'
-            ? (context?.labels?.added ?? 'Added')
-            : type === 'remove'
-              ? (context?.labels?.removed ?? 'Removed')
-              : (context?.labels?.unchanged ?? 'Unchanged')
-    );
+    const spokenChange = $derived.by(() => {
+        if (type === 'add') {
+            return context?.labels?.added ?? 'Added';
+        }
+        if (type === 'remove') {
+            return context?.labels?.removed ?? 'Removed';
+        }
+
+        return context?.labels?.unchanged ?? 'Unchanged';
+    });
     const spokenNumber = $derived(
         showLineNumbers && spokenLine != null
             ? ` ${context?.labels?.line?.(spokenLine) ?? `line ${spokenLine}`}`
@@ -79,7 +91,7 @@
     <span class="min-w-0 overflow-x-auto py-0.5 pe-4 whitespace-pre">
         <span class="sr-only"> {spokenChange}{spokenNumber}: </span>
         {#if children}
-            {@render children?.()}
+            {@render children()}
         {:else}
             <code class={cn(themed && CODE_SURFACE)}>{@html html}</code>
         {/if}

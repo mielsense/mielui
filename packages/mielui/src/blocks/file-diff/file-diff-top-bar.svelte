@@ -20,7 +20,7 @@
     {...rest}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {:else}
         <Filename {file} />
         <PlusMinus {additions} {deletions} />

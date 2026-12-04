@@ -24,7 +24,6 @@
 
 <CalendarDay {...rest} {value}>
     {#snippet render({ props, state })}
-        {@const { selected, today, disabled, unavailable, outside, label } = state}
         <td
             {...props}
             bind:this={element}
@@ -32,11 +31,11 @@
             class="group/day relative px-0 py-px text-center align-middle outline-none focus-visible:z-10 data-disabled:pointer-events-none"
         >
             <span
-                data-selected={selected || undefined}
-                data-today={today || undefined}
-                data-disabled={disabled || undefined}
-                data-unavailable={unavailable || undefined}
-                data-outside={outside || undefined}
+                data-selected={state.selected || undefined}
+                data-today={state.today || undefined}
+                data-disabled={state.disabled || undefined}
+                data-unavailable={state.unavailable || undefined}
+                data-outside={state.outside || undefined}
                 class={cn(
                     className,
                     'relative flex h-[var(--calendar-cell-size)] w-full cursor-[var(--ui-cursor-interactive)] items-center justify-center rounded-[var(--radius-control)] text-sm tabular-nums group-hover/day:bg-[var(--color-wash)] group-focus-visible/day:shadow-[var(--focus-ring)] data-disabled:not-data-unavailable:opacity-[var(--opacity-disabled)] data-unavailable:line-through data-unavailable:text-foreground-muted data-outside:opacity-40',
@@ -47,7 +46,7 @@
                 {#if children}
                     {@render children(state)}
                 {:else}
-                    {label}
+                    {state.label}
                 {/if}
             </span>
         </td>

@@ -2,7 +2,6 @@
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { getDialogContext } from '../dialog/context';
-
     import type { AlertDialogActionProps } from '.';
 
     let {

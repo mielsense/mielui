@@ -2,8 +2,7 @@
     import { Slider } from '@mielui/svelte/components/slider';
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerHueProps } from '.';
-    import { getColorPickerContext } from './context';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerContext, getColorPickerController } from './context';
 
     let { class: className, ...rest }: ColorPickerHueProps = $props();
     const context = getColorPickerContext();

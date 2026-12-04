@@ -98,10 +98,10 @@
             aria-busy={isPending}
             aria-label={actionLabel}
             class={cn(
-                    className,
-                    action === 'stop' && stopClasses,
-                    'ms-auto size-[var(--size-icon-md)] shrink-0 p-0'
-                )}
+                className,
+                action === 'stop' && stopClasses,
+                'ms-auto size-[var(--size-icon-md)] shrink-0 p-0'
+            )}
         >
             {#if children}
                 {@render children({ action, generating: context.generating ?? false, empty })}

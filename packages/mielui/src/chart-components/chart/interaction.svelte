@@ -47,6 +47,40 @@
             Number((horizontal ? layer.yScale : layer.xScale)(chart.position(i)))
         )
     );
+    function trackPointer(index: number) {
+        return (element: SVGRectElement) => {
+            function enter(event: PointerEvent) {
+                chart.active = index;
+                const bounds = chart.element?.getBoundingClientRect();
+                if (bounds) {
+                    chart.pointer = {
+                        x: event.clientX - bounds.left,
+                        y: event.clientY - bounds.top
+                    };
+                }
+            }
+
+            function leave(event: PointerEvent) {
+                const next = event.relatedTarget;
+                if (next instanceof Node && group.contains(next)) {
+                    return;
+                }
+                chart.pointer = null;
+                chart.active = chart.focused;
+            }
+
+            element.addEventListener('pointerenter', enter);
+            element.addEventListener('pointermove', enter);
+            element.addEventListener('pointerleave', leave);
+
+            return () => {
+                element.removeEventListener('pointerenter', enter);
+                element.removeEventListener('pointermove', enter);
+                element.removeEventListener('pointerleave', leave);
+            };
+        };
+    }
+
     function region(index: number) {
         const center = positions[index];
         const previous = positions.filter((value) => value < center);
@@ -76,34 +110,7 @@
             width={horizontal ? layer.width : hit.size}
             height={horizontal ? hit.size : layer.height}
             fill="transparent"
-            {@attach (element: SVGRectElement) => {
-                const enter = (event: PointerEvent) => {
-                    chart.active = index;
-                    const bounds = chart.element?.getBoundingClientRect();
-                    if (bounds) {
-                        chart.pointer = {
-                            x: event.clientX - bounds.left,
-                            y: event.clientY - bounds.top
-                        };
-                    }
-                };
-                const leave = (event: PointerEvent) => {
-                    const next = event.relatedTarget;
-                    if (next instanceof Node && group.contains(next)) {
-                        return;
-                    }
-                    chart.pointer = null;
-                    chart.active = chart.focused;
-                };
-                element.addEventListener('pointerenter', enter);
-                element.addEventListener('pointermove', enter);
-                element.addEventListener('pointerleave', leave);
-                return () => {
-                    element.removeEventListener('pointerenter', enter);
-                    element.removeEventListener('pointermove', enter);
-                    element.removeEventListener('pointerleave', leave);
-                };
-            }}
+            {@attach trackPointer(index)}
         />
     {/each}
 </g>

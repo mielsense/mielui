@@ -5,7 +5,6 @@
     import Weekday from './calendar-weekday.svelte';
 
     let {
-        class: className,
         children: content,
         ...rest
     }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'children'> & {
@@ -14,7 +13,7 @@
     } = $props();
 </script>
 
-<CalendarWeekdays {...rest} data-ui="calendar-weekdays" class={className}>
+<CalendarWeekdays {...rest} data-ui="calendar-weekdays">
     {#snippet children(index)}
         {#if content}
             {@render content(index)}

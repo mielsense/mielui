@@ -4,13 +4,16 @@
 
     let { value, tone = 'context', class: className, ...rest }: FileDiffLineNumberProps = $props();
 
-    const toneClass = $derived(
-        tone === 'add'
-            ? 'text-[var(--mielui-success-text)]'
-            : tone === 'remove'
-              ? 'text-[var(--mielui-error-text)]'
-              : 'text-foreground-muted'
-    );
+    const toneClass = $derived.by(() => {
+        if (tone === 'add') {
+            return 'text-[var(--mielui-success-text)]';
+        }
+        if (tone === 'remove') {
+            return 'text-[var(--mielui-error-text)]';
+        }
+
+        return 'text-foreground-muted';
+    });
 </script>
 
 <span

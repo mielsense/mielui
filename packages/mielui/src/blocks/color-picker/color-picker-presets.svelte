@@ -3,8 +3,7 @@
     import { cn } from '@mielui/svelte/utils';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { ColorPickerPresetsProps } from '.';
-    import { getColorPickerContext } from './context';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerContext, getColorPickerController } from './context';
 
     let { class: className, ...rest }: ColorPickerPresetsProps = $props();
     const context = getColorPickerContext();

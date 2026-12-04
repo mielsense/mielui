@@ -9,7 +9,7 @@
         value = $bindable<string | string[]>(),
         children,
         class: className,
-        ...mode
+        ...rest
     }: ToolbarGroupProps = $props();
     const toolbar = readToolbarContext();
     const groupClass = $derived(
@@ -20,9 +20,9 @@
         )
     );
     const attributes = $derived.by(() => {
-        const { type, onValueChange, ...rest } = mode;
+        const { type, onValueChange, ...forwarded } = rest;
 
-        return rest;
+        return forwarded;
     });
     const pressedValues = $derived.by(() => {
         if (Array.isArray(value)) {
@@ -33,23 +33,23 @@
     });
 
     function updateValue(next: string[]) {
-        if (mode.type === 'multiple') {
+        if (rest.type === 'multiple') {
             value = next;
-            mode.onValueChange?.(next);
+            rest.onValueChange?.(next);
             return;
         }
 
         const selected = next[0] ?? '';
 
         value = selected;
-        mode.onValueChange?.(selected);
+        rest.onValueChange?.(selected);
     }
 </script>
 
 <ToggleGroup
     {...attributes}
     value={pressedValues}
-    multiple={mode.type === 'multiple'}
+    multiple={rest.type === 'multiple'}
     orientation={toolbar.orientation}
     onValueChange={updateValue}
 >

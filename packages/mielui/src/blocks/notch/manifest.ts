@@ -27,6 +27,7 @@ export const manifest: Manifest = {
         'components/notch/notch-peek.svelte',
         'components/notch/notch-side-action.svelte',
         'components/notch/frame.svelte.ts',
+        'components/notch/satellite.svelte.ts',
         'components/notch/shape.ts',
         'components/notch/controller.svelte.ts',
         'components/notch/swipe.svelte.ts',

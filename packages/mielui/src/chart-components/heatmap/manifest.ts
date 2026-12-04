@@ -22,6 +22,7 @@ export const manifest: Manifest = {
         'components/heatmap/index.ts',
         'components/heatmap/heatmap-calendar.svelte',
         'components/heatmap/context.ts',
+        'components/heatmap/controller.svelte.ts',
         'components/heatmap/heatmap-detail.svelte',
         'components/heatmap/heatmap-weekday-labels.svelte',
         'components/heatmap/manifest.ts'

@@ -14,8 +14,8 @@
         ...rest
     }: RadioGroupItemProps = $props();
 
-    const ctx = getRadioGroupContext();
-    const isDisabled = $derived(disabled || ctx.disabled);
+    const context = getRadioGroupContext();
+    const isDisabled = $derived(disabled || context.disabled);
     const generatedId = $props.id();
     const controlId = $derived(id ?? generatedId);
     const descriptionId = $derived(description ? `${controlId}-description` : undefined);

@@ -9,7 +9,11 @@
     const layer = getLayerChartContext();
     const token = Symbol('bar');
     const id = $props.id();
-    $effect.pre(() => chart.register(token, key, 'bar'));
+
+    $effect.pre(() => {
+        return chart.register(token, key, 'bar');
+    });
+
     const horizontal = $derived(chart.orientation === 'horizontal');
     const index = $derived(Math.max(0, chart.barKeys.indexOf(key)));
     const size = $derived.by(() => {

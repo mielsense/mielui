@@ -13,17 +13,21 @@
 
     let { variant = 'outline', class: className }: Props = $props();
 
-    const ctx = getColorPickerContext();
-    const selectedLabel = $derived(
-        ctx.options.find((o) => o.value.toLowerCase() === (ctx.value ?? '').toLowerCase())?.label ??
-            null
-    );
+    const context = getColorPickerContext();
+    const selectedLabel = $derived.by(() => {
+        const value = (context.value ?? '').toLowerCase();
+
+        const selected = context.options.find((option) => option.value.toLowerCase() === value);
+
+        return selected?.label ?? null;
+    });
     const valueLabel = $derived(
-        selectedLabel ?? (ctx.value || (ctx.labels?.choose ?? 'Choose color'))
+        selectedLabel ?? (context.value || (context.labels?.choose ?? 'Choose color'))
     );
     const triggerLabel = $derived(
-        ctx.label
-            ? (ctx.labels?.trigger?.(ctx.label, valueLabel) ?? `${ctx.label}: ${valueLabel}`)
+        context.label
+            ? (context.labels?.trigger?.(context.label, valueLabel) ??
+                  `${context.label}: ${valueLabel}`)
             : valueLabel
     );
 </script>
@@ -40,7 +44,7 @@
 >
     <span
         class="size-5 shrink-0 self-center rounded-full shadow-[inset_0_0_0_var(--border-size)_var(--color-border)]"
-        style:background={isValidHex(ctx.value) ? ctx.value : '#888888'}
+        style:background={isValidHex(context.value) ? context.value : '#888888'}
     ></span>
     <span
         class={cn(

@@ -3,8 +3,7 @@
     import { Slider } from '@mielui/svelte/components/slider';
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerChannelsProps } from '.';
-    import { getColorPickerContext } from './context';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerContext, getColorPickerController } from './context';
 
     let { class: className, ...rest }: ColorPickerChannelsProps = $props();
     const context = getColorPickerContext();
@@ -19,25 +18,28 @@
         green: context.labels?.green ?? 'Green',
         blue: context.labels?.blue ?? 'Blue'
     });
-    const channels = $derived(
-        context.format === 'hsl'
-            ? [
-                  { key: 'h', name: names.hue, max: 360, value: state.hslH, unit: '°' },
-                  { key: 's', name: names.saturation, max: 100, value: state.hslS, unit: '%' },
-                  { key: 'l', name: names.lightness, max: 100, value: state.hslL, unit: '%' }
-              ]
-            : context.format === 'rgb'
-              ? [
-                    { key: 'r', name: names.red, max: 255, value: state.rgbR, unit: '' },
-                    { key: 'g', name: names.green, max: 255, value: state.rgbG, unit: '' },
-                    { key: 'b', name: names.blue, max: 255, value: state.rgbB, unit: '' }
-                ]
-              : [
-                    { key: 'h', name: names.hue, max: 360, value: state.hue, unit: '°' },
-                    { key: 's', name: names.saturation, max: 100, value: state.sat, unit: '%' },
-                    { key: 'v', name: names.brightness, max: 100, value: state.val, unit: '%' }
-                ]
-    );
+    const channels = $derived.by(() => {
+        if (context.format === 'hsl') {
+            return [
+                { key: 'h', name: names.hue, max: 360, value: state.hslH, unit: '°' },
+                { key: 's', name: names.saturation, max: 100, value: state.hslS, unit: '%' },
+                { key: 'l', name: names.lightness, max: 100, value: state.hslL, unit: '%' }
+            ];
+        }
+        if (context.format === 'rgb') {
+            return [
+                { key: 'r', name: names.red, max: 255, value: state.rgbR, unit: '' },
+                { key: 'g', name: names.green, max: 255, value: state.rgbG, unit: '' },
+                { key: 'b', name: names.blue, max: 255, value: state.rgbB, unit: '' }
+            ];
+        }
+
+        return [
+            { key: 'h', name: names.hue, max: 360, value: state.hue, unit: '°' },
+            { key: 's', name: names.saturation, max: 100, value: state.sat, unit: '%' },
+            { key: 'v', name: names.brightness, max: 100, value: state.val, unit: '%' }
+        ];
+    });
 
     function update(key: string, value: number) {
         if (context.format === 'hsl' && (key === 'h' || key === 's' || key === 'l')) {

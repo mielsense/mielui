@@ -42,7 +42,10 @@
                 icon={checked ? Tick02Icon : MinusSignIcon}
                 size={12}
                 strokeWidth={2.5}
-                class={cn('text-[var(--color-on-primary)] transition-[opacity,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none', checked || indeterminate ? 'scale-100 opacity-100' : 'scale-90 opacity-0')}
+                class={cn(
+                    'text-[var(--color-on-primary)] transition-[opacity,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none',
+                    checked || indeterminate ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
+                )}
             />
         </button>
     {/snippet}

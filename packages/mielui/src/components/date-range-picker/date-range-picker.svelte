@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { datePattern } from '@ui-sdk/core/date';
     import { DatePicker as DatePickerPrimitive } from '@ui-sdk/svelte/date-picker';
     import { setCalendarContext } from '../calendar/context';
     import { toRange } from '../calendar/value';
-    import { type DatePickerField, setDatePickerContext } from '../date-picker/context';
+    import { setDatePickerContext } from '../date-picker/context';
+    import { createDatePickerController } from '../date-picker/controller.svelte';
     import Day from '../range-calendar/range-calendar-day.svelte';
     import type { DateRangePickerProps } from '.';
 
@@ -24,33 +24,22 @@
     }: DateRangePickerProps = $props();
 
     const id = $props.id();
-    let start = $state<DatePickerField>();
-    let end = $state<DatePickerField>();
-
-    setDatePickerContext({
-        get labels() {
-            return labels ?? {};
+    const controller = createDatePickerController({
+        get id() {
+            return id;
         },
-        get placeholder() {
-            return datePattern(locale).placeholder.toLowerCase();
+        get labels() {
+            return labels;
+        },
+        get locale() {
+            return locale;
         },
         get disabled() {
             return disabled;
-        },
-        get labelFor() {
-            return start?.id ?? `${id}-start`;
-        },
-        inputId(type) {
-            return `${id}-${type}`;
-        },
-        setField(type, next) {
-            if (type === 'end') {
-                end = next;
-            } else {
-                start = next;
-            }
         }
     });
+
+    setDatePickerContext(controller.context);
     setCalendarContext({
         Day,
         get months() {
@@ -72,9 +61,9 @@
     }}
     bind:month
     bind:open
-    startName={start?.name}
-    endName={end?.name}
-    form={start?.form ?? end?.form}
+    startName={controller.start?.name}
+    endName={controller.end?.name}
+    form={controller.start?.form ?? controller.end?.form}
     {locale}
     {disabled}
     {months}

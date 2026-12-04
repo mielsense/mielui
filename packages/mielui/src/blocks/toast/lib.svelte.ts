@@ -20,9 +20,9 @@ let nextToastId = 0;
  *   and stack together. Only the primary host renders (first mounted;
  *   next host promoted on unmount) so nested Toasters cannot duplicate
  *   or mis-position the stack.
- * - SSR: activeState stays undefined and toast(...) is a no-op —
- *   eliminating the cross-request bleed bug (P3-F12). Each server
- *   Toaster gets an inert local state it never publishes.
+ * - SSR: activeState stays undefined and toast(...) is a no-op, so
+ *   toasts never leak across requests. Each server Toaster gets an
+ *   inert local state it never publishes.
  */
 let activeState: ToastState | undefined;
 let clientState: ToastState | undefined;
@@ -243,6 +243,10 @@ function createToast(toastData: ToastInput, state = activeState): Toast {
     return nextToast;
 }
 
+function resolveMessage<T>(message: string | ((value: T) => string), value: T) {
+    return typeof message === 'function' ? message(value) : message;
+}
+
 /** Wraps a promise with loading, success, and error toast states. */
 function toastPromise<T>(promise: Promise<T>, messages: PromiseMessages<T>): Toast {
     const state = activeState;
@@ -257,49 +261,40 @@ function toastPromise<T>(promise: Promise<T>, messages: PromiseMessages<T>): Toa
         state
     );
 
+    function settle(id: number, title: string, outcome: Pick<Toast, 'description' | 'type'>) {
+        updateToastForState(state, id, {
+            title,
+            description: outcome.description,
+            type: outcome.type,
+            persistent: false,
+            duration: SHORT_DURATION,
+            exitable: true,
+            createdAt: Date.now(),
+            remaining: SHORT_DURATION
+        });
+    }
+
     promise
         .then((data) => {
             if (t.id === undefined) {
                 return;
             }
-            const title =
-                typeof messages.success === 'function' ? messages.success(data) : messages.success;
-            const description = messages.successDescription
-                ? typeof messages.successDescription === 'function'
-                    ? messages.successDescription(data)
-                    : messages.successDescription
-                : undefined;
-            updateToastForState(state, t.id, {
-                title,
-                description,
-                type: 'success',
-                persistent: false,
-                duration: SHORT_DURATION,
-                exitable: true,
-                createdAt: Date.now(),
-                remaining: SHORT_DURATION
+            settle(t.id, resolveMessage(messages.success, data), {
+                description: messages.successDescription
+                    ? resolveMessage(messages.successDescription, data)
+                    : undefined,
+                type: 'success'
             });
         })
         .catch((err) => {
             if (t.id === undefined) {
                 return;
             }
-            const title =
-                typeof messages.error === 'function' ? messages.error(err) : messages.error;
-            const description = messages.errorDescription
-                ? typeof messages.errorDescription === 'function'
-                    ? messages.errorDescription(err)
-                    : messages.errorDescription
-                : undefined;
-            updateToastForState(state, t.id, {
-                title,
-                description,
-                type: 'error',
-                persistent: false,
-                duration: SHORT_DURATION,
-                exitable: true,
-                createdAt: Date.now(),
-                remaining: SHORT_DURATION
+            settle(t.id, resolveMessage(messages.error, err), {
+                description: messages.errorDescription
+                    ? resolveMessage(messages.errorDescription, err)
+                    : undefined,
+                type: 'error'
             });
         });
 
@@ -344,7 +339,7 @@ type ToastHost = {
  *
  * Browser: joins the shared client store and claims primary render if
  * none exists. SSR: returns inert local state and never publishes it
- * as activeState (P3-F12).
+ * as activeState.
  *
  * `$state` must be a declaration initializer, so one is always created and
  * then kept as the shared client store or discarded. Unmounting keeps

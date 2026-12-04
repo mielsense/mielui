@@ -14,20 +14,16 @@
     setTooltipProviderContext({ controller });
 
     let payload = $state.raw<TooltipPayload>();
-    let label = $state<HTMLElement>();
 
-    $effect(() => {
-        if (!label) {
-            return;
-        }
-        const show = createRollingText(label);
+    function rollingLabel(element: HTMLElement) {
+        const show = createRollingText(element);
 
         $effect(() => {
             if (payload && !payload.rich) {
                 show(payload.text, payload);
             }
         });
-    });
+    }
 </script>
 
 {@render children?.()}
@@ -50,7 +46,7 @@
         {#if payload?.rich}
             <span class="mielui-tooltip-label">{@render payload.content?.()}</span>
         {:else}
-            <span bind:this={label} class="mielui-tooltip-label"></span>
+            <span {@attach rollingLabel} class="mielui-tooltip-label"></span>
         {/if}
     </TooltipContent>
 </TooltipPrimitive>

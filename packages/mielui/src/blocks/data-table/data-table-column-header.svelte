@@ -15,13 +15,26 @@
     const column = $derived(sortableColumn(header.column));
     const sorted = $derived(column.getIsSorted?.());
     const next = $derived(column.getNextSortingOrder?.());
-    const hint = $derived(
-        next === 'asc'
-            ? (labels?.()?.sortAscending ?? 'Sort ascending')
-            : next === 'desc'
-              ? (labels?.()?.sortDescending ?? 'Sort descending')
-              : (labels?.()?.clearSorting ?? 'Clear sorting')
-    );
+    const hint = $derived.by(() => {
+        if (next === 'asc') {
+            return labels?.()?.sortAscending ?? 'Sort ascending';
+        }
+        if (next === 'desc') {
+            return labels?.()?.sortDescending ?? 'Sort descending';
+        }
+
+        return labels?.()?.clearSorting ?? 'Clear sorting';
+    });
+    const icon = $derived.by(() => {
+        if (sorted === 'asc') {
+            return ArrowUp02Icon;
+        }
+        if (sorted === 'desc') {
+            return ArrowDown02Icon;
+        }
+
+        return ArrowUpDownIcon;
+    });
 </script>
 
 {#if column.getCanSort?.()}
@@ -40,11 +53,7 @@
     >
         <FlexRender {header} />
         <HugeiconsIcon
-            icon={sorted === 'asc'
-                ? ArrowUp02Icon
-                : sorted === 'desc'
-                  ? ArrowDown02Icon
-                  : ArrowUpDownIcon}
+            {icon}
             size={14}
             aria-hidden="true"
             class={cn(

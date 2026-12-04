@@ -4,7 +4,6 @@
     import { cn } from '@mielui/svelte/utils';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import { motionLoop } from '../_internal/motion-loop';
-
     import type { SpinnerProps } from '.';
 
     type SpinnerPhase = 'loading' | 'success' | 'exiting' | 'hidden';

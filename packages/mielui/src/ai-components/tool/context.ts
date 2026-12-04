@@ -1,7 +1,7 @@
 import { createContext } from '@mielui/svelte/utils';
 import type { ToolLabels, ToolState, ToolVariant } from '.';
 
-type ToolContext = {
+export type ToolContext = {
     readonly id: string;
     get open(): boolean;
     set open(value: boolean);

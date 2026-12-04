@@ -13,12 +13,12 @@
         ...rest
     }: TabsTriggerProps = $props();
 
-    const tabsState = getTabsContext();
+    const context = getTabsContext();
 
-    const active = $derived(tabsState.value === value);
+    const active = $derived(context.value === value);
 
-    const segmented = $derived(tabsState.variant === 'segmented');
-    const vertical = $derived(tabsState.orientation === 'vertical');
+    const segmented = $derived(context.variant === 'segmented');
+    const vertical = $derived(context.orientation === 'vertical');
     const fallbackClasses = {
         ghost: '[[data-ui=tabs-list]:not(:has(>[data-ui=tabs-indicator][data-visible]))_&]:bg-[var(--color-wash)]',
         segmented:
@@ -32,11 +32,11 @@
         if (!active) {
             return undefined;
         }
-        if (tabsState.variant === 'default') {
+        if (context.variant === 'default') {
             return vertical ? fallbackClasses.vertical : fallbackClasses.horizontal;
         }
 
-        return fallbackClasses[tabsState.variant];
+        return fallbackClasses[context.variant];
     });
     const radiusClass = $derived(
         segmented
@@ -50,7 +50,7 @@
         <button
             {...props}
             type="button"
-            id={tabTriggerId(tabsState.id, value)}
+            id={tabTriggerId(context.id, value)}
             use:pressable
             data-ui="tabs-trigger"
             data-value={value}

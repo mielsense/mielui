@@ -15,7 +15,7 @@
         placement = 'bottom',
         inert = true,
         labels,
-        ...selection
+        ...rest
     }: ComboboxRootProps = $props();
 
     setComboboxLabels(() => labels);
@@ -27,16 +27,16 @@
             return value;
         },
         set value(next) {
-            if (selection.type === 'multiple' && Array.isArray(next)) {
+            if (rest.type === 'multiple' && Array.isArray(next)) {
                 value = next;
-                selection.onValueChange?.(next);
-            } else if (selection.type !== 'multiple' && typeof next === 'string') {
+                rest.onValueChange?.(next);
+            } else if (rest.type !== 'multiple' && typeof next === 'string') {
                 value = next;
-                selection.onValueChange?.(next);
+                rest.onValueChange?.(next);
             }
         },
         get multiple() {
-            return selection.type === 'multiple';
+            return rest.type === 'multiple';
         },
         get open() {
             return open;
@@ -105,8 +105,8 @@
 
 <ComboboxPrimitive
     controller={primitive}
-    multiple={selection.type === 'multiple'}
-    value={selection.type === 'multiple' ? multipleValue : singleValue}
+    multiple={rest.type === 'multiple'}
+    value={rest.type === 'multiple' ? multipleValue : singleValue}
     onValueChange={changeValue}
     {open}
     onOpenChange={changeOpen}

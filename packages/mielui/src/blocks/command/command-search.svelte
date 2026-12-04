@@ -4,15 +4,8 @@
     import { CommandInput } from '@ui-sdk/svelte/command';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';
     import type { CommandSearchProps } from '.';
-    import { findCommandLabels, getCommandContext, getCommandResults } from './context';
+    import { findCommandLabels, getCommandContext } from './context';
     import { DEFAULT_COMMAND_SEARCH_THRESHOLD } from './search';
-
-    const controller = getCommandContext();
-
-    const labels = findCommandLabels();
-    const { state: command } = controller;
-
-    let spoken = $state('');
 
     let {
         class: className,
@@ -23,7 +16,12 @@
         ...rest
     }: CommandSearchProps = $props();
 
-    const resultCount = $derived(getCommandResults(command).length);
+    const controller = getCommandContext();
+    const labels = findCommandLabels();
+
+    let spoken = $state('');
+
+    const resultCount = $derived(controller.navigable.length);
 
     $effect(() => {
         controller.threshold = threshold;

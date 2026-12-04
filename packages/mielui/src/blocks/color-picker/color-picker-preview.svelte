@@ -1,7 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerPreviewProps } from '.';
-    import { getColorPickerController } from './controller.svelte';
+    import { getColorPickerController } from './context';
 
     let { class: className, ...rest }: ColorPickerPreviewProps = $props();
     const controller = getColorPickerController();

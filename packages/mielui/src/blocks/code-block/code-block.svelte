@@ -65,7 +65,7 @@
     });
     value ??= initialValue;
 
-    function highLevelOrder() {
+    const highLevelOrder = $derived.by(() => {
         if (resolvedTabs.length > 0) {
             return resolvedTabs.map((tab) => tab.value as string);
         }
@@ -73,7 +73,7 @@
             return [SINGLE];
         }
         return [];
-    }
+    });
 
     const codeBlock = createCodeBlockRegistry({
         get value() {
@@ -89,7 +89,7 @@
             return isHighLevel;
         },
         get highLevelOrder() {
-            return highLevelOrder();
+            return highLevelOrder;
         },
         get theme() {
             return theme;
@@ -106,9 +106,8 @@
         if (!isHighLevel) {
             return;
         }
-        const available = highLevelOrder();
-        if (available.length > 0 && !available.includes(value ?? '')) {
-            value = available[0];
+        if (highLevelOrder.length > 0 && !highLevelOrder.includes(value ?? '')) {
+            value = highLevelOrder[0];
         }
     });
 </script>

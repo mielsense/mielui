@@ -9,26 +9,30 @@
     const labels = findChartLabels();
     const chart = getChartContext();
     const selected = $derived(
-        chart.active === null ? null : chart.data[chart.active] ? chart.active : null
+        chart.active !== null && chart.data[chart.active] ? chart.active : null
     );
-    const values = $derived(
-        selected === null
-            ? []
-            : chart.keys.flatMap((key) => {
-                  const value = chart.data[selected]?.[key];
-                  return typeof value === 'number' && Number.isFinite(value)
-                      ? [
-                            {
-                                key,
-                                label: chart.config[key].label,
-                                value,
-                                formatted: chart.format(key, value),
-                                color: chart.color(key)
-                            }
-                        ]
-                      : [];
-              })
-    );
+    const values = $derived.by(() => {
+        if (selected === null) {
+            return [];
+        }
+
+        return chart.keys.flatMap((key) => {
+            const value = chart.data[selected]?.[key];
+            if (typeof value !== 'number' || !Number.isFinite(value)) {
+                return [];
+            }
+
+            return [
+                {
+                    key,
+                    label: chart.config[key].label,
+                    value,
+                    formatted: chart.format(key, value),
+                    color: chart.color(key)
+                }
+            ];
+        });
+    });
     let width = $state(180);
     let height = $state(100);
     let bounds = $state({ width: 0, height: 0 });

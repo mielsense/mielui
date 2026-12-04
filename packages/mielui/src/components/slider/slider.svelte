@@ -30,7 +30,7 @@
         'aria-labelledby': labelledBy,
         'aria-describedby': describedBy,
         dir,
-        ...mode
+        ...rest
     }: SliderProps = $props();
 
     const named = $derived(ariaLabel ?? label);
@@ -46,7 +46,7 @@
             editable,
             parse,
             ...attributes
-        } = mode;
+        } = rest;
 
         return attributes;
     });
@@ -75,7 +75,7 @@
             return disabled;
         },
         get mode() {
-            return mode;
+            return rest;
         },
         get element() {
             return element;
@@ -102,12 +102,12 @@
     );
 
     function thumbLabel(index: number) {
-        if (!mode.range) {
+        if (!rest.range) {
             return named;
         }
 
         return (
-            mode.thumbLabels?.[index] ?? `${named ?? labels?.range ?? 'Range'} ${thumbNames[index]}`
+            rest.thumbLabels?.[index] ?? `${named ?? labels?.range ?? 'Range'} ${thumbNames[index]}`
         );
     }
 
@@ -116,7 +116,7 @@
             return undefined;
         }
 
-        return mode.range ? `${labelledBy} ${id}-label-${index}` : labelledBy;
+        return rest.range ? `${labelledBy} ${id}-label-${index}` : labelledBy;
     }
 
     const fieldThumbClasses =
@@ -147,7 +147,7 @@
             {id}
             {dir}
             data-ui="slider"
-            data-range={mode.range || undefined}
+            data-range={rest.range || undefined}
             data-variant={slider.field ? 'field' : 'default'}
             class={cn(
                 className,
@@ -241,7 +241,7 @@
                             />
                         </span>
                     {/if}
-                    {#each slider.values as current, index (index)}
+                    {#each slider.values, index}
                         <SliderThumb
                             {index}
                             aria-label={thumbLabel(index)}
@@ -266,9 +266,9 @@
                                 </span>
                             {/snippet}
                         </SliderThumb>
-                        {#if mode.range && labelledBy}
+                        {#if rest.range && labelledBy}
                             <span id={`${id}-label-${index}`} class="sr-only">
-                                {mode.thumbLabels?.[index] ?? thumbNames[index]}
+                                {rest.thumbLabels?.[index] ?? thumbNames[index]}
                             </span>
                         {/if}
                     {/each}

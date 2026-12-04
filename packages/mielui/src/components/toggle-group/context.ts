@@ -1,7 +1,7 @@
 import { createContext } from '@mielui/svelte/utils';
 import type { ToggleGroupSize } from '.';
 
-type ToggleGroupContext = {
+export type ToggleGroupContext = {
     readonly size: ToggleGroupSize;
     readonly type: 'single' | 'multiple';
 };

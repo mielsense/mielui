@@ -11,11 +11,13 @@ function delayValue(value: number, fallback: number) {
 export function delayedPresence(options: PresenceOptions) {
     let visible = $state(false);
     let shownAt = 0;
+
     $effect(() => {
         if (options.active) {
             if (visible) {
                 return;
             }
+
             const timer = setTimeout(
                 () => {
                     shownAt = performance.now();
@@ -23,11 +25,16 @@ export function delayedPresence(options: PresenceOptions) {
                 },
                 delayValue(options.delay, 120)
             );
-            return () => clearTimeout(timer);
+
+            return () => {
+                clearTimeout(timer);
+            };
         }
+
         if (!visible) {
             return;
         }
+
         const remaining = Math.max(
             0,
             delayValue(options.minVisible, 380) - (performance.now() - shownAt)
@@ -35,8 +42,12 @@ export function delayedPresence(options: PresenceOptions) {
         const timer = setTimeout(() => {
             visible = false;
         }, remaining);
-        return () => clearTimeout(timer);
+
+        return () => {
+            clearTimeout(timer);
+        };
     });
+
     return {
         get visible() {
             return visible;

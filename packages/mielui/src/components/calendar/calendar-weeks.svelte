@@ -6,7 +6,6 @@
     import { getCalendarContext } from './context';
 
     let {
-        class: className,
         children: content,
         ...rest
     }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'children'> & {
@@ -16,7 +15,7 @@
     const context = getCalendarContext();
 </script>
 
-<CalendarWeeks {...rest} data-ui="calendar-weeks" class={className}>
+<CalendarWeeks {...rest} data-ui="calendar-weeks">
     {#snippet children(cell)}
         {#if content}
             {@render content(cell)}

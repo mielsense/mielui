@@ -1,5 +1,11 @@
-import { untrack } from 'svelte';
 import type { TabsState } from './context';
+
+type Rect = {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+};
 
 type IndicatorOptions = {
     readonly element: HTMLDivElement | null;
@@ -8,13 +14,6 @@ type IndicatorOptions = {
 };
 
 export function createTabIndicators(options: IndicatorOptions) {
-    type Rect = {
-        left: number;
-        top: number;
-        width: number;
-        height: number;
-    };
-
     const showHover = $derived(options.state.variant === 'default');
 
     let hover = $state<Rect | null>(null);
@@ -50,7 +49,12 @@ export function createTabIndicators(options: IndicatorOptions) {
         const size = borderBox(el);
         const host = options.element;
         if (!host) {
-            return { left: 0, top: 0, width: size.width, height: size.height };
+            return {
+                left: 0,
+                top: 0,
+                width: size.width,
+                height: size.height
+            };
         }
         const hostBounds = host.getBoundingClientRect();
         const hostSize = borderBox(host);
@@ -120,17 +124,15 @@ export function createTabIndicators(options: IndicatorOptions) {
     }
 
     $effect(() => {
-        const _value = options.state.value;
-        const _orientation = options.state.orientation;
+        void options.state.value;
+        void options.state.orientation;
         let disposed = false;
-        untrack(() => {
-            queueMicrotask(() => {
-                if (disposed) {
-                    return;
-                }
-                repairSelection();
-                measureHover();
-            });
+        queueMicrotask(() => {
+            if (disposed) {
+                return;
+            }
+            repairSelection();
+            measureHover();
         });
         return () => {
             disposed = true;
@@ -175,6 +177,7 @@ export function createTabIndicators(options: IndicatorOptions) {
             mutations.disconnect();
         };
     });
+
     return {
         get hover() {
             return hover;

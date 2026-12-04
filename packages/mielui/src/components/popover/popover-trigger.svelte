@@ -8,8 +8,6 @@
     import type { PopoverTriggerProps } from '.';
     import { getPopoverContext } from './context';
 
-    const context = getPopoverContext();
-
     let {
         children,
         icon = false,
@@ -20,6 +18,8 @@
         disabled,
         ...rest
     }: PopoverTriggerProps = $props();
+
+    const context = getPopoverContext();
 </script>
 
 <PopoverTrigger

@@ -25,10 +25,6 @@
     let opened = $state<string>();
     let pickerOpen = $state(false);
     let picker = $state<HTMLButtonElement | HTMLAnchorElement>();
-    async function restorePicker() {
-        await tick();
-        picker?.focus();
-    }
     const available = $derived(
         filters.filter((filter) => {
             const column = table.getColumn(filter.column);
@@ -49,12 +45,19 @@
         )
     );
     const hidden = $derived(available.filter((filter) => !visible.includes(filter)));
+
+    async function restorePicker() {
+        await tick();
+        picker?.focus();
+    }
+
     async function reveal(id: string) {
         shown = [...new Set([...shown, id])];
         pickerOpen = false;
         await tick();
         opened = id;
     }
+
     function reset() {
         for (const filter of filters) {
             const column = table.getColumn(filter.column);

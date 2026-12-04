@@ -55,7 +55,10 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
         };
         update();
         query.addEventListener('change', update);
-        return () => query.removeEventListener('change', update);
+
+        return () => {
+            query.removeEventListener('change', update);
+        };
     });
 
     $effect(() => {
@@ -368,6 +371,7 @@ export function createReorderGesture<T>(options: GestureOptions<T>) {
             cancel();
         }
     }
+
     return {
         get disabled() {
             return disabled;

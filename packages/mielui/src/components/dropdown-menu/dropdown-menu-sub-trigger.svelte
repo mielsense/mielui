@@ -29,6 +29,7 @@
         children,
         element = $bindable(),
         onopen,
+        disabled,
         ...rest
     }: SubTriggerProps = $props();
 
@@ -47,7 +48,7 @@
     });
 </script>
 
-<MenuSubTrigger {...rest} disabled={rest.disabled ?? undefined}>
+<MenuSubTrigger {...rest} disabled={disabled ?? undefined}>
     {#snippet render({ props })}
         <Button
             bind:element

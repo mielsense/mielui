@@ -4,9 +4,9 @@
     import { onMount, tick } from 'svelte';
     import { overlaySurface } from '../../components/_internal/surface';
     import type { NotchContentProps } from '.';
-    import { getNotchContext } from './context';
+    import { getNotchContext, notchSatelliteHandlers } from './context';
     import { createNotchFrame } from './frame.svelte';
-    import { createNotchSwipe } from './swipe.svelte';
+    import { createNotchSwipe, interactiveSelector } from './swipe.svelte';
 
     type PointerInput = PointerEvent & { currentTarget: EventTarget & HTMLDivElement };
     type FocusInput = FocusEvent & { currentTarget: EventTarget & HTMLDivElement };
@@ -30,6 +30,7 @@
         ...rest
     }: NotchContentProps = $props();
     const context = getNotchContext();
+    const handlers = notchSatelliteHandlers(context);
     const reduced = useReducedMotion();
     const uid = $props.id();
     let host = $state<HTMLElement | null>(null);
@@ -94,19 +95,17 @@
 
     function handleKeydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLDivElement }) {
         onkeydown?.(event);
-        if (event.key === 'Escape' && !event.defaultPrevented) {
-            event.preventDefault();
-            context.open = false;
-        }
+        handlers.keydown(event);
     }
+
     function handlePointerEnter(event: PointerInput) {
         onpointerenter?.(event);
-        context.cancelCollapse();
-        context.hovered = true;
+        handlers.pointerenter();
         if (context.mode === 'peek') {
             context.open = true;
         }
     }
+
     function handlePointerLeave(event: PointerInput) {
         onpointerleave?.(event);
         context.hovered = false;
@@ -114,35 +113,25 @@
             context.scheduleCollapse();
         }
     }
+
     function handleFocusIn(event: FocusInput) {
         onfocusin?.(event);
-        if (event.relatedTarget instanceof HTMLElement && !context.contains(event.relatedTarget)) {
-            context.returnFocus = event.relatedTarget;
-        }
-        context.focused = true;
+        handlers.focusin(event);
         if (context.mode === 'peek') {
             context.open = true;
         }
     }
+
     function handleFocusOut(event: FocusInput) {
         onfocusout?.(event);
-        queueMicrotask(() => {
-            context.focused = !!context.contains(document.activeElement);
-            if (context.mode === 'peek' && !context.focused && !context.hovered) {
-                context.open = false;
-            }
-        });
+        handlers.focusout();
     }
+
     function handlePointerDown(event: PointerInput) {
         onpointerdown?.(event);
         if (event.pointerType === 'touch' && !event.defaultPrevented) {
             context.hovered = true;
-            if (
-                !(event.target instanceof Element) ||
-                !event.target.closest(
-                    'button, a, input, textarea, select, [contenteditable="true"]'
-                )
-            ) {
+            if (!(event.target instanceof Element) || !event.target.closest(interactiveSelector)) {
                 host?.focus({ preventScroll: true });
             }
         }
@@ -150,26 +139,31 @@
             swipe.start(event);
         }
     }
+
     function handlePointerMove(event: PointerInput) {
         onpointermove?.(event);
         if (!event.defaultPrevented) {
             swipe.move(event);
         }
     }
+
     function handlePointerUp(event: PointerInput) {
         onpointerup?.(event);
         if (!event.defaultPrevented) {
             swipe.finish(event);
         }
     }
+
     function handlePointerCancel(event: PointerInput) {
         onpointercancel?.(event);
         swipe.cancel();
     }
+
     function handleLostPointerCapture(event: PointerInput) {
         onlostpointercapture?.(event);
         swipe.cancel();
     }
+
     function expand() {
         context.open = true;
     }

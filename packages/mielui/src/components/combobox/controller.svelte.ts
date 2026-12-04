@@ -16,7 +16,7 @@ type ComboboxEntry = {
     item: RegisteredComboboxItem;
 };
 
-export type ComboboxContentSettings = {
+type ComboboxContentSettings = {
     readonly allowClickOutside: boolean;
     readonly lockScroll: boolean;
 };

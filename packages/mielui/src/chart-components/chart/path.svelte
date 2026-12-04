@@ -1,6 +1,7 @@
 <script lang="ts">
     import { getChartContext as getLayerChartContext } from 'layerchart';
     import { cubicOut } from 'svelte/easing';
+    import type { ChartLineProps } from '.';
     import { getChartContext } from './context';
     import { createChartFollow } from './follow.svelte';
     import { live, reveal, sweep } from './motion';
@@ -10,11 +11,15 @@
         area = false,
         class: className,
         strokeWidth = 2.5
-    }: { key: string; area?: boolean; class?: string; strokeWidth?: number } = $props();
+    }: ChartLineProps & { area?: boolean } = $props();
     const chart = getChartContext();
     const layer = getLayerChartContext();
     const token = Symbol('path');
-    $effect.pre(() => chart.register(token, key, area ? 'area' : 'line'));
+
+    $effect.pre(() => {
+        return chart.register(token, key, area ? 'area' : 'line');
+    });
+
     const id = $props.id();
     const horizontal = $derived(chart.orientation === 'horizontal');
     const segments = $derived.by(() => {
@@ -39,13 +44,7 @@
         }
         return result;
     });
-    const line = $derived(
-        segments
-            .map((points) =>
-                points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ')
-            )
-            .join(' ')
-    );
+    const line = $derived(segments.map(segmentPath).join(' '));
     const fill = $derived(
         segments
             .map((points) => {
@@ -53,7 +52,7 @@
                 const last = points[points.length - 1];
                 const base = horizontal ? Number(layer.xScale(0)) : Number(layer.yScale(0));
                 return (
-                    points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ') +
+                    segmentPath(points) +
                     (horizontal
                         ? ` L${base},${last.y} L${base},${first.y}Z`
                         : ` L${last.x},${base} L${first.x},${base}Z`)
@@ -61,6 +60,11 @@
             })
             .join(' ')
     );
+
+    function segmentPath(points: { x: number; y: number }[]) {
+        return points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ');
+    }
+
     const marker = createChartFollow(
         chart,
         () => {

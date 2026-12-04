@@ -5,6 +5,16 @@
 
     let { children, class: className, ...rest }: HeatmapDetailProps = $props();
     const context = getHeatmapContext();
+    const text = $derived.by(() => {
+        if (context.loading) {
+            return context.labels?.detailLoading ?? 'Loading activity…';
+        }
+        if (context.empty) {
+            return context.labels?.detailEmpty ?? 'No activity for this period.';
+        }
+
+        return context.active?.label;
+    });
 </script>
 
 <p
@@ -16,10 +26,6 @@
     {#if children}
         {@render children(context.active)}
     {:else}
-        {context.loading
-            ? (context.labels?.detailLoading ?? 'Loading activity…')
-            : context.empty
-              ? (context.labels?.detailEmpty ?? 'No activity for this period.')
-              : context.active?.label}
+        {text}
     {/if}
 </p>
