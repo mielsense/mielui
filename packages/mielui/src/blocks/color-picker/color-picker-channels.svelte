@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Slider } from '@mielui/svelte/components/slider';
     import { cn } from '@mielui/svelte/utils';
     import type { ColorPickerChannelsProps } from '.';

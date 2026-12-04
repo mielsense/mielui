@@ -5,6 +5,7 @@ import {
     Clock01Icon as Clock,
     Download04Icon as Download,
     GridViewIcon as Grid,
+    PackageMovingIcon as Move,
     PaintBoardIcon as Palette,
     SwatchIcon as Swatch
 } from '@hugeicons/core-free-icons';
@@ -36,6 +37,7 @@ export const guideGroup = {
         { label: 'Introduction', href: resolve('/docs/introduction'), icon: Book },
         { label: 'Installation', href: resolve('/docs/installation'), icon: Download },
         { label: 'Theming', href: resolve('/docs/theming'), icon: Brush },
+        { label: 'Migrating to 0.5', href: resolve('/docs/migration'), icon: Move },
         { label: 'Agent skill', href: resolve('/docs/agent-skill'), icon: Agent }
     ]
 };
@@ -58,11 +60,11 @@ export const sections = [
         .map((group) => ({
             id: group.id,
             label: group.heading,
-            href: group.id === 'actions' ? '/docs/actions' : componentTypeHref(group.id),
+            href: group.id === 'attachments' ? '/docs/attachments' : componentTypeHref(group.id),
             look: groupLook(
                 group.id,
                 group.heading,
-                group.id === 'actions' ? '/docs/actions' : componentTypeHref(group.id)
+                group.id === 'attachments' ? '/docs/attachments' : componentTypeHref(group.id)
             ),
             items: group.items.flatMap((component) => [
                 {

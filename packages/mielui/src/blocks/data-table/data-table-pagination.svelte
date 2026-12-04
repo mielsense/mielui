@@ -2,7 +2,7 @@
     lang="ts"
     generics="TFeatures extends import('@tanstack/svelte-table').TableFeatures, TData extends import('@tanstack/svelte-table').RowData"
 >
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import { Button } from '../../components/button';
     import Pagination from '../../components/pagination';

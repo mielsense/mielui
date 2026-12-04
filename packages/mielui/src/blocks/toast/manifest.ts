@@ -23,8 +23,8 @@ export const manifest: Manifest = {
     description:
         'Toast notification system with a top-layer Toaster, free-function toast() API, and a shared client stack (SSR-safe).',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/toast/lib.svelte.ts',
         'components/toast/toaster.svelte',
         'components/toast/stack.svelte.ts',

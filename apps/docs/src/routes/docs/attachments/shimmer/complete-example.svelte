@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
     import { Button } from '@mielui/svelte/components/button';
 
     let loading = $state(true);

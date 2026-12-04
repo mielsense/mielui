@@ -8,4 +8,4 @@
 - Color Picker's Trigger accepts the usual trigger props, such as `size`, `disabled`, `onclick`, and `data-*` attributes, supports `bind:element`, and exports `ColorPickerTriggerProps`.
 - Data Table labels include `reset` for the button that clears every filter.
 - Switch takes `onCheckedChange`, called with the new state.
-- `@mielui/svelte/utils` exports `DynamicWidthOptions` and `TravelingHighlightOptions`, and `@mielui/svelte/actions/morph` exports `MorphOptions`.
+- `@mielui/svelte/utils` exports `DynamicWidthOptions` and `TravelingHighlightOptions`, and `@mielui/svelte/attachments/morph` exports `MorphOptions`.

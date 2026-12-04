@@ -193,17 +193,17 @@
             "svelte": "./dist/svelte/chart-components/heatmap/index.js",
             "default": "./dist/svelte/chart-components/heatmap/index.js"
         },
-        "./actions/morph": {
-            "types": "./dist/svelte/actions/morph/index.d.ts",
-            "default": "./dist/svelte/actions/morph/index.js"
+        "./attachments/morph": {
+            "types": "./dist/svelte/attachments/morph/index.d.ts",
+            "default": "./dist/svelte/attachments/morph/index.js"
         },
-        "./actions/number-shuffle": {
-            "types": "./dist/svelte/actions/number-shuffle/index.d.ts",
-            "default": "./dist/svelte/actions/number-shuffle/index.js"
+        "./attachments/number-shuffle": {
+            "types": "./dist/svelte/attachments/number-shuffle/index.d.ts",
+            "default": "./dist/svelte/attachments/number-shuffle/index.js"
         },
-        "./actions/shimmer": {
-            "types": "./dist/svelte/actions/shimmer/index.d.ts",
-            "default": "./dist/svelte/actions/shimmer/index.js"
+        "./attachments/shimmer": {
+            "types": "./dist/svelte/attachments/shimmer/index.d.ts",
+            "default": "./dist/svelte/attachments/shimmer/index.js"
         },
         "./components/reorder-list": {
             "types": "./dist/svelte/blocks/reorder-list/index.d.ts",

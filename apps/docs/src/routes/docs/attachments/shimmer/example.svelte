@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
 </script>
 
 <div class="w-64 space-y-3" aria-label="Loading profile" role="status">

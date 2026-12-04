@@ -10,7 +10,7 @@
     const references = [
         {
             label: 'llms.txt',
-            value: 'Lists guides, components, actions, and release notes.',
+            value: 'Lists guides, components, attachments, and release notes.',
             href: '/llms.txt'
         },
         {

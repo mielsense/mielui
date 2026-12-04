@@ -7,8 +7,8 @@ export const manifest: Manifest = {
     description:
         'Folder-shaped card with a tone wash or image cover, a raised tab for the title and description, and a footer for an index and an animated count. Renders a link with href, or a whole-card button with onclick.',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/folder-card/folder-card.svelte',
         'components/folder-card/folder-card-cover.svelte',
         'components/folder-card/folder-card-tab.svelte',

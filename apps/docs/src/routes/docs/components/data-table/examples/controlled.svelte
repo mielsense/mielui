@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Button } from '@mielui/svelte/components/button';
     import * as DataTable from '@mielui/svelte/components/data-table';
     import { createTable, createTableState, type SortingState } from '@tanstack/svelte-table';

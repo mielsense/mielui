@@ -49,7 +49,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text={"Import `morph` from `@mielui/svelte/actions/morph` and add `{@attach morph({ key })}` to a visual wrapper. Change `key` with the displayed value. Duration defaults to 220 milliseconds."}
+                text={"Import `morph` from `@mielui/svelte/attachments/morph` and add `{@attach morph({ key })}` to a visual wrapper. Change `key` with the displayed value. Duration defaults to 220 milliseconds."}
             />
         </Typography.Text>
         <CodeBlock copy="overlay" code={Source} lang="svelte" />

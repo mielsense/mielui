@@ -1,6 +1,6 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
-    import { shimmer } from '../../actions/shimmer';
+    import { shimmer } from '../../attachments/shimmer';
     import type { SkeletonProps } from '.';
 
     let {

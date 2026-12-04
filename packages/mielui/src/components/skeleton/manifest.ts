@@ -19,7 +19,7 @@ export const manifest: Manifest = {
         'components/skeleton/delayed-presence.svelte.ts',
         'components/skeleton/index.ts',
         'components/skeleton/manifest.ts',
-        'actions/shimmer/index.ts'
+        'attachments/shimmer/index.ts'
     ],
     components: ['_internal/utils'],
     shared: [

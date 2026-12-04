@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Moon02Icon as Moon, Sun03Icon as Sun } from '@hugeicons/core-free-icons';
-    import { morph } from '@mielui/svelte/actions/morph';
+    import { morph } from '@mielui/svelte/attachments/morph';
     import { Button } from '@mielui/svelte/components/button';
     import HugeiconsIcon from '@mielui/svelte/hugeicons-icon';
 

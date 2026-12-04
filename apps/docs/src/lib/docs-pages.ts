@@ -43,12 +43,12 @@ export const componentDocPages = [
         ...group.items.flatMap((component) => pagesFor(component))
     ]),
     ...navigationGroups
-        .filter((group) => group.id === 'actions')
+        .filter((group) => group.id === 'attachments')
         .flatMap((group) => [
-            { href: '/docs/actions', label: group.heading },
-            ...group.items.map((action) => ({
-                href: `/docs/actions/${action}`,
-                label: sanitizeComponent(action)
+            { href: '/docs/attachments', label: group.heading },
+            ...group.items.map((attachment) => ({
+                href: `/docs/attachments/${attachment}`,
+                label: sanitizeComponent(attachment)
             }))
         ])
 ];
@@ -57,6 +57,7 @@ export const guideDocPages = [
     { href: '/docs/introduction', label: 'Introduction' },
     { href: '/docs/installation', label: 'Installation' },
     { href: '/docs/theming', label: 'Theming' },
+    { href: '/docs/migration', label: 'Migrating to 0.5' },
     { href: '/docs/agent-skill', label: 'Agent skill' },
     { href: '/docs/changelog', label: 'Changelog' },
     { href: '/docs/components', label: 'Components' }
@@ -78,11 +79,11 @@ export const catalogSections = [
             href: componentTypeHref(group.id)
         })),
     ...navigationGroups
-        .filter((group) => group.id === 'actions')
+        .filter((group) => group.id === 'attachments')
         .map((group) => ({
             label: group.heading,
             value: `${group.items.length} entries`,
-            href: '/docs/actions'
+            href: '/docs/attachments'
         }))
 ];
 

@@ -13,8 +13,8 @@ export const manifest: Manifest = {
         'components/gauge/live-motion.ts',
         'components/gauge/index.ts',
         'components/gauge/manifest.ts',
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts'
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts'
     ],
     components: ['_internal/utils', 'skeleton'],
     shared: ['components/_internal/theme-changes', 'transition', 'utils.cn'],

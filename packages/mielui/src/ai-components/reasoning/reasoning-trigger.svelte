@@ -1,6 +1,6 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
     import { Button } from '@mielui/svelte/components/button';
     import { cn } from '@mielui/svelte/utils';
     import { buttonAttributes } from '../../components/_internal/button-attributes';

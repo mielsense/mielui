@@ -40,7 +40,7 @@ export function sanitizeComponent(name: string) {
 
 export const navigationGroups = [
     ...componentGroups,
-    { id: 'actions', heading: 'Actions', items: ['morph', 'number-shuffle', 'shimmer'] }
+    { id: 'attachments', heading: 'Attachments', items: ['morph', 'number-shuffle', 'shimmer'] }
 ];
 
 export const componentTypes = [
@@ -151,7 +151,7 @@ export function componentTypeHref(id: string) {
     return `/docs/components/${id}`;
 }
 
-/** The docs page of one entry in a navigation group. Actions live outside `/docs/components`. */
+/** The docs page of one entry in a navigation group. Attachments live outside `/docs/components`. */
 export function entryHref(groupId: string, slug: string) {
-    return `/docs/${groupId === 'actions' ? 'actions' : 'components'}/${slug}`;
+    return `/docs/${groupId === 'attachments' ? 'attachments' : 'components'}/${slug}`;
 }

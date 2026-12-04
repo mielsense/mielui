@@ -73,7 +73,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <InlineText
-                text={"`value` and `max` set the filled portion; values are clamped between zero and `max`, which defaults to 100. Give every gauge a `label`: it is the accessible name, since the center only shows a number. Children replace that number. The default number rolls when the value changes; for custom center content, use the [numberShuffle action](/docs/actions/number-shuffle) on the numeric text."}
+                text={"`value` and `max` set the filled portion; values are clamped between zero and `max`, which defaults to 100. Give every gauge a `label`: it is the accessible name, since the center only shows a number. Children replace that number. The default number rolls when the value changes; for custom center content, use the [numberShuffle attachment](/docs/attachments/number-shuffle) on the numeric text."}
             />
         </Typography.Text>
         <Typography.Text variant="supporting">

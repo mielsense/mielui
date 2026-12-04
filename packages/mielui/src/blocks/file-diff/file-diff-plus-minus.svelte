@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { cn } from '@mielui/svelte/utils';
     import type { FileDiffPlusMinusProps } from '.';
     import { findFileDiffContext } from './context';

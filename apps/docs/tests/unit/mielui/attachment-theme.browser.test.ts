@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import ActionThemeFixture from '../../fixtures/ActionThemeFixture.svelte';
+import AttachmentThemeFixture from '../../fixtures/AttachmentThemeFixture.svelte';
 
 it('stops and restores shimmer when inherited theme motion changes', async () => {
-    const view = render(ActionThemeFixture);
-    const root = document.querySelector<HTMLElement>('[data-testid="action-theme"]');
+    const view = render(AttachmentThemeFixture);
+    const root = document.querySelector<HTMLElement>('[data-testid="attachment-theme"]');
     if (!root) {
-        throw new Error('Missing action theme fixture');
+        throw new Error('Missing attachment theme fixture');
     }
     await expect.poll(() => root.querySelector('[data-shimmer-visual]')).not.toBeNull();
     await expect.poll(() => root.getAnimations({ subtree: true })[0]?.playState).toBe('running');

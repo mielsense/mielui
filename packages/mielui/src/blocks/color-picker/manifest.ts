@@ -19,8 +19,8 @@ export const manifest: Manifest = {
     description:
         'Popover-based color picker with a saturation and brightness plane, hue strip, hex input with eyedropper, and HSL, RGB, or HSV channel sliders. Optional preset swatches. Composable Root, Trigger, Content, Plane, Hue, Preview, HexInput, Channels, and Presets.',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/color-picker/color-picker-root.svelte',
         'components/color-picker/color-picker-trigger.svelte',
         'components/color-picker/color-picker-content.svelte',

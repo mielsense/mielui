@@ -36,6 +36,7 @@
 - `@mielui/svelte/transition` no longer exports `panelMotion`, `dialogIn`, `dialogOut`, `overlayIn`, `overlayOut`, `sheetIn`, `sheetOut`, or `SheetSide`.
 - The `TooltipState` and `SelectState` types are removed, along with `ContextMenuState`, `CommandState.itemsVersion`, `SheetState.triggerRef`, `CommandItem.ref`, `CommandItem.callback`, and the `name`, `isSelected`, and `setValue` fields of `RadioGroupContext`.
 - Morph, Number Shuffle, and Shimmer are attachments. Write `{@attach morph({ key })}`, `{@attach numberShuffle({ value })}`, and `{@attach shimmer}` instead of `use:`.
+- Import them from `@mielui/svelte/attachments/<name>` instead of `@mielui/svelte/actions/<name>`. The docs moved from `/docs/actions` to `/docs/attachments`, and the old links redirect.
 - `pressable`, `travelingHighlight`, `dynamicWidth`, and `visualViewportBounds` from `@mielui/svelte/utils` are attachments. Call `travelingHighlight()` and `dynamicWidth()` to create one.
 - `dynamicWidth` no longer takes `enabled`. Attach it only when you need it, as in `{@attach enabled && dynamicWidth()}`.
 - `DrawerRootProps` is renamed `DrawerProps`, and `DrawerRegionProps` is replaced by `DrawerHeaderProps`, `DrawerBodyProps`, and `DrawerFooterProps`.

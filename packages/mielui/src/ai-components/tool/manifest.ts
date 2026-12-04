@@ -7,8 +7,8 @@ export const manifest: Manifest = {
     description:
         'Compact, expandable AI tool calls for chat transcripts. Use variant="quiet" for a content-width task summary inside a response.',
     files: [
-        'actions/number-shuffle/index.ts',
-        'actions/number-shuffle/render.ts',
+        'attachments/number-shuffle/index.ts',
+        'attachments/number-shuffle/render.ts',
         'components/tool/tool.svelte',
         'components/tool/tool-trigger.svelte',
         'components/tool/tool-content.svelte',

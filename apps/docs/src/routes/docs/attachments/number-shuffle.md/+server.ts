@@ -9,7 +9,7 @@ export function GET() {
             '# Number shuffle',
             'Roll digits as a numeric value changes.',
             '## Usage',
-            'Import numberShuffle from @mielui/svelte/actions/number-shuffle. Add {@attach numberShuffle({ value })} to a text-only element. Render the final formatted value as normal text for server rendering and accessibility. Keep icons and markup outside the animated element.',
+            'Import numberShuffle from @mielui/svelte/attachments/number-shuffle. Add {@attach numberShuffle({ value })} to a text-only element. Render the final formatted value as normal text for server rendering and accessibility. Keep icons and markup outside the animated element.',
             '```svelte',
             example,
             '```',

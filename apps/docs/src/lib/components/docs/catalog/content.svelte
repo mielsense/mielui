@@ -5,7 +5,7 @@
         ThumbsUpIcon as ThumbsUp,
         WorkflowSquare01Icon as Workflow
     } from '@hugeicons/core-free-icons';
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
     import * as Attachment from '@mielui/svelte/components/attachment';
     import * as Avatar from '@mielui/svelte/components/avatar';
     import { Badge } from '@mielui/svelte/components/badge';

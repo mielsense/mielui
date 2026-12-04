@@ -4,7 +4,7 @@
         AlertCircleIcon as CircleAlert,
         CheckmarkCircle02Icon as CircleCheck
     } from '@hugeicons/core-free-icons';
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Spinner } from '@mielui/svelte/components/spinner';
     import { cn, pressable } from '@mielui/svelte/utils';
     import {

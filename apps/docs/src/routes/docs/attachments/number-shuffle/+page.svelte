@@ -59,7 +59,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text={"Import `numberShuffle` from `@mielui/svelte/actions/number-shuffle` and add `{@attach numberShuffle({ value })}` to a text-only element. Render the final value as its text so it is available before JavaScript loads. Use tabular numerals and reserve enough width for the expected values."}
+                text={"Import `numberShuffle` from `@mielui/svelte/attachments/number-shuffle` and add `{@attach numberShuffle({ value })}` to a text-only element. Render the final value as its text so it is available before JavaScript loads. Use tabular numerals and reserve enough width for the expected values."}
             />
         </Typography.Text>
         <CodeBlock code={Source} lang="svelte" copy="overlay" />

@@ -21,8 +21,6 @@ export type BrandMarkProps = {
     label?: string;
 };
 
-export type { NumberShuffleOptions } from './actions/number-shuffle';
-export { numberShuffle } from './actions/number-shuffle';
 export type {
     AttachmentItemProps,
     AttachmentLabels,
@@ -111,6 +109,8 @@ export type {
     ToolVariant
 } from './ai-components/tool';
 export * as Tool from './ai-components/tool';
+export type { NumberShuffleOptions } from './attachments/number-shuffle';
+export { numberShuffle } from './attachments/number-shuffle';
 export type {
     CodeBlockActionsProps,
     CodeBlockContentProps,

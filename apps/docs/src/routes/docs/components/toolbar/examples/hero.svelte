@@ -9,7 +9,7 @@
         SquareIcon,
         TextFontIcon
     } from '@hugeicons/core-free-icons';
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import Kbd from '@mielui/svelte/components/kbd';
     import * as Toolbar from '@mielui/svelte/components/toolbar';
     import * as Tooltip from '@mielui/svelte/components/tooltip';

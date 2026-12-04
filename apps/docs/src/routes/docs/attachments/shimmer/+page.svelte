@@ -28,7 +28,7 @@
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text>
             <InlineText
-                text={"Import `shimmer` from `@mielui/svelte/actions/shimmer` and add `{@attach shimmer}` to a container. It takes no options. It clips the highlight to the container's rounded corners without moving its content."}
+                text={"Import `shimmer` from `@mielui/svelte/attachments/shimmer` and add `{@attach shimmer}` to a container. It takes no options. It clips the highlight to the container's rounded corners without moving its content."}
             />
         </Typography.Text>
         <CodeBlock copy="overlay" code={Source} lang="svelte" />

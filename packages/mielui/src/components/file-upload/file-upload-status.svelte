@@ -1,7 +1,7 @@
 <script lang="ts">
     import { AlertCircleIcon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
     import { motion } from '@humanspeak/svelte-motion';
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Spinner } from '@mielui/svelte/components/spinner';
     import { cn } from '@mielui/svelte/utils';
     import HugeiconsIcon from '../../hugeicons-icon.svelte';

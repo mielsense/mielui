@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { morph } from '@mielui/svelte/actions/morph';
+    import { morph } from '@mielui/svelte/attachments/morph';
     import { Button } from '@mielui/svelte/components/button';
 
     let count = $state(1);

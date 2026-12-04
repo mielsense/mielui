@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { shimmer } from '@mielui/svelte/actions/shimmer';
+    import { shimmer } from '@mielui/svelte/attachments/shimmer';
 </script>
 
-<div data-testid="action-theme" style="--motion-duration-panel: 180ms">
+<div data-testid="attachment-theme" style="--motion-duration-panel: 180ms">
     <span {@attach shimmer}>Preparing report</span>
 </div>

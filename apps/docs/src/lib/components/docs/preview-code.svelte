@@ -1,6 +1,6 @@
 <script lang="ts">
     import { ArrowDown01Icon as ChevronDown } from '@hugeicons/core-free-icons';
-    import { morph } from '@mielui/svelte/actions/morph';
+    import { morph } from '@mielui/svelte/attachments/morph';
     import Button from '@mielui/svelte/components/button';
     import * as CodeBlock from '@mielui/svelte/components/code-block';
     import { CopyButton } from '@mielui/svelte/components/copy-button';

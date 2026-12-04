@@ -106,10 +106,10 @@ const groupLooks: Record<string, Omit<Look, 'id' | 'title' | 'href'>> = {
     blocks: { icon: PackageIcon, mesh: mesh.orange, tint: '#f8b46b' },
     'ai-components': { icon: SparklesIcon, mesh: mesh.violet, tint: '#a78bfa' },
     'chart-components': { icon: Analytics01Icon, mesh: mesh.blue, tint: '#60a5fa' },
-    actions: { icon: MagicWand01Icon, mesh: mesh.coral, tint: '#fb7185' }
+    attachments: { icon: MagicWand01Icon, mesh: mesh.coral, tint: '#fb7185' }
 };
 
-/** The look of a component group or of Actions, by its id. */
+/** The look of a component group or of Attachments, by its id. */
 export function groupLook(id: string, title: string, href: string): Look {
     return {
         id,
@@ -127,6 +127,7 @@ const startPages = [
     '/docs/introduction',
     '/docs/installation',
     '/docs/theming',
+    '/docs/migration',
     '/docs/agent-skill'
 ];
 
@@ -135,8 +136,8 @@ export function lookFor(pathname: string): Look {
     if (startPages.some((path) => pathname.startsWith(path))) {
         return startLook;
     }
-    if (pathname.startsWith('/docs/actions')) {
-        return groupLook('actions', 'Actions', '/docs/actions');
+    if (pathname.startsWith('/docs/attachments')) {
+        return groupLook('attachments', 'Attachments', '/docs/attachments');
     }
     if (pathname.startsWith('/docs/components/')) {
         const slug = pathname.split('/')[3];

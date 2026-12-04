@@ -14,7 +14,7 @@
     <title>Mielui · Components</title>
     <meta
         name="description"
-        content="Browse Mielui components by purpose, including inputs, forms, overlays, charts, and motion actions."
+        content="Browse Mielui components by purpose, including inputs, forms, overlays, charts, and motion attachments."
     />
 </svelte:head>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import ChartTooltipSurface from '../../components/_internal/chart-tooltip-surface.svelte';
     import type { ChartTooltipProps } from '.';
     import { findChartLabels, getChartContext } from './context';

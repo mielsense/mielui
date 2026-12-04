@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { numberShuffle } from '@mielui/svelte/actions/number-shuffle';
+    import { numberShuffle } from '@mielui/svelte/attachments/number-shuffle';
     import { Label } from '@mielui/svelte/components/label';
     import * as NativeSelect from '@mielui/svelte/components/native-select';
 
