@@ -6,7 +6,7 @@ Svelte components for building interfaces with a shared visual system. Use them 
 
 <img
   src="apps/docs/static/readme-homepage.png"
-  alt="Mielui homepage with the Svelte components you can own heading, theme swatches, and a wall of live components"
+  alt="Mielui homepage with the heading Composable Svelte 5 components for your whole app, above a live coding-agent workspace built from Mielui components"
   style="border: 1px solid hsl(0, 1%, 92%); border-radius: 18px; box-shadow: 0 2px 6px hsl(0 0% 0% / 0.03);"
 />
 

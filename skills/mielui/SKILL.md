@@ -13,7 +13,7 @@ Mielui began from Sivir UI and is maintained independently, with its own compone
 
 Inspect the project before changing code:
 
-1. Confirm the installed Mielui release's peer requirements. Mielui 0.4.0 requires Svelte 5.56 or newer within Svelte 5 and Tailwind CSS v4.
+1. Confirm the installed Mielui release's peer requirements. Mielui 0.5.0 requires Svelte 5.56 or newer within Svelte 5 and Tailwind CSS v4. Its interactive components build on ui-sdk: the package installs it, and source-copy projects need `@ui-sdk/svelte` and `@ui-sdk/core` at exactly `0.1.0-beta.24`.
 2. Read the package manifest, lockfile, global CSS entry, and nearby Svelte components.
 3. Detect the integration mode:
    - Package mode: `@mielui/svelte` is a dependency and components import from it.
@@ -36,7 +36,7 @@ Load documentation progressively:
 | Choosing components | Components index, then candidate component pages |
 | Implementing a component | That component's Markdown page and every Mielui dependency needed for custom composition |
 | AI or coding-agent UI | Candidate AI component pages plus `references/component-selection.md` from this skill |
-| Upgrading or resolving an API mismatch | Installed version, the compiled changelog, the LLM changelog page when linked, and component pages |
+| Upgrading or resolving an API mismatch | Installed version, the migration guide for the target release (`/docs/migration.md` covers 0.4 to 0.5), the compiled changelog, the LLM changelog page when linked, and component pages |
 | Visual design or review | `references/design-language.md` from this skill |
 | Laying out a whole page, app, or website | The `mielui-design` skill, when it is installed |
 
