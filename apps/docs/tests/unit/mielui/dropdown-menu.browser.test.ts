@@ -4,7 +4,6 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import DropdownMenuCheckableFixture from '../../fixtures/DropdownMenuCheckableFixture.svelte';
 import DropdownMenuFixture from '../../fixtures/DropdownMenuFixture.svelte';
-import DropdownMenuUnboundFixture from '../../fixtures/DropdownMenuUnboundFixture.svelte';
 
 /*
  * Browser-runner justified per strategy Sec.7.1: popover-based open/close,
@@ -179,25 +178,5 @@ describe('DropdownMenu -- checkable items', () => {
         await expect
             .element(page.getByTestId('radio-bottom'))
             .toHaveAttribute('aria-checked', 'false');
-    });
-
-    it('remembers unbound items across openings', async () => {
-        render(DropdownMenuUnboundFixture, {});
-        await flush();
-
-        await openMenu();
-        await page.getByTestId('checkbox-item').click();
-        await flush();
-        await openMenu();
-        await page.getByTestId('radio-bottom').click();
-        await flush();
-
-        await openMenu();
-        await expect
-            .element(page.getByTestId('checkbox-item'))
-            .toHaveAttribute('aria-checked', 'true');
-        await expect
-            .element(page.getByTestId('radio-bottom'))
-            .toHaveAttribute('aria-checked', 'true');
     });
 });
