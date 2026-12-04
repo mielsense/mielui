@@ -138,7 +138,30 @@ const NEUTRALS: Record<NeutralTemp, { light: NeutralRamp; dark: NeutralRamp }> =
             900: 'hsl(40 6% 93%)'
         }
     },
-    /** The default ramp: one ink on a grey stage, with a white plate above it. */
+    /** The default ramp: an olive-tinted stage that turns green-black in dark mode. */
+    moss: {
+        light: {
+            0: '#ffffff',
+            10: '#f3f2ec',
+            50: '#eeede6',
+            100: '#e6e5dd',
+            150: '#dfded5',
+            300: '#cbcac0',
+            500: '#646b60',
+            900: '#161814'
+        },
+        dark: {
+            0: '#0b0d0a',
+            10: '#10120f',
+            50: '#151714',
+            100: '#1c1f1a',
+            150: '#222520',
+            300: '#333730',
+            500: '#858d80',
+            900: '#ececea'
+        }
+    },
+    /** One ink on a grey stage, with a white plate above it. */
     true: {
         light: {
             0: '#ffffff',
@@ -380,14 +403,12 @@ export function themeToCss(themeInput: Theme): string {
     const radius = RADII[theme.radius];
     const motion = MOTION[theme.motion];
     const chrome = { ...DEFAULT_THEME.chrome, ...theme.chrome };
-    const borderInsetScale = chrome.borders === 'double' ? 1 : 0;
     const shared = [
         '--chart-1: #b8a1f2;',
         '--chart-2: #f49d9d;',
         '--chart-3: #8bc7f5;',
         '--chart-4: #8ed8b0;',
         '--chart-5: #f2d77d;',
-        `--mielui-border-inset-scale: ${borderInsetScale};`,
         `--mielui-edge-highlight: ${chrome.edgeHighlight ?? 0};`,
         ...tokenMapDeclarations(DEFAULT_THEME.tokens?.shared),
         `--font-sans: ${theme.fontSans};`,

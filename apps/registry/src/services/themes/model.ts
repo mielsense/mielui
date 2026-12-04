@@ -11,7 +11,7 @@ export const themeSchema = t.Object({
     description: t.String({ maxLength: 500 }),
     publisher: t.Optional(t.String({ maxLength: 80 })),
     brand: t.String({ minLength: 7, maxLength: 7, pattern: '^#[0-9a-fA-F]{6}$' }),
-    neutral: t.Union([t.Literal('cool'), t.Literal('true'), t.Literal('warm')]),
+    neutral: t.Union([t.Literal('cool'), t.Literal('true'), t.Literal('warm'), t.Literal('moss')]),
     radius: t.Union([t.Literal('sharp'), t.Literal('default'), t.Literal('rounded')]),
     density: t.Union([t.Literal('compact'), t.Literal('default'), t.Literal('comfortable')]),
     motion: t.Union([
