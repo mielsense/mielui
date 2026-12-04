@@ -63,7 +63,7 @@ Numbers are text in a row, not a card each. Bound the strip with one hairline ab
 - Say what the delta compares against once, in the page's sentence or a caption: "compared with the previous 30 days".
 - Good is not always up. Color a falling churn rate as success.
 - No icon per stat. Four icons in a row carry no information.
-- Use `use:numberShuffle` from `@mielui/svelte/actions/number-shuffle` on a value that changes in place, such as when the range switches.
+- Use `{@attach numberShuffle({ value })}` from `@mielui/svelte/actions/number-shuffle` on a value that changes in place, such as when the range switches.
 
 ## Charts
 

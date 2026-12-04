@@ -148,7 +148,7 @@ Report the Mielui components added, integration mode, verification performed, an
 
 ## Current composition contracts
 
-The catalog separates Components, Blocks, AI components, Chart components, and Actions. Public component imports remain under `@mielui/svelte/components/<slug>` even when source folders use another category. Chart, PieChart, Gauge, and Heatmap are charts. Actions use `@mielui/svelte/actions/<slug>`: morph, number-shuffle, and shimmer.
+The catalog separates Components, Blocks, AI components, Chart components, and Actions. Public component imports remain under `@mielui/svelte/components/<slug>` even when source folders use another category. Chart, PieChart, Gauge, and Heatmap are charts. Actions use `@mielui/svelte/actions/<slug>`: morph, number-shuffle, and shimmer. Each is a Svelte attachment added with `{@attach}`, not `use:`.
 
 Use Dialog instead of Modal, Kbd instead of Shortcut, and HugeiconsIcon with Hugeicons glyph data. Group connects real Button, Input, and trigger components; include Group.Separator between controls. Tag Input renders its tags as secondary badges.
 
@@ -195,7 +195,7 @@ Compose Table.Root with Header, Body, Row, Head, and Cell. Caption, Footer, and 
 
 NativeSelect.Root renders a native select. Bind a string for single selection or a string array with multiple. Its size prop is the native number of visible options. Compose Option and OptGroup inside it.
 
-Apply use:shimmer from @mielui/svelte/actions/shimmer to a loading container, or set variant="shimmer" on Skeleton. Shimmer takes no options and disables itself for reduced motion. Label the loading region; the visual highlight is hidden from assistive technology.
+Add `{@attach shimmer}` from @mielui/svelte/actions/shimmer to a loading container, or set variant="shimmer" on Skeleton. Shimmer takes no options and disables itself for reduced motion. Label the loading region; the visual highlight is hidden from assistive technology.
 
 ## Selection, uploads, and motion
 
@@ -207,4 +207,4 @@ Notch provides nonmodal edge content through Root and Content, with optional Hea
 
 Gauge distinguishes `value={null}` from a valid zero measurement. Gauge and Heatmap accept loading states and handle their own placeholder presentation. Use their documented animation options instead of adding timers around examples.
 
-Apply `use:numberShuffle={{ value }}` to a text-only element containing the final number. Keep icons and controls outside it. The action preserves accessible source text and honors reduced motion and disabled theme motion.
+Add `{@attach numberShuffle({ value })}` to a text-only element containing the final number. Keep icons and controls outside it. The attachment preserves accessible source text and honors reduced motion and disabled theme motion.

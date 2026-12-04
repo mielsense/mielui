@@ -328,6 +328,13 @@ the same contracts; a visual exception must have a specific functional reason.
   the nested panel radius above, and `--elevation-float`. Menus, selects,
   comboboxes, popovers, hover cards, date-picker panels, and chart tooltips use
   it. They never show a double edge.
+- Dropdown Menu, Context Menu, and their submenus take their panel from
+  `menuPanelClasses` and the list that holds their rows from `menuListClasses`,
+  both in `components/_internal/surface.ts`. The panel is the float frame with
+  the menu's text, minimum width, and viewport bounds. The list scrolls, insets
+  the rows one spacing unit, and tints the traveling highlight with the error
+  color on a destructive row. Rows use `.mielui-menu-item`, `.mielui-menu-label`,
+  and `.mielui-menu-separator`. Do not restate these classes in a menu part.
 - Dialogs, sheets, drawers, and Command use `.mielui-modal-frame` with
   `--elevation-modal`.
 - A frame attached to a viewport edge stays flush on that edge. Sheet is not
@@ -399,7 +406,7 @@ controls take the shared `.mielui-press` class, which shrinks them by
   (`has-[input:focus-visible]`). A focused part shows its own ring; never both.
 - Dialog panels carry `data-dialog-panel`; shared overlay styles and stacking key
   on that attribute. Viewport-level hosts that must stay usable above a ui-sdk
-  modal, such as the Toaster and Notch, use the internal `persistentLayer` action.
+  modal, such as the Toaster and Notch, use the internal `persistentLayer` attachment.
   It marks the host `data-persistent-layer`, so page shortcuts keep working while
   focus is inside it.
 
