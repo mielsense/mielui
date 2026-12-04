@@ -7,3 +7,4 @@
 - Every key of `FileDiffLabels`, `MarkdownLabels`, `ReorderListLabels`, and `MessageLabels` says what text it controls.
 - A new Migrating to 0.5 guide walks through upgrading from 0.4, including the changes TypeScript does not catch.
 - The Introduction and Installation pages say that interactive components build on ui-sdk, and which ui-sdk version copied components need.
+- Prose on docs pages is one size larger, 15px instead of 14px. Live examples keep their own sizes.
