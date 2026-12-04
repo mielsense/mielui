@@ -45,6 +45,10 @@ pnpm dlx sv add tailwindcss`;
         },
         { label: 'Dark mode', value: 'Uses a `.dark` class on `<html>`.' },
         {
+            label: 'ui-sdk',
+            value: 'Installed with the package. Copied components need `@ui-sdk/svelte` and `@ui-sdk/core` at exactly `0.1.0-beta.24`, and `mielui add` offers to install them.'
+        },
+        {
             label: 'Theme presets',
             value: 'Install with `pnpm dlx @mielui/svelte add theme <slug>`. Use `default` for the default preset.'
         }

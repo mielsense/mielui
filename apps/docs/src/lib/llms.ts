@@ -432,6 +432,8 @@ Start with everyday controls, compose larger interfaces from named parts, and tu
 
 ${catalogList}
 
+Interactive components build on [ui-sdk](https://ui-sdk.dev), a headless library that handles focus, keyboard navigation, dismissal, and positioning. Mielui adds the styling, motion, and composed parts on top, and installs ui-sdk with the package.
+
 ## Choose how to use it
 
 Both paths use the same components and theme system. Choose based on whether you want dependency updates or direct ownership of the implementation.
@@ -585,6 +587,7 @@ pnpm dlx @mielui/svelte list
 
 - Tailwind v3 is not supported. Mielui needs v4 \`@theme\` and \`color-mix\`.
 - Dark mode uses a \`.dark\` class on \`<html>\`.
+- ui-sdk: Installed with the package. Copied components need \`@ui-sdk/svelte\` and \`@ui-sdk/core\` at exactly \`0.1.0-beta.24\`, and \`mielui add\` offers to install them.
 - Built-in theme presets install with \`pnpm dlx @mielui/svelte add theme <slug>\`. Use \`default\` to start with the default preset.
 
 ## Next

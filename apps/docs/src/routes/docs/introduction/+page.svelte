@@ -97,6 +97,11 @@ pnpm dlx @mielui/svelte add button`;
             with source examples and an API reference.
         </Typography.Text>
         <Rows items={catalogSections} label="What is included" />
+        <Typography.Text variant="body" class="m-0">
+            <InlineText
+                text="Interactive components build on [ui-sdk](https://ui-sdk.dev), a headless library that handles focus, keyboard navigation, dismissal, and positioning. Mielui adds the styling, motion, and composed parts on top, and installs ui-sdk with the package."
+            />
+        </Typography.Text>
     </section>
 
     <section id="two-ways" class="scroll-mt-20 flex flex-col gap-4">
