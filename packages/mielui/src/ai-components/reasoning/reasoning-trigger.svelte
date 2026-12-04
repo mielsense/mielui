@@ -63,7 +63,7 @@
                 icon={ChevronDown}
                 size={DISCLOSURE_ICON_SIZE}
                 aria-hidden="true"
-                class={disclosureChevron({ open: reasoning.open })}
+                class={cn(disclosureChevron({ open: reasoning.open }))}
             />
         </span>
         {#if !reasoning.open}

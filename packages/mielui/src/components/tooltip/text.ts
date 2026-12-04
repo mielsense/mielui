@@ -1,6 +1,6 @@
-import '@scritto/core';
 import { getCssDuration } from '@mielui/svelte/transition';
 import { cn } from '@mielui/svelte/utils';
+import type { Scritto } from '@scritto/core';
 import type { Attachment } from 'svelte/attachments';
 
 export function tooltipContentClass(className: string) {
@@ -32,12 +32,19 @@ export function trackText(onchange: (text: string) => void): Attachment<HTMLElem
 
 /**
  * Shows text in `element`. A single word that changes while the key stays the same rolls
- * through Scritto; a new key, several words, or reduced motion replace the text at once.
+ * through Scritto once it has loaded; a new key, several words, or reduced motion replace
+ * the text at once.
  */
 export function createRollingText(element: HTMLElement) {
-    const roller = document.createElement('scritto-text');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let roller: Scritto | undefined;
     let shownKey: unknown;
+
+    import('@scritto/core')
+        .then(() => {
+            roller = document.createElement('scritto-text');
+        })
+        .catch(() => {});
 
     return (text: string, key: unknown) => {
         const reduced = reducedMotion.matches;
@@ -45,7 +52,7 @@ export function createRollingText(element: HTMLElement) {
         const sameKey = shownKey === key;
         shownKey = key;
 
-        if (reduced || duration <= 0 || /\s/.test(text)) {
+        if (!roller || reduced || duration <= 0 || /\s/.test(text)) {
             element.textContent = text;
             return;
         }
@@ -56,7 +63,9 @@ export function createRollingText(element: HTMLElement) {
             }
         });
         if (roller.parentNode !== element) {
+            const shownText = element.textContent ?? '';
             element.replaceChildren(roller);
+            roller.value = shownText;
         }
         if (sameKey) {
             roller.update(text);

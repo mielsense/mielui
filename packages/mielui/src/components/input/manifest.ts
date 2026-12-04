@@ -14,10 +14,12 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *        Both variants now use the public semantic field and motion tokens.
  *        Default remains `outline`.
  * 5.0.0: added optional `leading` and `trailing` adornment snippets.
+ * 5.0.1: variants build with `tailwind-variants/lite`, so `tailwind-merge`
+ *        is no longer a dependency.
  */
 export const manifest: Manifest = {
     name: 'input',
-    version: '5.0.0',
+    version: '5.0.1',
     visibility: 'public',
     description:
         'Text input wrapping a native <input>. Supports labels, descriptions, adornments, 2 variants, and native input types.',
@@ -32,7 +34,6 @@ export const manifest: Manifest = {
     shared: ['components/_internal/field-metadata', 'utils.cn'],
     peerDependencies: {
         cnfast: '^0.0.8',
-        'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',
         svelte: '^5.56.0'
     }

@@ -70,7 +70,6 @@ async function writeCliConsumer(cwd: string, tarball: string) {
                     cnfast: '^0.0.8',
                     'fuse.js': '^7.1.0',
                     'highlight.js': '^11.11.1',
-                    'tailwind-merge': '^3.6.0',
                     'tailwind-variants': '^3.2.2'
                 },
                 devDependencies: {

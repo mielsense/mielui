@@ -42,14 +42,14 @@
     data-ui="alert"
     class={cn(className, alert())}
 >
-    <div data-ui="alert-surface" class={alertSurface()}>
+    <div data-ui="alert-surface" class={cn(alertSurface())}>
         {#if icon}
-            <span data-alert-icon class={alertIconSlot()}> {@render icon()} </span>
+            <span data-alert-icon class={cn(alertIconSlot())}> {@render icon()} </span>
         {:else if icon !== false}
-            <span data-alert-icon class={alertIconSlot()}>
+            <span data-alert-icon class={cn(alertIconSlot())}>
                 <HugeiconsIcon
                     icon={icons[variant]}
-                    class={alertIcon({ variant })}
+                    class={cn(alertIcon({ variant }))}
                     size={16}
                     strokeWidth={2.25}
                     aria-hidden="true"

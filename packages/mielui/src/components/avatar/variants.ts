@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from 'tailwind-variants/lite';
 
 export const avatar = tv({
     base: 'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-secondary text-foreground-muted [font-size:var(--font-size-body)] [font-weight:var(--font-weight-label)] [letter-spacing:var(--tracking-label)] leading-none',

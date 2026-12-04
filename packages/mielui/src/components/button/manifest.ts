@@ -48,10 +48,13 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  *             take light only from the theme's edge highlight.
  *           - The `glow` variant stays lit in every theme (`.mielui-glow-lit`).
  *           - `panel` drops its default elevation.
+ *   5.0.1:
+ *           - Build variants with `tailwind-variants/lite` and merge them
+ *             through `cn`, so `tailwind-merge` is no longer a dependency.
  */
 export const manifest: Manifest = {
     name: 'button',
-    version: '5.0.0',
+    version: '5.0.1',
     visibility: 'public',
     description:
         'Click target with eight variants: primary, secondary, glow, ghost, quiet, outline, destructive, and panel. Primary, secondary, and destructive are flat fills; glow is the lit headline action. Quiet matches ghost text color without a hover fill. Supports four sizes and stable loading, success, and error states. Renders as <button> by default or <a> when `href` is provided.',
@@ -65,7 +68,6 @@ export const manifest: Manifest = {
     shared: ['utils.cn', 'utils.Intent'],
     peerDependencies: {
         cnfast: '^0.0.8',
-        'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',
         svelte: '^5.56.0'
     }

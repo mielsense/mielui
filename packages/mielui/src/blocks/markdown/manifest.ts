@@ -20,7 +20,6 @@ export const manifest: Manifest = {
     peerDependencies: {
         cnfast: '^0.0.8',
         marked: '^18.0.7',
-        svelte: '^5.56.0',
-        'tailwind-merge': '^3.0.0'
+        svelte: '^5.56.0'
     }
 };

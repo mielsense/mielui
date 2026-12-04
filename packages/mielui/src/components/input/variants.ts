@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from 'tailwind-variants/lite';
 
 /**
  * The flat field pill. One hairline on the field color, a stronger hairline on

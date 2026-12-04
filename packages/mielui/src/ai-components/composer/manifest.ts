@@ -33,7 +33,6 @@ export const manifest: Manifest = {
         '@ui-sdk/core': '0.1.0-beta.24',
         '@ui-sdk/svelte': '0.1.0-beta.24',
         cnfast: '^0.0.8',
-        svelte: '^5.56.0',
-        'tailwind-merge': '^3.0.0'
+        svelte: '^5.56.0'
     }
 };

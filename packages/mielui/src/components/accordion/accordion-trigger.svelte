@@ -35,7 +35,7 @@
                             icon={ChevronDown}
                             size={DISCLOSURE_ICON_SIZE}
                             aria-hidden="true"
-                            class={disclosureChevron({ open: state.open })}
+                            class={cn(disclosureChevron({ open: state.open }))}
                         />
                     </button>
                 {/snippet}

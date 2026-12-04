@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from 'tailwind-variants/lite';
 
 export const badge = tv({
     base: 'inline-flex w-fit max-w-full items-center justify-center gap-1.5 min-h-6 rounded-[var(--radius-control)] border-[length:var(--border-size)] border-transparent px-2 py-0.5 [font-size:var(--font-size-badge)] leading-tight [font-weight:var(--font-weight-badge)] [letter-spacing:var(--tracking-badge)] hover:cursor-default focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]',

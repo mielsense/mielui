@@ -50,7 +50,6 @@ const FRAMEWORK_PEERS: Record<string, string> = {
  * warning path can be exercised. */
 const COMPONENT_PEERS: Record<string, string> = {
     cnfast: '^0.0.8',
-    'tailwind-merge': '^3.0.0',
     'tailwind-variants': '^3.0.0',
     '@ui-sdk/core': '0.1.0-beta.24',
     '@ui-sdk/svelte': '0.1.0-beta.24',

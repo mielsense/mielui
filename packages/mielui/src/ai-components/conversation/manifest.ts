@@ -20,7 +20,6 @@ export const manifest: Manifest = {
     peerDependencies: {
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
-        svelte: '^5.56.0',
-        'tailwind-merge': '^3.0.0'
+        svelte: '^5.56.0'
     }
 };

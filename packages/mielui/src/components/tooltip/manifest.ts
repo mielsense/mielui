@@ -9,7 +9,8 @@ import type { Manifest } from '@mielui/svelte/_manifest/types';
  * 3.0.0 -- Built on ui-sdk's Tooltip. Trigger is the focusable Button and takes
  *          a `render` snippet to carry another trigger. Each Root opens its own
  *          tooltip in the top layer; Provider shares one tooltip, owns its
- *          timing through `delay`/`closeDelay`, and keeps the rolling re-label.
+ *          timing through `delay`/`closeDelay`, and keeps the rolling re-label,
+ *          which now loads @scritto/core on demand.
  */
 export const manifest: Manifest = {
     name: 'tooltip',

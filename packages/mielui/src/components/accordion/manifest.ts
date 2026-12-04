@@ -20,7 +20,6 @@ export const manifest: Manifest = {
         '@ui-sdk/svelte': '0.1.0-beta.24',
         '@hugeicons/core-free-icons': '^4.3.0',
         cnfast: '^0.0.8',
-        'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',
         svelte: '^5.56.0'
     }
