@@ -119,18 +119,19 @@
     </a>
 
     <div class={column}>
-        <nav aria-label="Site" class="flex items-center justify-between pt-6">
+        <nav aria-label="Site" class="flex items-center justify-center gap-4 pt-6">
             <a href={resolve('/')} aria-label="Mielui home" class="brand flex {focusRing}">
                 <BrandMark size={26} />
             </a>
-            <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="h-4 w-px bg-border"></span>
+            <div class="flex items-center gap-2">
                 <a
                     href={resolve('/docs/introduction')}
                     class="px-1 font-mono text-label leading-5 text-foreground-muted hover:text-foreground {focusRing}"
                 >
                     Docs
                 </a>
-                <ThemeToggle class="-me-2" />
+                <ThemeToggle />
             </div>
         </nav>
     </div>
