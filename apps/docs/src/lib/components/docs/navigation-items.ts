@@ -20,8 +20,6 @@ import {
 import { componentGuidePages } from '#lib/docs-pages.js';
 import { resolve } from '$app/paths';
 
-const PILL_PADDING = 12;
-
 /** Site pages, plain rows with icons at the top of the docs sidebar. */
 export const siteLinks = [
     { label: 'Components', href: resolve('/docs/components'), icon: Grid },
@@ -83,7 +81,7 @@ export const sections = [
         }))
 ];
 
-/** The sidebar pill's box: the current row's height, as wide as its label plus padding. */
+/** The sidebar pill's box: the current row's `data-nav-pill` part, unscaled by a press. */
 export function measurePill(container: HTMLElement) {
     const current = container.querySelector<HTMLElement>('[data-nav-row][aria-current="page"]');
 
@@ -91,18 +89,18 @@ export function measurePill(container: HTMLElement) {
         return undefined;
     }
 
-    const label = current.querySelector<HTMLElement>('[data-nav-label]') ?? current;
-    const lead = current.firstElementChild ?? label;
+    const pill = current.querySelector<HTMLElement>('[data-nav-pill]') ?? current;
     const bounds = container.getBoundingClientRect();
-    const row = current.getBoundingClientRect();
-    const start = Math.max(row.left, lead.getBoundingClientRect().left - PILL_PADDING);
-    const end = Math.min(row.right, label.getBoundingClientRect().right + PILL_PADDING);
+    const box = pill.getBoundingClientRect();
+
+    const width = pill.offsetWidth;
+    const height = pill.offsetHeight;
 
     return {
-        top: row.top - bounds.top,
-        left: start - bounds.left,
-        width: end - start,
-        height: current.offsetHeight
+        top: box.top + box.height / 2 - height / 2 - bounds.top,
+        left: box.left + box.width / 2 - width / 2 - bounds.left,
+        width,
+        height
     };
 }
 

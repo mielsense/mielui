@@ -16,7 +16,9 @@
     } = $props();
 
     const rowClass =
-        'group/row flex h-8 w-full min-w-0 items-center gap-[11px] rounded-[var(--radius-control)] px-2.5 text-start text-[13px] press-soft text-foreground-muted hover:not-aria-[current=page]:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)] hover:text-foreground aria-[current=page]:transition-[color,transform] aria-[current=page]:[transition-duration:var(--motion-duration-item),120ms] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] aria-[current=page]:font-medium aria-[current=page]:text-foreground motion-reduce:transition-none';
+        'group/row flex h-8 w-full min-w-0 items-center text-start text-[13px] press-soft text-foreground-muted hover:text-foreground focus-visible:outline-none aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:transition-[color,transform] aria-[current=page]:[transition-duration:var(--motion-duration-item),120ms] motion-reduce:transition-none';
+    const rowBodyClass =
+        'flex h-full min-w-0 items-center gap-[11px] rounded-[var(--radius-control)] pe-3 group-hover/row:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)] group-aria-[current=page]/row:bg-transparent! group-focus-visible/row:shadow-[var(--focus-ring)]';
     const labelClass =
         'flex h-8 items-center gap-2.5 rounded-[var(--radius-control)] px-2 text-[13px] font-medium text-foreground';
 
@@ -114,12 +116,14 @@
                 <a
                     href={item.href}
                     data-nav-row
-                    class={`${rowClass} ${item.nested ? 'ps-12' : 'ps-9'}`}
+                    class={`${rowClass} ${item.nested ? 'ps-9' : 'ps-6'}`}
                     aria-current={page.url.pathname === item.href ? 'page' : undefined}
                     onpointerdown={(event) => press(event, item.href)}
                     onclick={(event) => follow(event, item.href)}
                 >
-                    <span data-nav-label class="min-w-0 truncate">{item.label}</span>
+                    <span data-nav-pill class={`${rowBodyClass} ps-3`}>
+                        <span class="min-w-0 truncate">{item.label}</span>
+                    </span>
                 </a>
             {/each}
         </section>
@@ -135,8 +139,15 @@
         onpointerdown={(event) => press(event, item.href)}
         onclick={(event) => follow(event, item.href)}
     >
-        <HugeiconsIcon icon={item.icon} size={15} class="shrink-0 opacity-70" aria-hidden="true" />
-        <span data-nav-label class="min-w-0 truncate">{item.label}</span>
+        <span data-nav-pill class={`${rowBodyClass} ps-2.5`}>
+            <HugeiconsIcon
+                icon={item.icon}
+                size={15}
+                class="shrink-0 opacity-70"
+                aria-hidden="true"
+            />
+            <span class="min-w-0 truncate">{item.label}</span>
+        </span>
     </a>
 {/snippet}
 

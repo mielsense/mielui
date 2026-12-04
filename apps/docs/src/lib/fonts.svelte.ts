@@ -3,14 +3,18 @@ import { createContext, onMount } from 'svelte';
 export type FontCategory = 'Sans serif' | 'Serif' | 'Monospace';
 export type DocsFont = { name: string; category: FontCategory; family: string };
 
-export const DEFAULT_FONT = 'System';
+export const DEFAULT_FONT = 'Manrope';
 
-/** The platform's own sans: SF Pro on Apple devices, Inter Tight elsewhere. Keep identical to `--font-sans` in app.css. */
+/** The default docs font, linked in the layout head so it loads before the first paint. Keep `--font-sans` in app.css in step. */
+export const MANROPE_STYLESHEET =
+    'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap';
+
+/** The platform's own sans: SF Pro on Apple devices, Inter Tight elsewhere. */
 const SYSTEM_FONT_FAMILY =
     "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Tight', system-ui, sans-serif";
 
 /**
- * Every family the docs can preview. System is the platform's own font; Inter Tight and
+ * Every family the docs can preview. Manrope is the default; System is the platform's own font; Inter Tight and
  * Geist Mono ship with ui.css;
  * the rest come from Google Fonts, loaded only by `loadGoogleFonts`.
  * Anything else would fall back to a system font.
