@@ -5,6 +5,7 @@
     import { type Component, onMount } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import { prefersReducedMotion } from 'svelte/motion';
+    import Caret from '../../components/_internal/caret.svelte';
     import { observeThemeChanges } from '../../components/_internal/theme-changes';
     import type { ResponseStreamProps } from '.';
     import { createResponseStream } from './stream.svelte';
@@ -145,29 +146,10 @@
         {stream.text}
     {/if}
     {#if stream.waiting}
-        <span
-            aria-hidden="true"
+        <Caret
             data-ui="response-stream-caret"
-            style:animation={instant ? 'none' : undefined}
-            class="mielui-response-stream-caret ms-0.5 inline-block h-4 w-px -translate-y-px bg-foreground-muted align-middle"
-        ></span>
+            style={instant ? "animation: none" : undefined}
+            class="ms-0.5 inline-block h-4 w-px -translate-y-px bg-foreground-muted align-middle"
+        />
     {/if}
 </svelte:element>
-
-<style>
-    .mielui-response-stream-caret {
-        animation: mielui-response-stream-caret 1.1s steps(1, end) infinite;
-    }
-
-    @keyframes mielui-response-stream-caret {
-        50% {
-            opacity: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .mielui-response-stream-caret {
-            animation: none;
-        }
-    }
-</style>

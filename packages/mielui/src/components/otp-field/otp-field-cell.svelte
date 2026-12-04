@@ -1,6 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
     import { OTPInputSlot } from '@ui-sdk/svelte/otp-input';
+    import Caret from '../_internal/caret.svelte';
     import type { OTPFieldCellProps } from '.';
 
     let {
@@ -25,29 +26,8 @@
         >
             {state.char ?? ''}
             {#if state.hasFakeCaret}
-                <span
-                    class="mielui-otp-field-caret pointer-events-none absolute h-4 w-0.5 rounded-full bg-primary"
-                ></span>
+                <Caret class="pointer-events-none absolute h-4 w-0.5 rounded-full bg-primary" />
             {/if}
         </div>
     {/snippet}
 </OTPInputSlot>
-
-<style>
-    .mielui-otp-field-caret {
-        animation: mielui-otp-field-caret calc(var(--motion-duration-panel, 200ms) * 6)
-            steps(1, end) infinite;
-    }
-
-    @keyframes mielui-otp-field-caret {
-        50% {
-            opacity: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .mielui-otp-field-caret {
-            animation: none;
-        }
-    }
-</style>

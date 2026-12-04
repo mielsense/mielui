@@ -1,6 +1,7 @@
 <script lang="ts">
     import { cn } from '@mielui/svelte/utils';
     import { marked } from 'marked';
+    import Caret from '../../components/_internal/caret.svelte';
     import type { MarkdownProps } from '.';
     import type { MarkdownToken } from './_types';
     import { setMarkdownLabels } from './context';
@@ -26,28 +27,8 @@
 >
     <TokenRenderer {tokens} />
     {#if streaming}
-        <span
-            aria-hidden="true"
-            class="mielui-markdown-caret ms-0.5 inline-block h-4 w-px -translate-y-px bg-foreground-muted align-middle"
-        ></span>
+        <Caret
+            class="ms-0.5 inline-block h-4 w-px -translate-y-px bg-foreground-muted align-middle"
+        />
     {/if}
 </div>
-
-<style>
-    .mielui-markdown-caret {
-        animation: mielui-markdown-caret calc(var(--motion-duration-panel, 180ms) * 6) steps(1, end)
-            infinite;
-    }
-
-    @keyframes mielui-markdown-caret {
-        50% {
-            opacity: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .mielui-markdown-caret {
-            animation: none;
-        }
-    }
-</style>

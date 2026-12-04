@@ -13,3 +13,4 @@
 - Combobox applies the trigger's `disabled`, `name`, `appearance`, and `searchPlacement` from the first render.
 - Code Block, File Diff, Folder Card, Tool, Reasoning, and Response Stream keep their own `data-ui` and state attributes when the same attributes are passed as props. Response Stream still takes your `aria-live`.
 - Question and Attachment triggers type their `onclick` event with the button as `currentTarget`.
+- Response Stream's waiting caret follows the theme's motion speed, like the Markdown and OTP Field carets.

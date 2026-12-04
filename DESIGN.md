@@ -173,7 +173,7 @@ and transition between icons. Keep controls a stable size and preserve focus.
 Motion should respond immediately, reverse or continue cleanly when interrupted,
 and clean up when a component unmounts.
 
-Reuse the component's built-in animation or Mielui's motion actions first.
+Reuse the component's built-in animation or Mielui's motion attachments first.
 For interactions that need coordinated layout, springs, or presence transitions,
 prefer the Humanspeak Svelte Motion port. Check its current documentation before
 using an API. Simple hover and focus changes can remain Tailwind transitions.
@@ -440,6 +440,10 @@ Frequency decides whether something moves at all:
   click that focuses the trigger still waits. It fades in from its trigger's
   side once. Moving to the next trigger repositions it instantly.
 - The sidebar toggle snaps. Do not animate a width that re-lays-out the page.
+- A blinking text caret, such as a streaming or OTP cursor, renders the
+  internal `components/_internal/caret.svelte`. It blinks every
+  `--motion-duration-panel` times six and stops for reduced motion. Do not
+  define another caret animation.
 
 - Panels spring open from 0.98 scale and a 4px offset on their trigger's side,
   so they emerge from what opened them, and leave on a 100ms fade. Dialogs pop

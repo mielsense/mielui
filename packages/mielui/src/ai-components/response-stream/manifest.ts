@@ -15,7 +15,12 @@ export const manifest: Manifest = {
         'components/response-stream/manifest.ts'
     ],
     components: ['_internal/utils'],
-    shared: ['components/_internal/theme-changes', 'transition', 'utils.cn'],
+    shared: [
+        'components/_internal/caret',
+        'components/_internal/theme-changes',
+        'transition',
+        'utils.cn'
+    ],
     peerDependencies: {
         '@scritto/core': '^0.1.0',
         '@scritto/svelte': '^0.1.0',

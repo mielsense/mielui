@@ -14,7 +14,7 @@ export const manifest: Manifest = {
         'components/otp-field/manifest.ts'
     ],
     components: ['_internal/utils'],
-    shared: ['utils.cn'],
+    shared: ['components/_internal/caret', 'utils.cn'],
     peerDependencies: {
         '@ui-sdk/core': '0.1.0-beta.24',
         '@ui-sdk/svelte': '0.1.0-beta.24',

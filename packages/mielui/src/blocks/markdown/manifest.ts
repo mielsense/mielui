@@ -16,7 +16,7 @@ export const manifest: Manifest = {
         'components/markdown/manifest.ts'
     ],
     components: ['_internal/utils', 'code-block', 'typography'],
-    shared: ['utils.cn', 'utils.createContext'],
+    shared: ['components/_internal/caret', 'utils.cn', 'utils.createContext'],
     peerDependencies: {
         cnfast: '^0.0.8',
         marked: '^18.0.7',
