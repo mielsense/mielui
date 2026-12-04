@@ -17,6 +17,8 @@
 
 {@render children?.()}
 
-{#if data.reference.length}
-    <ComponentReference parts={data.reference} {title} {anatomy} />
-{/if}
+{#await data.reference then parts}
+    {#if parts.length}
+        <ComponentReference {parts} {title} {anatomy} />
+    {/if}
+{/await}

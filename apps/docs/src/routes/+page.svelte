@@ -127,7 +127,7 @@
             <div class="flex items-center gap-2">
                 <a
                     href={resolve('/docs/introduction')}
-                    class="px-1 font-mono text-label leading-5 text-foreground-muted hover:text-foreground {focusRing}"
+                    class="px-1 text-foreground-muted hover:text-foreground {focusRing}"
                 >
                     Docs
                 </a>

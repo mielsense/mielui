@@ -21,6 +21,7 @@
     import { inject as injectAnalytics } from '@vercel/analytics';
     import { onMount, type Snippet, untrack } from 'svelte';
     import { createDocsFontState, DEFAULT_FONT, fonts } from '#lib/fonts.svelte.js';
+    import { hydration } from '#lib/hydration.js';
     import { themeBootScript } from '#lib/theme-boot.js';
     import { dev } from '$app/env';
     import { beforeNavigate, onNavigate } from '$app/navigation';
@@ -98,6 +99,7 @@
     }
 
     onMount(() => {
+        hydration.done = true;
         hydrateLiveThemeCss();
     });
 
